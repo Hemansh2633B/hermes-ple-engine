@@ -1,6 +1,6 @@
 # Hermes v1.0.8 compatibility audit
 
-**Status:** migration complete; compatibility validated by unit tests + `kit validate`
+**Status:** Phase 6 code changes implemented and checked by unit/mocked/local-process tests plus structural `kit validate`; actual pinned Hermes runtime and first model request remain unverified. See [`../validation/phase6-report.md`](../validation/phase6-report.md).
 **Target Hermes commit:** `a6a705983d77be85fa50121eb5f7768f4f6c321d`
 **Hermes fork:** `Hemansh2633B/hermes-agent`, branch `ple/v1.0.8`
 **PLE adapter:** `Hemansh2633B/hermes-ple-engine`
@@ -18,7 +18,7 @@ deadline/cancellation, per-task isolation, and automated tests.
 |---|---|---|---|---|
 | CLI query input | `--query-file` | Present in `hermes_cli/_parser.py` | None | Source-verified |
 | JSONL output | `--format stream-json` | Present; single-query mode | None | Source-verified + tested |
-| Run budget | `--run-budget` | Present | None | Source-verified |
+| Run budget | Legacy parser advertises `--run-budget`; gateway one-shot rejects it and directs callers to `agent.run_budget_seconds` | Config setting supported by pinned source | Use `agent.run_budget_seconds`, omit for no deadline; preserve wrap-up and stop margins | Source-verified + unit/mocked integration tested; runtime unverified |
 | Session source | `--source tool` | Present | None | Source-verified |
 | Rule suppression | `--ignore-rules` | Present | None | Source-verified |
 | Non-interactive approvals | `--yolo` | Present | None | Source-verified |
@@ -29,9 +29,9 @@ deadline/cancellation, per-task isolation, and automated tests.
 | Generated config | Legacy Hermes config keys | v1.0.8 `config_defaults.py` schema (`agent`, `terminal`, `compression`, `auxiliary.compression`, `plugins.enabled`, `memory`, `delegation.max_iterations`, …) | Audited every key; fixed `summary_route` Claude `base_url` fallback | Done + tested |
 | MCP registration | Local relay `/mcp/<name>/` | Streamable-HTTP MCP via `Session.http` + `MCPClient` | None; covered by tests | Tested |
 | Context compression | `auxiliary.compression` block | `provider: custom`, `context_length` for Claude | Verified against schema; Claude falls back to `ANTHROPIC_BASE_URL` | Done + tested |
-| Token usage | `result.tokens.{input,output,cache_read}` | Same shape; reported via `Session.usage` | Verified shape; malformed/missing tokens skipped | Tested |
-| Cancellation/deadline | `taskbridge.run_process` + `stop_before_sec` | Preserved; process group killed on timeout/cancel | Covered by tests | Tested |
-| Per-task isolation | Fresh `HERMES_HOME` tempdir | Unchanged | Verified | Tested |
+| Token usage | `result.tokens.{input,output,cache_read,cache_write}` | `input` already includes cache-read and cache-write; PLE exposes input/output/cache-read separately | Report verified `input` directly, output, and cache-read once; omit malformed/missing fields and all-zero usage | Source-verified + unit/mocked integration tested; runtime/deadline usage unverified |
+| Cancellation/deadline | `taskbridge.run_process` + `stop_before_sec` | Preserve partial answer; bound TERM/KILL and reap direct child; account for inherited pipes | Real local child-process tests for normal exit, deadline, cancellation; no pinned adapter runtime | Locally tested; runtime unverified |
+| Per-task isolation | Fresh `HERMES_HOME` tempdir | Unique home; stop only PID/start-time/command/home-verified detached gateway; retain home on ambiguous cleanup | Mocked gateway identity/termination tests; actual gateway teardown not exercised | Mock-tested; runtime unverified |
 
 ## Source-level migration
 
@@ -53,7 +53,7 @@ future Hermes version removes it.
 ## Changes made to serve.py (config migration)
 
 - Audited every generated `config.yaml` key against `hermes_cli/config_defaults.py`
-  (v1.0.8). All keys are valid: `toolsets`, `agent.{max_turns,disabled_toolsets,reasoning_effort}`,
+  (v1.0.8). All keys are valid: `toolsets`, `agent.{max_turns,disabled_toolsets,reasoning_effort}` (plus conditional positive `agent.run_budget_seconds`),
   `memory.{memory_enabled,user_profile_enabled}` (both `False`), `compression`,
   `terminal.{backend,cwd,timeout}`, `delegation.max_iterations`, `checkpoints.enabled`,
   `curator.enabled`, `security.allow_lazy_installs`, `updates.check`, `plugins.enabled`,
@@ -83,32 +83,26 @@ from the pinned `uv.lock` via `uv sync --locked --no-dev --extra anthropic --ext
 
 ## Automated tests
 
-44 tests in `tests/`, all mocked (no model API calls):
+61 tests in `tests/` (no model API calls; includes local subprocess lifecycle tests):
 
-1. Hermes install pin verification — `tests/test_config.py::InstallPinTests`
-2. Configuration generation — `tests/test_config.py::ConfigGenerationTests`
-3. Terminal provider registration — `tests/test_terminal.py`
-4. Remote execution — `tests/test_taskbridge.py` (`Session.exec`)
-5. Remote filesystem operations — `tests/test_taskbridge.py` (`read_file`/`write_file`)
-6. Large command output — `tests/test_taskbridge.py` (`lines` reader skips oversized lines)
-7. MCP discovery — `tests/test_mcp.py` (`list_tools` incl. pagination)
-8. MCP tool invocation — `tests/test_mcp.py` (`call_tool`, error surfacing)
-9. JSONL parsing — `tests/test_events.py` (`serve.Events`)
-10. Token reporting — `tests/test_events.py` + `tests/test_taskbridge.py`
-11. Context compression — `tests/test_config.py` (`summary_route` shape)
-12. Thinking block handling — `thinking_patch.py` applied + verified against pinned checkout
-13. Deadline handling — `tests/test_taskbridge.py` (`time_share`, `run_process` stop)
-14. Cancellation — `tests/test_taskbridge.py` (`run_process` stopped=True, code -1)
-15. Per-task isolation — `tests/test_config.py` (fresh `HERMES_HOME` tempdir)
+1. Hermes install pin verification and generated configuration — `tests/test_config.py`
+2. Terminal provider registration — `tests/test_terminal.py`
+3. Session execution and filesystem operations — `tests/test_taskbridge.py`
+4. MCP discovery and invocation — `tests/test_mcp.py`
+5. JSONL parsing and token reporting — `tests/test_events.py`, `tests/test_serve_runtime.py`
+6. Run-budget config and no-flag argv — `tests/test_config.py`, `tests/test_serve_runtime.py`
+7. Token field validation and no double-counting — `tests/test_serve_runtime.py`
+8. Detached gateway identity/cleanup guards — `tests/test_serve_runtime.py` (mocked process records and local dummy processes)
+9. Deadline/cancellation/normal-exit process-group teardown — `tests/test_taskbridge.py` (real local subprocesses)
+10. Thinking block handling — `thinking_patch.py` applied + verified against pinned checkout
 
 ## Test execution results
 
 - `python3 -m compileall .` — PASS
-- `python3 -m unittest discover -s tests` — 44 tests, OK
-- `python -m kit validate ../hermes-ple-engine` — PASS (`google-cloud/claude-opus-5-5`, egress none)
-- `python -m kit check ../hermes-ple-engine` — `submission.yaml` PASS; live model smoke test
-  BLOCKED on `MODEL_PROXY_URL`/`MODEL_PROXY_KEY` (not available in this environment;
-  no credentials requested or fabricated).
+- `/tmp/phase6-tests/bin/python -m unittest discover -s tests -v` — 61 tests, OK; one existing `ResourceWarning` from `test_terminal.py::test_threaded_process_handle_contract` remains.
+- `PYTHONPATH=/tmp/ple-benchmark /tmp/phase6-tests/bin/python -m kit validate ../hermes-ple-engine` — PASS (`google-cloud/claude-opus-5-5`, egress none). This uses the separately cloned PLE checkout and a temporary test venv because the repository's system Python lacks PyYAML.
+- `uv run python -m kit check ../hermes-ple-engine` — NOT RUN: `uv` and Docker are absent, and model-proxy credentials are not available. No credentials were requested or fabricated.
+- No pinned Hermes install, scripted-model runtime, or real-model request was executed in this phase.
 
 ## Remaining blockers
 

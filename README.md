@@ -51,9 +51,9 @@ Key points:
 
 1. The evaluator opens a WebSocket and sends a `task` message (`instruction`, `workdir`, `limits.agent_timeout_sec`, `mcp_servers`).
 2. `taskbridge.run(solve)` listens on `$PORT` and creates one `Session` per task.
-3. `serve.solve()` builds a Hermes `config.yaml` (model provider, terminal backend `task`, MCP servers routed through the local relay, compression, memory disabled), writes the task instruction to `task.md`, and launches `hermes --yolo chat --query-file task.md --format stream-json ...` with `--run-budget` derived from the remaining deadline.
+3. `serve.solve()` builds a Hermes `config.yaml` (model provider, terminal backend `task`, MCP servers routed through the local relay, compression, memory disabled), writes the task instruction to `task.md`, and launches Hermes with `--yolo chat --query-file task.md --format stream-json ...`. For finite task deadlines it sets `agent.run_budget_seconds` in the config; Hermes v1.0.8's gateway one-shot rejects the otherwise-advertised `--run-budget` flag.
 4. Hermes streams JSONL events; `serve.Events` collects text, tool events, the `result` event, and token usage.
-5. On completion or cancellation, `taskbridge` sends `done` with the final message (never `error` when a summary exists), then the relay and temporary Hermes home are cleaned up.
+5. On completion or cancellation, `taskbridge` sends `done` with the final message (never `error` when a summary exists), then cleanup stops the detached gateway only when its task-specific identity is verified. Ambiguous ownership retains the Hermes home rather than deleting files a live process may use; container teardown may provide the final cleanup boundary.
 
 ## Environment variables
 
@@ -81,7 +81,7 @@ source .venv/bin/activate
 pip install websockets==15.0.1 pyyaml python-dotenv
 ```
 
-Run the automated compatibility tests (mocked — no model API calls):
+Run the automated compatibility tests (no model API calls; includes local subprocess lifecycle tests):
 
 ```bash
 cd hermes-ple-engine
@@ -113,7 +113,7 @@ uv run python -m kit check ../hermes-ple-engine
 
 ## Known limitations
 
-- `kit check` could not be fully executed in this environment because the `google-cloud/claude-opus-5-5` model requires `MODEL_PROXY_URL`/`MODEL_PROXY_KEY` for the live smoke test. `submission.yaml` validation passed; the model-call smoke test was not executed. No credentials were requested or fabricated.
+- Current Phase 6 validation: `python3 -m compileall .`, 61 unit/local-process tests, and `kit validate` pass. `kit check` and a pinned Hermes/model smoke test were not run: `uv` and Docker are absent, and model-proxy credentials/runtime are unavailable. See [`docs/validation/phase6-report.md`](docs/validation/phase6-report.md) for the evidence and limitations.
 - The official 29-task evaluation has not been run; it requires the competition's model proxy credentials and Docker-based evaluation server.
 - `_ThreadedProcessHandle` is an underscored Hermes internal. It is used via the current v1.0.8 module path (`terminal_backends.environment_output`) to preserve streaming, cancellation, and process-lifecycle semantics. Compatibility tests cover its `poll`/`kill`/`wait`/`stdout`/`returncode` contract.
 - The install-time `thinking_patch.py` patches Hermes core (`agent/anthropic_thinking_policy.py`). It is idempotent and raises `SystemExit` if its anchor is not found exactly once, so a future Hermes upgrade cannot silently skip it.

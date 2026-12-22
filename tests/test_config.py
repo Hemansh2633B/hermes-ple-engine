@@ -148,9 +148,34 @@ class ConfigGenerationTests(unittest.TestCase):
     # Claude has no MODEL_BASE_URL: compression falls back to the gateway.
     self.assertEqual(route["base_url"], "https://gateway.example")
 
-  def test_run_budget_positive(self):
-    self.assertGreaterEqual(serve.run_budget(1000.0), 1)
+  def test_run_budget_positive_and_preserves_wrap_up_policy(self):
+    self.assertEqual(serve.run_budget(1000.0), 750)
     self.assertGreaterEqual(serve.run_budget(10.0), 1)
+    self.assertEqual(serve.run_budget(0.001), 1)
+
+  def test_missing_or_non_finite_deadline_disables_budget(self):
+    self.assertIsNone(serve.run_budget(None))
+    self.assertIsNone(serve.run_budget(float("nan")))
+    self.assertIsNone(serve.run_budget(float("inf")))
+    self.assertIsNone(serve.run_budget(10**1000))
+
+  def test_hermes_config_migrates_budget_to_agent_setting(self):
+    with mock.patch.dict(os.environ, self._env(), clear=False):
+      provider, model, _ = serve.model_provider()
+      budget = serve.run_budget(1200.0)
+      cfg = serve.hermes_config(self.session, self.relay, model, budget)
+    self.assertEqual(cfg["agent"]["run_budget_seconds"], budget)
+    self.assertGreater(cfg["agent"]["run_budget_seconds"], 0)
+
+  def test_hermes_config_omits_budget_for_unlimited_task(self):
+    with mock.patch.dict(os.environ, self._env(), clear=False):
+      provider, model, _ = serve.model_provider()
+      cfg = serve.hermes_config(self.session, self.relay, model, None)
+    self.assertNotIn("run_budget_seconds", cfg["agent"])
+
+  def test_cli_argv_does_not_use_gateway_unsupported_run_budget(self):
+    argv = serve._hermes_argv(pathlib.Path("task.md"), "anthropic", "claude-opus-5-5")
+    self.assertNotIn("--run-budget", argv)
 
   def test_reasoning_effort_defaults_to_high(self):
     with mock.patch.dict(os.environ, {}, clear=True):

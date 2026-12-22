@@ -1494,35 +1494,84 @@ async def run_process(
   left = session.time_left()
   run_for = time_share(left, stop_before_sec)
   stopped = False
+  cancelled = False
   try:
-    await asyncio.wait_for(asyncio.shield(proc.wait()), run_for)
-  except asyncio.TimeoutError:
-    stopped = True
-    await session.log(
-        f"{log_prefix}stopped {max(left, 0) - run_for:.0f} s before the time"
-        " limit"
-    )
+    try:
+      # asyncio.Process.wait() may not resolve when a grandchild inherits the
+      # parent's stdout/stderr pipes, even after the leader has exited. Poll
+      # returncode so normal-exit cleanup can terminate that task process group.
+      await asyncio.wait_for(_wait_leader(proc), run_for)
+    except asyncio.TimeoutError:
+      stopped = True
+      await session.log(
+          f"{log_prefix}stopped {max(left or 0, 0) - (run_for or 0):.0f} s before the time"
+          " limit"
+      )
+  except asyncio.CancelledError:
+    cancelled = True
   finally:
-    await asyncio.shield(_stop(proc))
-    with contextlib.suppress(Exception):
-      await asyncio.wait_for(pumps, 10)
+    # A caller cancellation must not cancel the reap/kill operation. Keep
+    # waiting through repeated cancellation requests, but only for the
+    # bounded TERM/KILL windows in _stop().
+    stopping = asyncio.create_task(_stop(proc))
+    interrupted = False
+    while not stopping.done():
+      try:
+        await asyncio.shield(stopping)
+      except asyncio.CancelledError:
+        interrupted = True
+    stopping.result()
+    try:
+      await asyncio.wait_for(pumps, 2)
+    except (asyncio.TimeoutError, asyncio.CancelledError):
+      pumps.cancel()
+      await asyncio.gather(pumps, return_exceptions=True)
+      interrupted = True
+    if cancelled or interrupted:
+      raise asyncio.CancelledError
   code = proc.returncode if proc.returncode is not None and not stopped else -1
   return Finished(code, "\n".join(err), stopped)
 
 
-async def _stop(proc: Any) -> None:
-  """Stops `proc`'s process group with `SIGTERM`, escalating to `SIGKILL`.
+async def _wait_leader(proc: Any) -> None:
+  """Waits for the OS to reap the subprocess leader, independent of its pipes.
 
-  Waits up to 5 seconds for the group leader to exit after `SIGTERM`, then sends
-  `SIGKILL` to the process group so any surviving child processes are reaped.
+  asyncio's public ``Process.wait()`` can remain pending until inherited pipe
+  descriptors close. The asyncio child watcher updates ``returncode`` as soon
+  as the leader exits, so polling it lets ``run_process`` clean up descendants
+  that would otherwise keep those pipes open indefinitely.
+  """
+  while proc.returncode is None:
+    await asyncio.sleep(0.02)
+
+
+async def _stop(proc: Any, *, term_grace: float = 1.0, kill_grace: float = 2.0) -> bool:
+  """Terminate this process group, escalate, and reap its direct child.
+
+  The subprocess is started with `start_new_session=True`, making its PID the
+  process-group ID. TERM lets ordinary child processes shut down; KILL after a
+  bounded grace removes surviving members of that same group, even if the group
+  leader exited first. The direct child is always awaited, with a bounded wait
+  after KILL so task cancellation cannot hang the evaluator protocol forever.
 
   Args:
     proc: Subprocess object started with `start_new_session=True`.
+    term_grace: Maximum graceful shutdown wait.
+    kill_grace: Maximum wait for the killed group leader to be reaped.
+
+  Returns:
+    Whether the direct subprocess was reaped.
   """
   with contextlib.suppress(ProcessLookupError):
     os.killpg(proc.pid, signal.SIGTERM)
-  with contextlib.suppress(asyncio.TimeoutError):
-    await asyncio.wait_for(proc.wait(), 5)
+  try:
+    await asyncio.wait_for(asyncio.shield(proc.wait()), max(0.0, term_grace))
+  except asyncio.TimeoutError:
+    pass
   with contextlib.suppress(ProcessLookupError):
     os.killpg(proc.pid, signal.SIGKILL)
-  await proc.wait()
+  try:
+    await asyncio.wait_for(asyncio.shield(proc.wait()), max(0.0, kill_grace))
+  except asyncio.TimeoutError:
+    return proc.returncode is not None
+  return proc.returncode is not None

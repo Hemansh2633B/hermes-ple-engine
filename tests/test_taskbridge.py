@@ -12,18 +12,19 @@
 # See the License for the specific language governing permissions and
 # limitations under the License.
 
-"""Tests for taskbridge session protocol and process control (PHASE H, items 4-6, 13-15).
+"""Tests for taskbridge session protocol and process control.
 
-Uses mocks only: no model API calls, no real subprocess, no network. Verifies
-`Session.exec/read_file/write_file/http`, `positive_int`, `time_share`,
-`mcp_allows`, the JSONL `lines` reader, and `run_process` deadline/cancellation
-behavior against a fake subprocess.
+No model API calls or network. Verifies session helpers and MCP policy with
+mocks, plus run_process behavior against fake and real local subprocesses.
 """
 
 import asyncio
 import base64
+import os
 import pathlib
 import sys
+import tempfile
+import time
 import types
 import unittest
 from unittest import mock
@@ -197,7 +198,8 @@ class RunProcessTests(unittest.IsolatedAsyncioTestCase):
                            new=fake_create_subprocess_exec), \
          mock.patch.object(taskbridge.asyncio, "shield",
                            side_effect=lambda coro: coro), \
-         mock.patch.object(taskbridge.asyncio, "wait_for", fake_wait_for):
+         mock.patch.object(taskbridge.asyncio, "wait_for", fake_wait_for), \
+         mock.patch.object(taskbridge.os, "killpg"):
       finished = await taskbridge.run_process(["bash", "-c", "true"],
                                               session, on_line=seen.append,
                                               stop_before_sec=60)
@@ -221,18 +223,91 @@ class RunProcessTests(unittest.IsolatedAsyncioTestCase):
     async def fake_wait_for(coro, timeout=None):
       wait_for_calls["n"] += 1
       if wait_for_calls["n"] == 1:
+        coro.close()
         raise asyncio.TimeoutError()
       return await coro
 
     with mock.patch.object(taskbridge.asyncio, "create_subprocess_exec",
                            new=fake_create_subprocess_exec), \
-         mock.patch.object(taskbridge.asyncio, "shield",
-                           side_effect=lambda coro: coro), \
-         mock.patch.object(taskbridge.asyncio, "wait_for", fake_wait_for):
+         mock.patch.object(taskbridge.asyncio, "wait_for", fake_wait_for), \
+         mock.patch.object(taskbridge.os, "killpg"):
       finished = await taskbridge.run_process(["sleep", "100"], session,
                                               stop_before_sec=60)
     self.assertTrue(finished.stopped)
     self.assertEqual(finished.code, -1)
+
+  @staticmethod
+  def _pid_is_live(pid):
+    try:
+      fields = pathlib.Path(f"/proc/{pid}/stat").read_text().split()
+      return fields[2] != "Z"
+    except (OSError, IndexError):
+      return False
+
+  async def _wait_pid_gone(self, pid, timeout=3):
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+      if not self._pid_is_live(pid):
+        return True
+      await asyncio.sleep(0.03)
+    return not self._pid_is_live(pid)
+
+  def _real_session(self, timeout=None):
+    task = {"type": "task", "instruction": "test process", "limits": {}}
+    session = taskbridge.Session(FakeWebSocket([]), task)
+    if timeout is not None:
+      session.deadline = time.monotonic() + timeout
+    return session
+
+  async def test_real_process_normal_exit_kills_orphaned_child_group(self):
+    with tempfile.TemporaryDirectory() as scratch:
+      pidfile = pathlib.Path(scratch) / "child.pid"
+      script = ("import pathlib,subprocess,sys; "
+                "p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)']); "
+                f"pathlib.Path({str(pidfile)!r}).write_text(str(p.pid)); print('parent done')")
+      started = time.monotonic()
+      finished = await taskbridge.run_process(
+          [sys.executable, "-c", script], self._real_session(), stop_before_sec=0
+      )
+      elapsed = time.monotonic() - started
+      child = int(pidfile.read_text())
+      self.assertEqual(finished.code, 0)
+      self.assertLess(elapsed, 5, "inherited pipe must not stall group cleanup")
+      self.assertTrue(await self._wait_pid_gone(child))
+
+  async def test_real_process_cancellation_terminates_and_reaps_group(self):
+    with tempfile.TemporaryDirectory() as scratch:
+      pidfile = pathlib.Path(scratch) / "child.pid"
+      script = ("import pathlib,subprocess,sys,time; "
+                "p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)']); "
+                f"pathlib.Path({str(pidfile)!r}).write_text(str(p.pid)); time.sleep(60)")
+      run = asyncio.create_task(taskbridge.run_process(
+          [sys.executable, "-c", script], self._real_session(), stop_before_sec=0
+      ))
+      for _ in range(100):
+        if pidfile.exists():
+          break
+        await asyncio.sleep(0.02)
+      self.assertTrue(pidfile.exists(), "child started before cancellation")
+      child = int(pidfile.read_text())
+      run.cancel()
+      with self.assertRaises(asyncio.CancelledError):
+        await run
+      self.assertTrue(await self._wait_pid_gone(child))
+
+  async def test_real_process_deadline_terminates_and_reaps(self):
+    with tempfile.TemporaryDirectory() as scratch:
+      pidfile = pathlib.Path(scratch) / "child.pid"
+      script = ("import pathlib,subprocess,sys,time; "
+                "p=subprocess.Popen([sys.executable,'-c','import time; time.sleep(60)']); "
+                f"pathlib.Path({str(pidfile)!r}).write_text(str(p.pid)); time.sleep(60)")
+      finished = await taskbridge.run_process(
+          [sys.executable, "-c", script], self._real_session(timeout=0.25),
+          stop_before_sec=0.05,
+      )
+      self.assertTrue(finished.stopped)
+      child = int(pidfile.read_text())
+      self.assertTrue(await self._wait_pid_gone(child))
 
 
 class LinesReaderTests(unittest.TestCase):
