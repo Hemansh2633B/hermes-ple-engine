@@ -1,0 +1,98 @@
+#!/usr/bin/env bash
+# Reproducible Phase 6.5 deterministic-runtime acceptance. Requires Docker,
+# uv, Git, Python 3.14, the pinned PLE checkout, and the Hermes source checkout.
+set -Eeuo pipefail
+
+ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+PLE_BENCHMARK="${PLE_BENCHMARK:-$ROOT/ple-benchmark}"
+HERMES_PIN="${HERMES_PIN:-$ROOT/hermes-pin}"
+OUT="${OUT:-${RUNNER_TEMP:-${TMPDIR:-/tmp}}/hermes-ple-phase6.5}"
+MODEL_PROXY_URL="${MODEL_PROXY_URL:-http://127.0.0.1:4010}"
+MODEL_PROXY_KEY="${MODEL_PROXY_KEY:-phase65-scripted-runtime-key}"
+PORT="${FAKE_MODEL_PORT:-4010}"
+PYTHON="${PYTHON:-python3.14}"
+WORK="$OUT/kit-work"
+MODEL_LOG="$OUT/model-requests.jsonl"
+IMAGE_LOG="$OUT/kit-build.log"
+CHECK_LOG="$OUT/kit-check.log"
+
+mkdir -p "$OUT"
+command -v docker >/dev/null || { echo "missing Docker Engine" >&2; exit 2; }
+command -v uv >/dev/null || { echo "missing uv" >&2; exit 2; }
+command -v git >/dev/null || { echo "missing git" >&2; exit 2; }
+command -v "$PYTHON" >/dev/null || { echo "missing Python 3.14 executable: $PYTHON" >&2; exit 2; }
+"$PYTHON" -c 'import sys; assert sys.version_info >= (3, 14), sys.version'
+[[ -f "$PLE_BENCHMARK/kit/__main__.py" ]] || { echo "PLE kit not found: $PLE_BENCHMARK" >&2; exit 2; }
+[[ -d "$HERMES_PIN/.git" ]] || { echo "Hermes source checkout not found: $HERMES_PIN" >&2; exit 2; }
+PIN="$(git -C "$HERMES_PIN" rev-parse HEAD)"
+[[ "$PIN" == a6a705983d77be85fa50121eb5f7768f4f6c321d ]] || {
+  echo "wrong Hermes pin: $PIN" >&2; exit 2;
+}
+
+{
+  echo "date_utc=$(date -u +%FT%TZ)"
+  echo "python=$($PYTHON --version 2>&1)"
+  echo "uv=$(uv --version)"
+  echo "git=$(git --version)"
+  echo "docker=$(docker --version)"
+  echo "ple_commit=$(git -C "$PLE_BENCHMARK" rev-parse HEAD)"
+  echo "hermes_commit=$PIN"
+  echo "disk=$(df -h "$ROOT" | tail -1)"
+  echo "docker_images_before=$(docker image ls --format '{{.Repository}}:{{.Tag}} {{.ID}}')"
+} | tee "$OUT/environment.txt"
+docker info >"$OUT/docker-info.txt"
+
+# The endpoint is a deterministic protocol stand-in, not a model and not a
+# competition credential. It listens on the host and the PLE kit routes the
+# container request through host.docker.internal and its scoped egress exception.
+"$PYTHON" "$ROOT/docs/validation/phase5/repro/fake_model.py" \
+  --port "$PORT" --log "$MODEL_LOG" --key "$MODEL_PROXY_KEY" \
+  >"$OUT/fake-model.stdout.log" 2>"$OUT/fake-model.stderr.log" &
+FAKE_PID=$!
+cleanup() {
+  kill "$FAKE_PID" 2>/dev/null || true
+  wait "$FAKE_PID" 2>/dev/null || true
+}
+trap cleanup EXIT
+"$PYTHON" - "$PORT" <<'PY'
+import socket, sys, time
+port = int(sys.argv[1])
+for _ in range(80):
+  try:
+    with socket.create_connection(("127.0.0.1", port), timeout=.25):
+      break
+  except OSError:
+    time.sleep(.25)
+else:
+  raise SystemExit(f"scripted model failed to listen on port {port}")
+PY
+
+export PLE_BENCHMARK HERMES_PIN PLE_SUBMISSION="$ROOT"
+export MODEL_PROXY_URL MODEL_PROXY_KEY
+
+# Run the official kit against the exact source tree. The build follows the
+# submission's unmodified install command, including uv sync --locked --python
+# 3.14, pin assertion, extras, thinking patch, and plugin packaging.
+uv run --project "$PLE_BENCHMARK" --python 3.14 python -m kit validate "$ROOT" \
+  2>&1 | tee "$OUT/kit-validate.log"
+uv run --project "$PLE_BENCHMARK" --python 3.14 python -m kit build "$ROOT" \
+  --work "$WORK" --rebuild 2>&1 | tee "$IMAGE_LOG"
+IMAGE="$(sed -n 's/.*serve image \([^[:space:]]*\).*/\1/p' "$IMAGE_LOG" | tail -1)"
+[[ -n "$IMAGE" ]] || { echo "could not identify built serve image" >&2; exit 3; }
+echo "$IMAGE" > "$OUT/serve-image.txt"
+
+# kit check exercises its own scripted smoke and MCP tasks. All model responses
+# come from fake_model.py; the key is disposable local test data.
+uv run --project "$PLE_BENCHMARK" --python 3.14 python -m kit check "$ROOT" \
+  --work "$WORK" 2>&1 | tee "$CHECK_LOG"
+
+# Expanded t1-t10 suite uses the exact production serve command. No source
+# monkeypatch, D1 wrapper, --frozen install, or source-tree substitution.
+uv run --project "$PLE_BENCHMARK" --python 3.14 python \
+  "$ROOT/scripts/runtime_acceptance.py" \
+  --image "$IMAGE" --model-log "$MODEL_LOG" --out "$OUT/runtime"
+
+# Preserve the final image inventory and versioned acceptance result.
+docker image ls --format '{{.Repository}}:{{.Tag}} {{.ID}}' >"$OUT/docker-images-after.txt"
+cp "$OUT/runtime/phase6.5-runtime-results.json" "$OUT/phase6.5-runtime-results.json"
+echo "Runtime acceptance artifacts: $OUT"

@@ -1,0 +1,99 @@
+name: Hermes PLE runtime acceptance
+
+on:
+  pull_request:
+    branches: [main]
+    paths:
+      - 'serve.py'
+      - 'taskbridge.py'
+      - 'task_env/**'
+      - 'submission.yaml'
+      - 'thinking_patch.py'
+      - 'scripts/runtime_acceptance.py'
+      - 'scripts/run-runtime-acceptance.sh'
+      - 'docs/validation/phase5/repro/fake_model.py'
+      - '.github/workflows/runtime-acceptance.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: runtime-acceptance-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  runtime-acceptance:
+    name: Pinned Hermes + deterministic model + PLE containers
+    runs-on: ubuntu-24.04
+    timeout-minutes: 120
+    steps:
+      - name: Check out submission
+        uses: actions/checkout@v4
+        with:
+          path: hermes-ple-engine
+
+      - name: Check out the pinned PLE kit
+        uses: actions/checkout@v4
+        with:
+          repository: google-research/ple
+          ref: 40357c967e22240509792623c54ffd4a61e044d3
+          path: ple-benchmark
+
+      - name: Check out exact Hermes source pin
+        uses: actions/checkout@v4
+        with:
+          repository: Hemansh2633B/hermes-agent
+          ref: a6a705983d77be85fa50121eb5f7768f4f6c321d
+          path: hermes-pin
+
+      - name: Set up Python 3.14
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.14'
+
+      - name: Install uv
+        uses: astral-sh/setup-uv@v6
+        with:
+          enable-cache: true
+          cache-dependency-glob: hermes-ple-engine/ple-benchmark/uv.lock
+
+      - name: Record Docker availability and pull the PLE task base
+        run: |
+          docker --version
+          docker info
+          docker pull python:3.12-slim
+          docker image ls
+
+      - name: Run exact install, official checks, and t1-t10 deterministic runtime suite
+        working-directory: hermes-ple-engine
+        env:
+          PYTHON: python3.14
+          PLE_BENCHMARK: ${{ github.workspace }}/ple-benchmark
+          HERMES_PIN: ${{ github.workspace }}/hermes-pin
+          PLE_SUBMISSION: ${{ github.workspace }}/hermes-ple-engine
+          OUT: ${{ runner.temp }}/hermes-ple-phase6.5
+          MODEL_PROXY_URL: http://127.0.0.1:4010
+          MODEL_PROXY_KEY: phase65-scripted-runtime-key
+        run: ./scripts/run-runtime-acceptance.sh
+
+      - name: Upload installation, model, process, and result evidence
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: phase6.5-runtime-acceptance-${{ github.run_id }}
+          path: |
+            ${{ runner.temp }}/hermes-ple-phase6.5/environment.txt
+            ${{ runner.temp }}/hermes-ple-phase6.5/docker-info.txt
+            ${{ runner.temp }}/hermes-ple-phase6.5/docker-images-after.txt
+            ${{ runner.temp }}/hermes-ple-phase6.5/kit-validate.log
+            ${{ runner.temp }}/hermes-ple-phase6.5/kit-build.log
+            ${{ runner.temp }}/hermes-ple-phase6.5/kit-check.log
+            ${{ runner.temp }}/hermes-ple-phase6.5/fake-model*.log
+            ${{ runner.temp }}/hermes-ple-phase6.5/model-requests.jsonl
+            ${{ runner.temp }}/hermes-ple-phase6.5/serve-image.txt
+            ${{ runner.temp }}/hermes-ple-phase6.5/phase6.5-runtime-results.json
+            ${{ runner.temp }}/hermes-ple-phase6.5/kit-work/*.log
+            ${{ runner.temp }}/hermes-ple-phase6.5/runtime/**
+          if-no-files-found: warn
+          retention-days: 30

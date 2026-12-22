@@ -1,0 +1,81 @@
+{
+  "format": "hermes-ple-phase6.5-runtime-acceptance-v1",
+  "status": "BLOCKED_ENVIRONMENT",
+  "accepted": false,
+  "environment": {
+    "repository_head": "32e18923afeebc5173dc9c58a0529372ba6f8a39",
+    "repository_branch": "arena/5b1db7a5-hermes-ple-engine",
+    "platform": "Linux x86_64; kernel 6.1.158+",
+    "python": "3.11.2",
+    "uv": null,
+    "docker_engine": null,
+    "git": "2.39.5",
+    "disk_free_at_inspection": "19 GiB",
+    "local_hermes_checkout": {
+      "path": "/tmp/hermes-pin",
+      "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d",
+      "verified": true
+    },
+    "local_ple_checkout": {
+      "path": "/tmp/ple-benchmark",
+      "commit": "40357c967e22240509792623c54ffd4a61e044d3"
+    }
+  },
+  "reason": "The current host has no Docker Engine or uv and only Python 3.11.2; production Python 3.14 locked installation and container runtime cannot be executed locally.",
+  "production_install": {
+    "attempted": false,
+    "install_command_modified": false,
+    "locked_resolution": "NOT RUN",
+    "hermes_executable_in_built_image": "NOT VERIFIED",
+    "thinking_patch_in_image": "NOT VERIFIED",
+    "plugin_loading": "NOT VERIFIED",
+    "log": null
+  },
+  "readiness": {
+    "kit_validate": "Previous Phase 6 structural validation passed; Phase 6.5 command not executed locally.",
+    "kit_check": "BLOCKED: no uv/Docker locally; hosted workflow pending.",
+    "real_model_proxy": "NOT RUN; no credentials requested or fabricated."
+  },
+  "first_model_request": null,
+  "runtime_tests": [
+    {"id": "t1", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t2", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t3", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t4", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t5", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t6", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t7", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t8a", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t8a-usage", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t8b", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t8c", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t9", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t10", "status": "BLOCKED_NOT_RUN"},
+    {"id": "t10-teardown", "status": "BLOCKED_NOT_RUN"}
+  ],
+  "model_evidence": {
+    "endpoint": "Phase 5 deterministic Anthropic-compatible fake model configured by the hosted workflow",
+    "model_request_log": null,
+    "authorization_redaction": "The fake endpoint records authorization/API-key values as symbolic redactions."
+  },
+  "process_evidence": {
+    "serve_or_task_containers_started": false,
+    "process_samples": null,
+    "gateway_exit": "NOT VERIFIED",
+    "home_cleanup": "NOT VERIFIED",
+    "container_teardown_observation": "NOT VERIFIED"
+  },
+  "workflow": ".github/workflows/runtime-acceptance.yml",
+  "reproduction_command": "scripts/run-runtime-acceptance.sh",
+  "acceptance_criteria_met": [],
+  "acceptance_criteria_blocked": [
+    "Exact production install with uv sync --locked under Python 3.14",
+    "Hermes first request to deterministic endpoint",
+    "PLE task container shell and filesystem operations",
+    "MCP discovery/invocation",
+    "t1-t10 runtime suite",
+    "kit check",
+    "deadline/cancellation and detached gateway cleanup",
+    "process identity verification before and after PLE container teardown"
+  ]
+}

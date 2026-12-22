@@ -113,7 +113,7 @@ uv run python -m kit check ../hermes-ple-engine
 
 ## Known limitations
 
-- Current Phase 6 validation: `python3 -m compileall .`, 61 unit/local-process tests, and `kit validate` pass. `kit check` and a pinned Hermes/model smoke test were not run: `uv` and Docker are absent, and model-proxy credentials/runtime are unavailable. See [`docs/validation/phase6-report.md`](docs/validation/phase6-report.md) for the evidence and limitations.
+- Phase 6 passed compilation, 61 unit/local-process tests, and structural `kit validate`; its local runtime check was blocked by missing `uv` and Docker. Phase 6.5 now adds a Docker-hosted deterministic runtime workflow, but runtime acceptance remains unverified until that workflow completes successfully. See [`docs/validation/phase6-report.md`](docs/validation/phase6-report.md) and [`docs/validation/phase6.5-runtime-acceptance.md`](docs/validation/phase6.5-runtime-acceptance.md).
 - The official 29-task evaluation has not been run; it requires the competition's model proxy credentials and Docker-based evaluation server.
 - `_ThreadedProcessHandle` is an underscored Hermes internal. It is used via the current v1.0.8 module path (`terminal_backends.environment_output`) to preserve streaming, cancellation, and process-lifecycle semantics. Compatibility tests cover its `poll`/`kill`/`wait`/`stdout`/`returncode` contract.
 - The install-time `thinking_patch.py` patches Hermes core (`agent/anthropic_thinking_policy.py`). It is idempotent and raises `SystemExit` if its anchor is not found exactly once, so a future Hermes upgrade cannot silently skip it.
