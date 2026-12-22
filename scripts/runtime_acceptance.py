@@ -510,6 +510,14 @@ async def t8_cancel(s: Suite):
         late = [r for r in requests_during if r.get("t", 0) > t1 and r.get("method") == "POST"]
         cleanup = home_cleanup_observation(st, serve_after, tmp_after)
         stream_notes = [r for r in requests_during if r.get("note") and "closed" in r["note"]]
+        egress_events = []
+        for line in st.logs("egress").decode("utf-8", "replace").splitlines():
+            try:
+                event = json.loads(line)
+            except ValueError:
+                continue
+            if event.get("host") or event.get("kind") in {"cut", "error"}:
+                egress_events.append(event)
         s.record("t8b", "Cancellation terminates the process cleanly",
                  "done within the cancel grace with the partial answer; no Hermes process left; foreground task command killed",
                  {"status": o.status, "reason": o.reason, "done_after_cancel": o.done_after_cancel,
@@ -518,6 +526,7 @@ async def t8_cancel(s: Suite):
                   "cleanup": cleanup, "closed_model_stream_notes": stream_notes,
                   "model_request_events": [{k: r.get(k) for k in ("seq", "method", "scenario", "turn", "note")}
                                            for r in requests_during],
+                  "egress_events": egress_events[-12:],
                   "model_requests_after_done": len(late)},
                  {"done_in_grace": o.done_after_cancel, "has_partial_answer": "PARTIAL-BEFORE-CANCEL" in o.final_message,
                   "no_hermes_left": cleanup["no_hermes_process"],

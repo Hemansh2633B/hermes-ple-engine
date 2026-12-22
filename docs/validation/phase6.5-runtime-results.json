@@ -4,6 +4,33 @@
   "accepted": false,
   "hosted_workflow_runs": [
     {
+      "run_id": 51126711440,
+      "head_sha": "d176fa096f59153a4591fd3eac4d7f9b93e88ae6",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51126711440",
+      "conclusion": "failure",
+      "runtime_runner": "completed; required IDs present; only t8b failed",
+      "failure_phase": "t1-t10-runtime",
+      "only_non_pass_result": {
+        "id": "t8b",
+        "status": "FAIL",
+        "observed": {
+          "elapsed_s": 32.5,
+          "final_message": "PARTIAL-BEFORE-CANCEL",
+          "done_after_cancel": true,
+          "cancelled_model_stream_closed": false,
+          "has_partial_answer": true,
+          "model_requests_after_done": 0,
+          "model_request_turns": [
+            0,
+            1
+          ]
+        },
+        "test_observation_window_seconds": 8,
+        "interpretation": "The delayed second model request was reached, but the fake endpoint did not observe client stream closure; no production adapter change is made."
+      },
+      "artifact_id": null
+    },
+    {
       "run_id": 51124382793,
       "head_sha": "8c1eaad147403ac4ae6181f3fef6cb2331787cbc",
       "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51124382793",
@@ -124,7 +151,7 @@
       "commit": "40357c967e22240509792623c54ffd4a61e044d3"
     }
   },
-  "reason": "Hosted exact installation, kit validate, kit check, and runtime tasks were executed. The t1-t10 runner reported all required IDs present; t8b remains the sole failing result because the delayed model stream close marker was not observed within the test\u2019s 3-second post-cancel window. The harness now observes for 8 seconds (beyond the fake endpoint\u2019s 5-second keepalive interval) and records model request events; successful retest and evidence review are required.",
+  "reason": "Hosted exact installation, kit validate, kit check, and runtime tasks were executed. In three full runtime attempts, the runner reported all required IDs present, with t8b the sole non-PASS result. The latest run reached scripted model turns 0 and 1 and completed within the cancel grace with its partial answer and no late model POST, but the delayed model endpoint did not observe client stream closure within eight seconds. This is an unresolved runtime integration failure; inspect egress lifecycle diagnostics and fix only if a production defect is confirmed.",
   "production_install": {
     "attempted": false,
     "install_command_modified": false,
@@ -220,7 +247,7 @@
     "All required runtime result IDs were present; all except t8b reported PASS"
   ],
   "acceptance_criteria_blocked": [
-    "Passing t8b retest with delayed model-stream closure and partial text",
+    "Confirmed cancellation closes the active delayed model stream",
     "Review of hosted installation/model/process artifacts; download endpoint unavailable in this environment",
     "Final acceptance decision"
   ]

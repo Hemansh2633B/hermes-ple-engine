@@ -136,6 +136,20 @@ uv run --project "$PLE_BENCHMARK" --python 3.14 python \
   "$ROOT/scripts/runtime_acceptance.py" \
   --image "$IMAGE" --model-log "$MODEL_LOG" --out "$OUT/runtime" \
   2>&1 | tee "$OUT/runtime-run.log"
+SUMMARY="$OUT/runtime/phase6.5-runtime-results.json"
+if [[ -s "$SUMMARY" ]]; then
+  evidence="$(python - "$SUMMARY" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+print(json.dumps({"accepted": r.get("accepted"),
+                  "first_model_request": r.get("first_model_request"),
+                  "results": [{"id": x.get("id"), "result": x.get("result")}
+                              for x in r.get("results", [])]}, separators=(",", ":")))
+PY
+)"
+  evidence="$(python -c 'import sys; s=sys.argv[1]; print(s.replace("%","%25").replace("\r","%0D").replace("\n","%0A").replace(":","%3A"))' "$evidence")"
+  echo "::notice title=Runtime evidence summary::$evidence"
+fi
 
 # Preserve the final image inventory and versioned acceptance result.
 PHASE=artifact-finalization
