@@ -35,10 +35,15 @@ import sys
 
 POLICY = pathlib.Path("agent") / "anthropic_thinking_policy.py"
 MARKER = "# hermes-opus thinking_patch.py: native replay on our endpoint"
-# the last line of anthropic_thinking_route's docstring (hermes v0.22.2)
+# The final line of anthropic_thinking_route's docstring (hermes v1.0.8,
+# commit a6a7059). The v1.0.8 source reflowed the docstring so "and
+# signature-rejection" now sits on the same line as "signatures: strip all).
+# The converter, accounting". The anchor is that final docstring line, which
+# must appear exactly once so a future Hermes upgrade cannot silently skip the
+# patch.
 ANCHOR = (
-    "    signatures: strip all). The converter, accounting and"
-    ' signature-rejection state share this."""\n'
+    "    signatures: strip all). The converter, accounting and "
+    "signature-rejection state share this.\"\"\"\n"
 )
 INJECT = (
     f"    {MARKER}\n"
