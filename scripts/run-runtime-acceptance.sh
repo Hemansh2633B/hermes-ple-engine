@@ -21,6 +21,18 @@ mkdir -p "$OUT"
 on_error() {
   rc=$?
   echo "::error title=Phase 6.5 runtime failed::phase=$PHASE exit=$rc command=${BASH_COMMAND}"
+  case "$PHASE" in
+    kit-validate) log="$OUT/kit-validate.log" ;;
+    kit-build) log="$IMAGE_LOG" ;;
+    kit-check) log="$CHECK_LOG" ;;
+    t1-t10-runtime) log="$OUT/runtime/runner.log" ;;
+    *) log="" ;;
+  esac
+  if [[ -n "$log" && -s "$log" ]]; then
+    tail -n 30 "$log" >"$OUT/failure-detail.txt"
+    detail="$(python -c 'import pathlib,sys; s=pathlib.Path(sys.argv[1]).read_text(errors="replace"); print(s.replace("%","%25").replace("\r","%0D").replace("\n","%0A").replace(":","%3A"))' "$OUT/failure-detail.txt")"
+    echo "::error title=Acceptance failure detail::$detail"
+  fi
   printf '{"phase":"%s","exit_code":%d}\n' "$PHASE" "$rc" >"$OUT/runner-failure.json"
   exit "$rc"
 }
