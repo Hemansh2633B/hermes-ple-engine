@@ -177,7 +177,12 @@ def summary_route() -> dict[str, Any]:
   route = {
       "provider": "custom",
       "model": os.environ["MODEL_NAME"],
-      "base_url": os.environ["MODEL_BASE_URL"],
+      # Claude tasks run through the Anthropic provider and have no
+      # MODEL_BASE_URL; route compaction at ANTHROPIC_BASE_URL (the gateway)
+      # so the summary call reaches the same endpoint the model uses. Any
+      # other model uses the OpenAI-compatible MODEL_BASE_URL.
+      "base_url": os.environ.get("MODEL_BASE_URL")
+      or os.environ.get("ANTHROPIC_BASE_URL", ""),
       "key_env": OPENAI_KEY_ENV,
       "timeout": AUX_TIMEOUT_SEC,
       "no_progress_timeout": AUX_TIMEOUT_SEC,
