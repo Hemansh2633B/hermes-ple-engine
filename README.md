@@ -1,72 +1,37 @@
-# hermes-opus: Hermes Agent on Claude Opus 5.5
+# Hermes PLE Engine
 
-Wraps [hermes-agent](https://github.com/NousResearch/hermes-agent)
-(`v0.22.2`) as a harness running on the Google-sponsored
-`google-cloud/claude-opus-5-5` model.
+A PLEBench submission harness based on the Hermes Agent runtime.
 
-## How it works
+## Current migration target
 
-For each task, `serve.py`:
+- Hermes fork: https://github.com/Hemansh2633B/hermes-agent
+- Hermes branch: `ple/v1.0.8`
+- Pinned Hermes commit: `a6a705983d77be85fa50121eb5f7768f4f6c321d`
+- Benchmark: https://github.com/google-research/ple
 
-1. Creates an isolated Hermes home directory containing `config.yaml` and the `task_env` plugin.
-2. Starts a `taskbridge.Relay` so the `hermes` subprocess can communicate with the task container over local HTTP.
-3. Runs `hermes chat --query-file <instruction> --format stream-json` with a `--run-budget` sized so that Hermes's wrap-up notice (sent at 80% of the budget, telling the model to stop verifying and deliver) arrives `BUDGET_MARGIN_SEC` before the task deadline.
-4. Returns Hermes's final response as `final_message` and logs token usage.
+This repository began from Google's official `sample_submissions/hermes-opus` adapter. The adapter is being ported from its original Hermes v0.22.2 pin to the exact Hermes v1.0.8 commit above.
 
-The `task_env/` plugin implements a custom Hermes terminal backend that executes
-every shell command inside the task container via the relay. Because Hermes runs
-its file tools (`read_file`, `write_file`, `patch`, `search_files`) through
-the terminal backend, file operations automatically target the task container
-too. When a task provides MCP servers, `serve.py` registers their relay URLs
-under `mcp_servers` in `config.yaml` so Hermes exposes their tools to the model.
+## Architecture
 
-Built-in Hermes toolsets that require internet access, a browser, a GUI desktop,
-or human interaction (`web`, `browser`, `vision`, `image_gen`, `clarify`,
-etc.) are disabled in `serve.py`.
+For each PLE task, `serve.py` receives the evaluator's WebSocket task session. `taskbridge.py` provides the task protocol and local relay. The Hermes `task_env` terminal plugin routes shell and file operations into the isolated task container. Task-provided MCP servers are exposed through the relay.
 
-Two Hermes behaviors are adjusted for the evaluation gateway, which Hermes
-otherwise treats as a third-party endpoint:
+## Status
 
-- By default, Hermes strips Claude's prior thinking blocks whenever the base URL
-  is not `api.anthropic.com`, forcing Claude to re-derive its reasoning on every
-  turn. At build time, `install` runs `thinking_patch.py` to teach Hermes to
-  preserve signed thinking blocks when `HERMES_NATIVE_THINKING_BASE_URL` matches
-  `ANTHROPIC_BASE_URL` (the build fails if the patch does not apply cleanly).
-- Hermes's Anthropic adapter blocks auxiliary calls to non-`api.anthropic.com`
-  URLs, which would cause context-compression summarization to fail and drop
-  middle turns. `serve.py` routes compression summaries through the
-  OpenAI-compatible `MODEL_BASE_URL` instead (`auxiliary.compression` in
-  `config.yaml`).
+The first migration pass updates the terminal environment imports and pins the Hermes source commit. This is **not yet an end-to-end compatibility claim**. The generated Hermes configuration, thinking-policy behavior, runtime lifecycle, and official evaluation still require validation.
 
-`serve.py` also sets a 1-hour request timeout and a 30-minute stream-idle
-timeout in `config.yaml` and the `HERMES_*_TIMEOUT` environment variables so
-long max-effort reasoning pauses are not cut short. By default, it requests
-`max` reasoning effort for Claude and GLM 5.2, and `high` for other models. Set
-`REASONING_EFFORT: "xhigh"` under `env:` in `submission.yaml` for Gemini 4
-Neon, Gemini 4 Hydrogen, or Gemini Helium. The model proxy strips
-`reasoning_effort` for models that do not support it.
+See [docs/compatibility/hermes-v1.0.8.md](docs/compatibility/hermes-v1.0.8.md) for the source audit and pending checks.
 
-| File | Purpose |
-|---|---|
-| `submission.yaml` | Clones the pinned `hermes-agent` release (checking its commit), installs it into `/opt/harness/venv` with `uv`, patches it, and runs `serve.py` |
-| `thinking_patch.py` | Install-time patch so Hermes sends Claude's earlier thinking back on the evaluation gateway |
-| `serve.py` | Generates per-task Hermes config, launches `hermes`, and returns its final output |
-| `task_env/` | Hermes terminal backend plugin that routes shell and file operations to the task container |
-| `taskbridge.py` | Serve protocol and local HTTP relay (shared across Python samples) |
+## Local validation
 
-Note: `serve.py` needs only `websockets` (via `taskbridge.py`), which `hermes-agent`'s lockfile already installs. It writes `config.yaml` as JSON, which YAML parsers also read, because Hermes does not install PyYAML.
+From the PLE benchmark repository, use its documented environment and commands:
 
-## Customizing
+```bash
+uv run python -m kit check ../hermes-ple-engine
+uv run python eval/run.py ../hermes-ple-engine
+```
 
-To switch models, change `model_api` in `submission.yaml` to any model in
-[`docs/models.md`](../../docs/models.md). `serve.py` routes Claude models
-(`google-cloud/claude-*`, or `anthropic/<model>` in a local run with your own
-`ANTHROPIC_API_KEY`) through Hermes's native Anthropic provider, and all other
-models through its OpenAI-compatible provider using `MODEL_BASE_URL`.
+The evaluation command requires the appropriate model proxy credentials and should be run only after the readiness check passes.
 
-In `serve.py`, you can also tune `MAX_TURNS` (maximum tool-calling turns,
-500 by default as in Hermes, so the task's time limit ends a run),
-`BUDGET_MARGIN_SEC` (how early before the task deadline Hermes is told to wrap
-up), `AUX_TIMEOUT_SEC` (the timeout of the compressor's summary call),
-`REQUEST_TIMEOUT_SEC` and `STREAM_IDLE_SEC` (the model calls' timeouts), and
-`DISABLED_TOOLSETS`.
+## Licensing
+
+The PLE adapter files retain their original Google LLC Apache 2.0 notices. Hermes Agent is distributed separately under its upstream MIT license. Consult each repository's license for its terms.
