@@ -4,6 +4,29 @@
   "accepted": false,
   "hosted_workflow_runs": [
     {
+      "run_id": 51124382793,
+      "head_sha": "8c1eaad147403ac4ae6181f3fef6cb2331787cbc",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51124382793",
+      "conclusion": "failure",
+      "runtime_runner": "completed; required IDs present; only t8b failed",
+      "failure_phase": "t1-t10-runtime",
+      "only_non_pass_result": {
+        "id": "t8b",
+        "status": "FAIL",
+        "observed": {
+          "elapsed_s": 32.5,
+          "final_message": "PARTIAL-BEFORE-CANCEL",
+          "done_after_cancel": true,
+          "cancelled_model_stream_closed": false,
+          "has_partial_answer": true,
+          "model_requests_after_done": 0
+        },
+        "test_observation_window_seconds": 3,
+        "next_change": "Extend post-cancel observation beyond the deterministic endpoint 5-second keepalive interval; capture request scenario/turn events."
+      },
+      "artifact_id": null
+    },
+    {
       "run_id": 51121827650,
       "head_sha": "8dd08d22443e6d5a2b1bc93bd15436dd17a9305f",
       "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51121827650",
@@ -101,7 +124,7 @@
       "commit": "40357c967e22240509792623c54ffd4a61e044d3"
     }
   },
-  "reason": "Hosted install/build and official checks completed, and the scripted runtime suite ran. The runner summary reported required IDs present, with t8b the sole failing result: five-second cancellation fired before evidence of the delayed model-stream cancellation. The t8b trigger is lengthened to 30 seconds; a successful rerun and evidence review are still required.",
+  "reason": "Hosted exact installation, kit validate, kit check, and runtime tasks were executed. The t1-t10 runner reported all required IDs present; t8b remains the sole failing result because the delayed model stream close marker was not observed within the test\u2019s 3-second post-cancel window. The harness now observes for 8 seconds (beyond the fake endpoint\u2019s 5-second keepalive interval) and records model request events; successful retest and evidence review are required.",
   "production_install": {
     "attempted": false,
     "install_command_modified": false,

@@ -499,19 +499,25 @@ async def t8_cancel(s: Suite):
         # Leave enough startup margin for Hermes to receive the first scripted turn
         # and enter the deliberately delayed second model response before PLE sends cancel.
         rl, o, t0, t1 = await s.run_task(st, task, "[[P5:cancel]] Long task.", cancel_after=30)
-        serve_after, tmp_after = await wait_idle(st, 3)
+        # The deterministic endpoint emits keepalive pings every five seconds;
+        # observe beyond one full ping interval so socket-close evidence is not
+        # missed merely because cancellation landed just before the next ping.
+        serve_after, tmp_after = await wait_idle(st, 8)
         task_after = procs(task)
         s.save("t8-cancel", st, o, {"serve_procs": serve_after, "task_procs": task_after,
                                       "process_samples": s.process_history[-1]})
-        late = [r for r in s.model_requests(t1) if r.get("method") == "POST"]
+        requests_during = s.model_requests(t0, time.time())
+        late = [r for r in requests_during if r.get("t", 0) > t1 and r.get("method") == "POST"]
         cleanup = home_cleanup_observation(st, serve_after, tmp_after)
-        stream_notes = [r for r in s.model_requests(t0) if r.get("note") and "closed" in r["note"]]
+        stream_notes = [r for r in requests_during if r.get("note") and "closed" in r["note"]]
         s.record("t8b", "Cancellation terminates the process cleanly",
                  "done within the cancel grace with the partial answer; no Hermes process left; foreground task command killed",
                  {"status": o.status, "reason": o.reason, "done_after_cancel": o.done_after_cancel,
                   "elapsed_s": round(t1 - t0, 1), "final_message": o.final_message[:400], "usage": o.usage,
                   "serve_procs": serve_after, "serve_tmp": tmp_after, "task_procs": task_after,
                   "cleanup": cleanup, "closed_model_stream_notes": stream_notes,
+                  "model_request_events": [{k: r.get(k) for k in ("seq", "method", "scenario", "turn", "note")}
+                                           for r in requests_during],
                   "model_requests_after_done": len(late)},
                  {"done_in_grace": o.done_after_cancel, "has_partial_answer": "PARTIAL-BEFORE-CANCEL" in o.final_message,
                   "no_hermes_left": cleanup["no_hermes_process"],
