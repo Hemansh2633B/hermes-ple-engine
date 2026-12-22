@@ -1,0 +1,982 @@
+time="2026-12-22T15:44:29.746680324Z" level=info msg="Starting up"
+time="2026-12-22T15:44:29.747896529Z" level=info msg="containerd not running, starting managed containerd"
+time="2026-12-22T15:44:29.748668087Z" level=info msg="started new containerd process" address=/var/run/docker/containerd/containerd.sock binary=/usr/local/bin/containerd module=supervisor pid=30688
+time="2026-12-22T15:44:29Z" level=warning msg="Configuration migrated from version 2, use `containerd config migrate` to avoid migration" t="14.461µs"
+time="2026-12-22T15:44:29.761941369Z" level=info msg="starting containerd" revision= version=v2.4.3
+time="2026-12-22T15:44:29.762105216Z" level=info msg="loading plugin" id=io.containerd.content.v1.content type=io.containerd.content.v1
+time="2026-12-22T15:44:29.762227374Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/var/lib/docker/containerd/daemon/io.containerd.content.v1.content
+time="2026-12-22T15:44:29.762240484Z" level=info msg="loading plugin" id=io.containerd.image-verifier.v1.bindir type=io.containerd.image-verifier.v1
+time="2026-12-22T15:44:29.762248307Z" level=info msg="loading plugin" id=io.containerd.internal.v1.opt type=io.containerd.internal.v1
+time="2026-12-22T15:44:29.762315222Z" level=info msg="loading plugin" id=io.containerd.warning.v1.deprecations type=io.containerd.warning.v1
+time="2026-12-22T15:44:29.762322913Z" level=info msg="loading plugin" id=io.containerd.event.v1.exchange type=io.containerd.event.v1
+time="2026-12-22T15:44:29.762363499Z" level=info msg="loading plugin" id=io.containerd.mount-handler.v1.erofs type=io.containerd.mount-handler.v1
+time="2026-12-22T15:44:29.762376857Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+time="2026-12-22T15:44:29.762449467Z" level=info msg="skip loading plugin" error="no scratch file generator: skip plugin" id=io.containerd.snapshotter.v1.blockfile type=io.containerd.snapshotter.v1
+time="2026-12-22T15:44:29.762457697Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.native type=io.containerd.snapshotter.v1
+time="2026-12-22T15:44:29.762489983Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.overlayfs type=io.containerd.snapshotter.v1
+time="2026-12-22T15:44:29.762594306Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+time="2026-12-22T15:44:29.762635242Z" level=info msg="skip loading plugin" error="lstat /var/lib/docker/containerd/daemon/io.containerd.snapshotter.v1.zfs: no such file or directory: skip plugin" id=io.containerd.snapshotter.v1.zfs type=io.containerd.snapshotter.v1
+time="2026-12-22T15:44:29.762643122Z" level=info msg="loading plugin" id=io.containerd.monitor.task.v1.cgroups type=io.containerd.monitor.task.v1
+time="2026-12-22T15:44:29.762841412Z" level=info msg="loading plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+time="2026-12-22T15:44:29.762941638Z" level=info msg="skip loading plugin" error="EROFS unsupported, please `modprobe erofs`: skip plugin" id=io.containerd.snapshotter.v1.erofs type=io.containerd.snapshotter.v1
+time="2026-12-22T15:44:29.762949552Z" level=info msg="loading plugin" id=io.containerd.metadata.v1.bolt type=io.containerd.metadata.v1
+time="2026-12-22T15:44:29.763000785Z" level=info msg="metadata content store policy set" policy=shared
+time="2026-12-22T15:44:29.764889525Z" level=info msg="loading plugin" id=io.containerd.gc.v1.scheduler type=io.containerd.gc.v1
+time="2026-12-22T15:44:29.764947864Z" level=info msg="loading plugin" id=io.containerd.server.v1.metrics type=io.containerd.server.v1
+time="2026-12-22T15:44:29.764979675Z" level=info msg="skip loading plugin" error="skip plugin" id=io.containerd.server.v1.metrics type=io.containerd.server.v1
+time="2026-12-22T15:44:29.764989316Z" level=info msg="loading plugin" id=io.containerd.tracing.processor.v1.otlp type=io.containerd.tracing.processor.v1
+time="2026-12-22T15:44:29.764998043Z" level=info msg="skip loading plugin" error="skip plugin: tracing endpoint not configured" id=io.containerd.tracing.processor.v1.otlp type=io.containerd.tracing.processor.v1
+time="2026-12-22T15:44:29.765022067Z" level=info msg="loading plugin" id=io.containerd.internal.v1.tracing type=io.containerd.internal.v1
+time="2026-12-22T15:44:29.765029188Z" level=info msg="skip loading plugin" error="skip plugin: tracing endpoint not configured" id=io.containerd.internal.v1.tracing type=io.containerd.internal.v1
+time="2026-12-22T15:44:29.765034621Z" level=info msg="loading plugin" id=io.containerd.nri.v1.nri type=io.containerd.nri.v1
+time="2026-12-22T15:44:29.765142513Z" level=info msg="built-in NRI default validator is disabled"
+time="2026-12-22T15:44:29.765151041Z" level=info msg="runtime interface created"
+time="2026-12-22T15:44:29.765154087Z" level=info msg="created NRI interface"
+time="2026-12-22T15:44:29.765179298Z" level=info msg="loading plugin" id=io.containerd.ttrpc.v1.otelttrpc type=io.containerd.ttrpc.v1
+time="2026-12-22T15:44:29.765189116Z" level=info msg="loading plugin" id=io.containerd.service.v1.containers-service type=io.containerd.service.v1
+time="2026-12-22T15:44:29.765217210Z" level=info msg="loading plugin" id=io.containerd.service.v1.content-service type=io.containerd.service.v1
+time="2026-12-22T15:44:29.765226978Z" level=info msg="loading plugin" id=io.containerd.differ.v1.erofs type=io.containerd.differ.v1
+time="2026-12-22T15:44:29.765287383Z" level=info msg="skip loading plugin" error="failed to check mkfs.erofs availability: failed to run mkfs.erofs --help: exec: \"mkfs.erofs\": executable file not found in $PATH: skip plugin" id=io.containerd.differ.v1.erofs type=io.containerd.differ.v1
+time="2026-12-22T15:44:29.765295951Z" level=info msg="loading plugin" id=io.containerd.mount-manager.v1.bolt type=io.containerd.mount-manager.v1
+time="2026-12-22T15:44:29.765387873Z" level=info msg="loading plugin" id=io.containerd.differ.v1.walking type=io.containerd.differ.v1
+time="2026-12-22T15:44:29.765398017Z" level=info msg="loading plugin" id=io.containerd.service.v1.diff-service type=io.containerd.service.v1
+time="2026-12-22T15:44:29.765405856Z" level=info msg="loading plugin" id=io.containerd.service.v1.images-service type=io.containerd.service.v1
+time="2026-12-22T15:44:29.765412680Z" level=info msg="loading plugin" id=io.containerd.service.v1.introspection-service type=io.containerd.service.v1
+time="2026-12-22T15:44:29.765422883Z" level=info msg="loading plugin" id=io.containerd.service.v1.namespaces-service type=io.containerd.service.v1
+time="2026-12-22T15:44:29.765433976Z" level=info msg="loading plugin" id=io.containerd.service.v1.snapshots-service type=io.containerd.service.v1
+time="2026-12-22T15:44:29.765439859Z" level=info msg="loading plugin" id=io.containerd.shim.v1.manager type=io.containerd.shim.v1
+time="2026-12-22T15:44:29.765447175Z" level=info msg="loading plugin" id=io.containerd.runtime.v2.task type=io.containerd.runtime.v2
+time="2026-12-22T15:44:29.765499670Z" level=info msg="loading plugin" id=io.containerd.service.v1.tasks-service type=io.containerd.service.v1
+time="2026-12-22T15:44:29.765519224Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.containers type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765528227Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.content type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765533525Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.diff type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765539513Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.events type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765546305Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.images type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765552577Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.introspection type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765563363Z" level=info msg="loading plugin" id=io.containerd.lease.v1.manager type=io.containerd.lease.v1
+time="2026-12-22T15:44:29.765574162Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.leases type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765585018Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.mounts type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765590113Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.namespaces type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765597501Z" level=info msg="loading plugin" id=io.containerd.sandbox.controller.v1.shim type=io.containerd.sandbox.controller.v1
+time="2026-12-22T15:44:29.765637400Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.sandbox-controllers type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765649623Z" level=info msg="loading plugin" id=io.containerd.sandbox.store.v1.local type=io.containerd.sandbox.store.v1
+time="2026-12-22T15:44:29.765655618Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.sandboxes type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765668929Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.snapshots type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765675801Z" level=info msg="loading plugin" id=io.containerd.streaming.v1.manager type=io.containerd.streaming.v1
+time="2026-12-22T15:44:29.765682299Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.streaming type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765689780Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.tasks type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765701713Z" level=info msg="loading plugin" id=io.containerd.transfer.v1.local type=io.containerd.transfer.v1
+time="2026-12-22T15:44:29.765728984Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.transfer type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765744547Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.version type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765751069Z" level=info msg="loading plugin" id=io.containerd.grpc.v1.healthcheck type=io.containerd.grpc.v1
+time="2026-12-22T15:44:29.765764523Z" level=info msg="loading plugin" id=io.containerd.server.v1.ttrpc type=io.containerd.server.v1
+time="2026-12-22T15:44:29.765826803Z" level=info msg="loading plugin" id=io.containerd.monitor.container.v1.restart type=io.containerd.monitor.container.v1
+time="2026-12-22T15:44:29.765884684Z" level=info msg="loading plugin" id=io.containerd.metrics.v1.grpc-prometheus type=io.containerd.metrics.v1
+time="2026-12-22T15:44:29.765914221Z" level=info msg="loading plugin" id=io.containerd.metrics.v1.grpc-otel type=io.containerd.metrics.v1
+time="2026-12-22T15:44:29.765933167Z" level=info msg="loading plugin" id=io.containerd.server.v1.grpc type=io.containerd.server.v1
+time="2026-12-22T15:44:29.769460160Z" level=info msg="loading plugin" id=io.containerd.server.v1.grpc-tcp type=io.containerd.server.v1
+time="2026-12-22T15:44:29.769532437Z" level=info msg="skip loading plugin" error="skip plugin" id=io.containerd.server.v1.grpc-tcp type=io.containerd.server.v1
+time="2026-12-22T15:44:29.769546370Z" level=info msg="loading plugin" id=io.containerd.http.v1.pprof type=io.containerd.http.v1
+time="2026-12-22T15:44:29.769600330Z" level=info msg="loading plugin" id=io.containerd.server.v1.debug type=io.containerd.server.v1
+time="2026-12-22T15:44:29.770644594Z" level=info msg=serving... address=/var/run/docker/containerd/containerd.sock.ttrpc
+time="2026-12-22T15:44:29.770689756Z" level=info msg="starting GRPC server" address=/var/run/docker/containerd/containerd.sock gid=0 uid=0
+time="2026-12-22T15:44:29.770760164Z" level=info msg=serving... address=/var/run/docker/containerd/containerd.sock
+time="2026-12-22T15:44:29.770823692Z" level=info msg=serving... address=/var/run/docker/containerd/containerd-debug.sock
+time="2026-12-22T15:44:29.770859981Z" level=info msg="containerd successfully booted in 0.010704s"
+time="2026-12-22T15:44:29.781876217Z" level=info msg="started managed containerd" binary=/usr/local/bin/containerd module=supervisor pid=30688
+time="2026-12-22T15:44:29.782236856Z" level=info msg="OTEL tracing is not configured, using no-op tracer provider"
+time="2026-12-22T15:44:29.782343047Z" level=info msg="CDI directory does not exist, skipping" dir=/etc/cdi
+time="2026-12-22T15:44:29.782365208Z" level=info msg="CDI directory does not exist, skipping" dir=/var/run/cdi
+time="2026-12-22T15:44:29.794251850Z" level=info msg="loaded extension" extension=org.mobyproject.namesgenerator.legacy.v1 origin=builtin providers="[org.mobyproject.extension.containernamegenerator.v0 org.mobyproject.extension.servicenamegenerator.v0]"
+time="2026-12-22T15:44:29.794303259Z" level=info msg="loaded extension" extension=org.mobyproject.storage.bbolt.v0 origin=builtin providers="[org.mobyproject.extension.storage.kv.v0]"
+time="2026-12-22T15:44:29.794317739Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.config.v0 origin=builtin providers="[org.mobyproject.extension.daemon.config.v0]"
+time="2026-12-22T15:44:29.794331025Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.monolith.v0 origin=builtin providers="[org.mobyproject.extension.container.state.v0]"
+time="2026-12-22T15:44:29.794345050Z" level=info msg="loaded extension" extension=org.mobyproject.daemon.api.v0 origin=builtin providers="[org.mobyproject.extension.daemon.api.v0]"
+time="2026-12-22T15:44:29.794753740Z" level=info msg="Creating a containerd client" address=/var/run/docker/containerd/containerd.sock timeout=1m0s
+time="2026-12-22T15:44:29.795322379Z" level=warning msg="failed check for fsverity support" error="enable fsverity failed: operation not supported" path=/var/lib/docker/plugins/storage
+time="2026-12-22T15:44:29.798684403Z" level=info msg="Loading containers: start."
+time="2026-12-22T15:44:29.798713603Z" level=info msg="NRI is disabled"
+time="2026-12-22T15:44:29.798720140Z" level=info msg="Starting daemon with containerd snapshotter integration enabled"
+time="2026-12-22T15:44:29.801646643Z" level=info msg="Restoring containers: start."
+time="2026-12-22T15:44:29.854611288Z" level=info msg="Deleting nftables IPv4 rules" error="running nft: /dev/stdin:1:17-30: Error: Could not process rule: No such file or directory\ndelete table ip docker-bridges\n                ^^^^^^^^^^^^^^\n exit status 1"
+time="2026-12-22T15:44:29.870600698Z" level=info msg="Deleting nftables IPv6 rules" error="running nft: /dev/stdin:1:18-31: Error: Could not process rule: No such file or directory\ndelete table ip6 docker-bridges\n                 ^^^^^^^^^^^^^^\n exit status 1"
+time="2026-12-22T15:44:30.172387072Z" level=info msg="Loading containers: done."
+time="2026-12-22T15:44:30.179021736Z" level=warning msg="Failed to find docker-init" error="exec: \"docker-init\": executable file not found in $PATH"
+time="2026-12-22T15:44:30.179131662Z" level=info msg="Docker daemon" commit=docker-v29.10.2 containerd-snapshotter=true storage-driver=overlayfs version=29.10.2
+time="2026-12-22T15:44:30.179201837Z" level=info msg="Initializing buildkit"
+time="2026-12-22T15:44:30.332874973Z" level=info msg="Completed buildkit initialization"
+time="2026-12-22T15:44:30.342174348Z" level=info msg="Daemon has completed initialization"
+time="2026-12-22T15:44:30.342300647Z" level=info msg="API listen on /var/run/docker.sock"
+time="2026-12-22T15:44:45.182840356Z" level=warning msg="Failed to find docker-init" error="exec: \"docker-init\": executable file not found in $PATH"
+time="2026-12-22T15:44:45.236555141Z" level=warning msg="Failed to find docker-init" error="exec: \"docker-init\": executable file not found in $PATH"
+time="2026-12-22T15:52:28.999717268Z" level=warning msg="Failed to find docker-init" error="exec: \"docker-init\": executable file not found in $PATH" spanID=f32a77feb423549f traceID=2122e4b8aa46ce6e7aa0e49acd7267d5
+time="2026-12-22T15:52:34.044354439Z" level=warning msg="healthcheck failed" actualDuration=3.572323ms error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" timeout=15s
+time="2026-12-22T15:52:36.668007765Z" level=warning msg="Failed to find docker-init" error="exec: \"docker-init\": executable file not found in $PATH" spanID=0147edda124a7dd5 traceID=8cf366f3a30725409e2799cea9e76e66
+time="2026-12-22T15:52:39.040003691Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\""
+time="2026-12-22T15:52:39.059197032Z" level=warning msg="healthcheck failed" actualDuration=1.006667ms error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" timeout=15s
+time="2026-12-22T15:52:41.671883935Z" level=warning msg="healthcheck failed" actualDuration="230.626µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" timeout=15s
+time="2026-12-22T15:52:44.059077887Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\""
+time="2026-12-22T15:52:46.672312147Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\""
+time="2026-12-22T15:53:20.325718550Z" level=info msg="connecting to shim 51357bfb3070627f1f59e8039b1e5d01bc6011e90a3c08d5837af349b7328754" address="unix:///run/containerd/s/e49013345e449c277804122108a037ffbcbc8721b3a1eaf9dd29046fb5c9ad63" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:53:20.470821163Z" level=info msg="sbJoin: gwep4 ''->'1c9d624ecd90', gwep6 ''->''" eid=1c9d624ecd90 ep=peaceful_aryabhata net=bridge nid=909d8e362fc7
+time="2026-12-22T15:53:20.472710965Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.17.0.2
+time="2026-12-22T15:53:20.611039966Z" level=info msg="shim disconnected" id=51357bfb3070627f1f59e8039b1e5d01bc6011e90a3c08d5837af349b7328754 namespace=moby
+time="2026-12-22T15:53:20.611084997Z" level=info msg="cleaning up after shim disconnected" id=51357bfb3070627f1f59e8039b1e5d01bc6011e90a3c08d5837af349b7328754 namespace=moby
+time="2026-12-22T15:53:20.611090946Z" level=info msg="cleaning up dead shim" id=51357bfb3070627f1f59e8039b1e5d01bc6011e90a3c08d5837af349b7328754 namespace=moby
+time="2026-12-22T15:53:20.611436472Z" level=info msg="received task-delete event from containerd" container=51357bfb3070627f1f59e8039b1e5d01bc6011e90a3c08d5837af349b7328754 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:53:20.628183358Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.17.0.2
+time="2026-12-22T15:53:20.769070456Z" level=info msg="connecting to shim 9e5dcb3cce3b9f97cc913f57eaae05ba6c56386e6b57ddd794c337d3cb363710" address="unix:///run/containerd/s/5fe18bb51151f7f5727d8d479a4906401c08ecb957e1ab689611a92ab7c70371" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:53:20.868871596Z" level=info msg="sbJoin: gwep4 ''->'a11da4f3e76f', gwep6 ''->''" eid=a11da4f3e76f ep=dreamy_chaplygin net=bridge nid=909d8e362fc7
+time="2026-12-22T15:53:20.868944281Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.17.0.2
+time="2026-12-22T15:53:21.227640890Z" level=info msg="received task-delete event from containerd" container=9e5dcb3cce3b9f97cc913f57eaae05ba6c56386e6b57ddd794c337d3cb363710 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:53:21.228035184Z" level=info msg="shim disconnected" id=9e5dcb3cce3b9f97cc913f57eaae05ba6c56386e6b57ddd794c337d3cb363710 namespace=moby
+time="2026-12-22T15:53:21.228061910Z" level=info msg="cleaning up after shim disconnected" id=9e5dcb3cce3b9f97cc913f57eaae05ba6c56386e6b57ddd794c337d3cb363710 namespace=moby
+time="2026-12-22T15:53:21.228067323Z" level=info msg="cleaning up dead shim" id=9e5dcb3cce3b9f97cc913f57eaae05ba6c56386e6b57ddd794c337d3cb363710 namespace=moby
+time="2026-12-22T15:53:21.241351564Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.17.0.2
+time="2026-12-22T15:53:21.412054301Z" level=info msg="connecting to shim b49fc1a953811427af58637e953e985d7e3c1dbb80f025141611e14a36a2eeef" address="unix:///run/containerd/s/83e71b35ff26d5b61f37f9cf20ffc4ac5b734dd5a5b64fed832864f4865de502" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:53:21.516664414Z" level=info msg="sbJoin: gwep4 ''->'400685b215d0', gwep6 ''->''" eid=400685b215d0 ep=thirsty_mcclintock net=bridge nid=909d8e362fc7
+time="2026-12-22T15:53:21.516731758Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.17.0.2
+time="2026-12-22T15:53:21.681102331Z" level=warning msg="healthcheck failed" actualDuration="340.702µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" timeout=15s
+time="2026-12-22T15:53:26.680741508Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\""
+time="2026-12-22T15:53:29.272730475Z" level=info msg="received task-delete event from containerd" container=b49fc1a953811427af58637e953e985d7e3c1dbb80f025141611e14a36a2eeef module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:53:29.273110627Z" level=info msg="shim disconnected" id=b49fc1a953811427af58637e953e985d7e3c1dbb80f025141611e14a36a2eeef namespace=moby
+time="2026-12-22T15:53:29.273161999Z" level=info msg="cleaning up after shim disconnected" id=b49fc1a953811427af58637e953e985d7e3c1dbb80f025141611e14a36a2eeef namespace=moby
+time="2026-12-22T15:53:29.273174471Z" level=info msg="cleaning up dead shim" id=b49fc1a953811427af58637e953e985d7e3c1dbb80f025141611e14a36a2eeef namespace=moby
+time="2026-12-22T15:53:29.289036812Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.17.0.2
+time="2026-12-22T15:53:49.717029976Z" level=warning msg="Failed to find docker-init" error="exec: \"docker-init\": executable file not found in $PATH"
+time="2026-12-22T15:53:49.789993969Z" level=info msg="connecting to shim 959d62104df1d640bed55331e731a313a809af2e62e1d438a4ad5e3ffd3149eb" address="unix:///run/containerd/s/5e9a3647f2330a0fb044ee63c2e3617ccb369ad412a7b5f3506a31730e77b17c" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:53:49.904901959Z" level=info msg="sbJoin: gwep4 ''->'1bc101e50a7d', gwep6 ''->''" eid=1bc101e50a7d ep=plebench-build-hermes-ple-engine-f987b0f7 net=bridge nid=909d8e362fc7
+time="2026-12-22T15:53:49.905040460Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.17.0.2
+time="2026-12-22T15:54:11.172846600Z" level=info msg="received task-delete event from containerd" container=959d62104df1d640bed55331e731a313a809af2e62e1d438a4ad5e3ffd3149eb module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:54:11.173326118Z" level=info msg="shim disconnected" id=959d62104df1d640bed55331e731a313a809af2e62e1d438a4ad5e3ffd3149eb namespace=moby
+time="2026-12-22T15:54:11.173376272Z" level=info msg="cleaning up after shim disconnected" id=959d62104df1d640bed55331e731a313a809af2e62e1d438a4ad5e3ffd3149eb namespace=moby
+time="2026-12-22T15:54:11.173384928Z" level=info msg="cleaning up dead shim" id=959d62104df1d640bed55331e731a313a809af2e62e1d438a4ad5e3ffd3149eb namespace=moby
+time="2026-12-22T15:54:11.194511304Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.17.0.2
+2026/12/22 15:55:13 http2: server: error reading preface from client @: read unix /var/run/docker.sock->@: read: connection reset by peer
+time="2026-12-22T15:55:33.682798500Z" level=warning msg="Failed to find docker-init" error="exec: \"docker-init\": executable file not found in $PATH"
+time="2026-12-22T15:55:33.767185325Z" level=info msg="connecting to shim 78c627d3e96c2701052caa5d3a89cd40b3274399eb697b2c53004559c1b4a35f" address="unix:///run/containerd/s/7d9e177bd3f0859bb41d3b6e5ed310bec604146f9bfe24d5f564c810d344b0eb" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:55:33.868121471Z" level=info msg="sbJoin: gwep4 ''->'0d521ba2fb62', gwep6 ''->''" eid=0d521ba2fb62 ep=plebench-build-hermes-ple-engine-5edd9b6f net=bridge nid=909d8e362fc7
+time="2026-12-22T15:55:33.868193504Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.17.0.2
+time="2026-12-22T15:56:50.804633186Z" level=info msg="shim disconnected" id=78c627d3e96c2701052caa5d3a89cd40b3274399eb697b2c53004559c1b4a35f namespace=moby
+time="2026-12-22T15:56:50.804699566Z" level=info msg="cleaning up after shim disconnected" id=78c627d3e96c2701052caa5d3a89cd40b3274399eb697b2c53004559c1b4a35f namespace=moby
+time="2026-12-22T15:56:50.804709919Z" level=info msg="cleaning up dead shim" id=78c627d3e96c2701052caa5d3a89cd40b3274399eb697b2c53004559c1b4a35f namespace=moby
+time="2026-12-22T15:56:50.804720161Z" level=info msg="received task-delete event from containerd" container=78c627d3e96c2701052caa5d3a89cd40b3274399eb697b2c53004559c1b4a35f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:56:50.823034788Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.17.0.2
+2026/12/22 15:56:52 http2: server: error reading preface from client @: read unix /var/run/docker.sock->@: read: connection reset by peer
+time="2026-12-22T15:56:52.934806680Z" level=warning msg="Failed to find docker-init" error="exec: \"docker-init\": executable file not found in $PATH" spanID=b3cdc56c018e9938 traceID=a8b3eb6f644041b4293972a2822da129
+time="2026-12-22T15:56:57.962410554Z" level=warning msg="healthcheck failed" actualDuration="157.582µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" timeout=15s
+time="2026-12-22T15:57:02.962703399Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\""
+time="2026-12-22T15:57:49.374882115Z" level=info msg="connecting to shim 7d54f8311a1d52866ff84898e020723065c171f3669992103fc48cd269e71003" address="unix:///run/containerd/s/03d6bc1548c01a548572c9fef0c2ac9acb17428ae780aa1d3aecaecaa888c113" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:57:49.511501159Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=c67166dc1425 ep=plebench-egress-b0d69d8c9804 net=plebench-net-b0d69d8c9804 nid=db3868cd5bc5
+time="2026-12-22T15:57:49.511607916Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:57:49.537652580Z" level=info msg="sbJoin: gwep4 ''->'c9292f08b0ff', gwep6 ''->''" eid=c9292f08b0ff ep=plebench-egress-b0d69d8c9804 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:57:49.642657680Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:57:50.090836399Z" level=info msg="connecting to shim 159253943cefa1f0ba617197b6448fd3a5c6c5088354fe608ecf638e692ce22e" address="unix:///run/containerd/s/c22fdd92d51e65d80c9fdac69b66895d84a94b37c298192e3a11e5ca50d58f3d" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:57:50.227667551Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=ebaf849771e4 ep=plebench-serve-b0d69d8c9804 net=plebench-net-b0d69d8c9804 nid=db3868cd5bc5
+time="2026-12-22T15:57:50.227748714Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:57:50.768168745Z" level=info msg="received task-delete event from containerd" container=159253943cefa1f0ba617197b6448fd3a5c6c5088354fe608ecf638e692ce22e module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:57:50.768593591Z" level=info msg="shim disconnected" id=159253943cefa1f0ba617197b6448fd3a5c6c5088354fe608ecf638e692ce22e namespace=moby
+time="2026-12-22T15:57:50.768639505Z" level=info msg="cleaning up after shim disconnected" id=159253943cefa1f0ba617197b6448fd3a5c6c5088354fe608ecf638e692ce22e namespace=moby
+time="2026-12-22T15:57:50.768645807Z" level=info msg="cleaning up dead shim" id=159253943cefa1f0ba617197b6448fd3a5c6c5088354fe608ecf638e692ce22e namespace=moby
+time="2026-12-22T15:57:50.890870763Z" level=info msg="received task-delete event from containerd" container=7d54f8311a1d52866ff84898e020723065c171f3669992103fc48cd269e71003 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:57:50.891170194Z" level=info msg="shim disconnected" id=7d54f8311a1d52866ff84898e020723065c171f3669992103fc48cd269e71003 namespace=moby
+time="2026-12-22T15:57:50.891196485Z" level=info msg="cleaning up after shim disconnected" id=7d54f8311a1d52866ff84898e020723065c171f3669992103fc48cd269e71003 namespace=moby
+time="2026-12-22T15:57:50.891202084Z" level=info msg="cleaning up dead shim" id=7d54f8311a1d52866ff84898e020723065c171f3669992103fc48cd269e71003 namespace=moby
+time="2026-12-22T15:57:50.978623643Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:57:51.542026893Z" level=info msg="connecting to shim ba78ab0e68a4308cf7794351e67091bdc605e1b6c5fc0ed52997950284cd639d" address="unix:///run/containerd/s/f0d7c3aa5911080f52c82b69d60ab45a3b822c36df0e40c4be1fe463bd52b875" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:57:51.668747105Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=eed7e363a08e ep=plebench-egress-5e09696b9e96 net=plebench-net-5e09696b9e96 nid=7c39e025d699
+time="2026-12-22T15:57:51.668816154Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:57:51.687522873Z" level=info msg="sbJoin: gwep4 ''->'468d163516f2', gwep6 ''->''" eid=468d163516f2 ep=plebench-egress-5e09696b9e96 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:57:51.707392245Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:57:51.905935395Z" level=info msg="connecting to shim 8cb30e3b1be54bc144ff4742d5479de0d484dfc7d6206082a0cef0ed2e5a68b1" address="unix:///run/containerd/s/3d3a40d5f61c81bc187ab578ccf6504f84188893bc2ea6981d32efbb0c348cf1" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:57:52.040186800Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=ea762aa2561f ep=plebench-serve-5e09696b9e96 net=plebench-net-5e09696b9e96 nid=7c39e025d699
+time="2026-12-22T15:57:52.040266192Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:57:52.138699547Z" level=info msg="connecting to shim a28950e4cfb1eaf786fd99a860f4f952fc6ee568628e87b1e5b355c9f88018c1" address="unix:///run/containerd/s/7a77814e6676a38de54ed7554744a65d964ef3e044afaa6a1e0688a3e21d1075" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:57:52.223243541Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=014de7a60cb0 ep=plebench-task-165e9485f333 net=none nid=a33cd3a721f1
+time="2026-12-22T15:57:52.976100105Z" level=warning msg="healthcheck failed" actualDuration="290.988µs" error="Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\"" timeout=15s
+time="2026-12-22T15:57:53.695239267Z" level=info msg="received task-delete event from containerd" container=8cb30e3b1be54bc144ff4742d5479de0d484dfc7d6206082a0cef0ed2e5a68b1 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:57:53.695432889Z" level=info msg="shim disconnected" id=8cb30e3b1be54bc144ff4742d5479de0d484dfc7d6206082a0cef0ed2e5a68b1 namespace=moby
+time="2026-12-22T15:57:53.695458037Z" level=info msg="cleaning up after shim disconnected" id=8cb30e3b1be54bc144ff4742d5479de0d484dfc7d6206082a0cef0ed2e5a68b1 namespace=moby
+time="2026-12-22T15:57:53.695474696Z" level=info msg="cleaning up dead shim" id=8cb30e3b1be54bc144ff4742d5479de0d484dfc7d6206082a0cef0ed2e5a68b1 namespace=moby
+time="2026-12-22T15:57:53.840989304Z" level=info msg="received task-delete event from containerd" container=ba78ab0e68a4308cf7794351e67091bdc605e1b6c5fc0ed52997950284cd639d module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:57:53.841251362Z" level=info msg="shim disconnected" id=ba78ab0e68a4308cf7794351e67091bdc605e1b6c5fc0ed52997950284cd639d namespace=moby
+time="2026-12-22T15:57:53.841309347Z" level=info msg="cleaning up after shim disconnected" id=ba78ab0e68a4308cf7794351e67091bdc605e1b6c5fc0ed52997950284cd639d namespace=moby
+time="2026-12-22T15:57:53.841325903Z" level=info msg="cleaning up dead shim" id=ba78ab0e68a4308cf7794351e67091bdc605e1b6c5fc0ed52997950284cd639d namespace=moby
+time="2026-12-22T15:57:53.932001796Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:57:54.292226453Z" level=info msg="received task-delete event from containerd" container=a28950e4cfb1eaf786fd99a860f4f952fc6ee568628e87b1e5b355c9f88018c1 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:57:54.292623889Z" level=info msg="shim disconnected" id=a28950e4cfb1eaf786fd99a860f4f952fc6ee568628e87b1e5b355c9f88018c1 namespace=moby
+time="2026-12-22T15:57:54.292656723Z" level=info msg="cleaning up after shim disconnected" id=a28950e4cfb1eaf786fd99a860f4f952fc6ee568628e87b1e5b355c9f88018c1 namespace=moby
+time="2026-12-22T15:57:54.292665615Z" level=info msg="cleaning up dead shim" id=a28950e4cfb1eaf786fd99a860f4f952fc6ee568628e87b1e5b355c9f88018c1 namespace=moby
+time="2026-12-22T15:57:57.976355235Z" level=error msg="healthcheck failed fatally" error="session healthcheck failed fatally: Unavailable: connection error: desc = \"transport: Error while dialing: only one connection allowed\""
+time="2026-12-22T15:58:36.325685645Z" level=info msg="connecting to shim 30c7dc3c3835b4bc2b132b2b80fdcc2c7fe11aa63d0dbb844d34b217edb46aa5" address="unix:///run/containerd/s/1ccde1b25b29a662d4e1547628c88b5dd5f785a49ffd90f322323e7d360c2619" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:36.404654046Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=e77470c76bcd ep=p5-inspect-81fd0355 net=none nid=a33cd3a721f1
+time="2026-12-22T15:58:37.301043459Z" level=info msg="shim disconnected" id=30c7dc3c3835b4bc2b132b2b80fdcc2c7fe11aa63d0dbb844d34b217edb46aa5 namespace=moby
+time="2026-12-22T15:58:37.301080868Z" level=info msg="cleaning up after shim disconnected" id=30c7dc3c3835b4bc2b132b2b80fdcc2c7fe11aa63d0dbb844d34b217edb46aa5 namespace=moby
+time="2026-12-22T15:58:37.301086910Z" level=info msg="cleaning up dead shim" id=30c7dc3c3835b4bc2b132b2b80fdcc2c7fe11aa63d0dbb844d34b217edb46aa5 namespace=moby
+time="2026-12-22T15:58:37.302530884Z" level=info msg="received task-delete event from containerd" container=30c7dc3c3835b4bc2b132b2b80fdcc2c7fe11aa63d0dbb844d34b217edb46aa5 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:37.666838712Z" level=info msg="connecting to shim 13681d988d415aaf7a267a708d1a6bcc0531ed62458c51b062e09a1fb300ac4f" address="unix:///run/containerd/s/63a57e82072565dee149ea0fb44bd0d4d9df5807298644e2a0bf2db4bc52f921" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:37.783707227Z" level=info msg="sbJoin: gwep4 ''->'c3099efd135b', gwep6 ''->''" eid=c3099efd135b ep=plebench-egress-29fd8fa28860 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:58:37.802270862Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:37.816093809Z" level=info msg="sbJoin: gwep4 'c3099efd135b'->'c3099efd135b', gwep6 ''->''" eid=b1c080abfcce ep=plebench-egress-29fd8fa28860 net=plebench-net-29fd8fa28860 nid=b154c4b3846a
+time="2026-12-22T15:58:37.816191834Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:58:38.019935314Z" level=info msg="connecting to shim b00bc2070d9a7cd98b39bd21c6a7b5a3c3689f8db9dde84108fe2a3e8924c5ba" address="unix:///run/containerd/s/cc490571c96bd4e2b6538cc0561a8952ae56084a2aadc99a75f759f354d6865f" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:38.147806065Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=0033b193ea50 ep=plebench-serve-29fd8fa28860 net=plebench-net-29fd8fa28860 nid=b154c4b3846a
+time="2026-12-22T15:58:38.147871630Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:58:38.227409476Z" level=info msg="connecting to shim 5cb0102e76445bea81e158e8b2bfddbd18d1dbe9635d423006eae5d914bc991d" address="unix:///run/containerd/s/573a79664b60776b15d80bf1bef1ca25a737af97fb4f08f928be0fb4f01cf06c" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:38.308160401Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=b95210c8c27b ep=plebench-task-p5-0383dd9be0 net=none nid=a33cd3a721f1
+time="2026-12-22T15:58:39.876169251Z" level=info msg="received task-delete event from containerd" container=5cb0102e76445bea81e158e8b2bfddbd18d1dbe9635d423006eae5d914bc991d module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:39.876232530Z" level=info msg="shim disconnected" id=5cb0102e76445bea81e158e8b2bfddbd18d1dbe9635d423006eae5d914bc991d namespace=moby
+time="2026-12-22T15:58:39.876274886Z" level=info msg="cleaning up after shim disconnected" id=5cb0102e76445bea81e158e8b2bfddbd18d1dbe9635d423006eae5d914bc991d namespace=moby
+time="2026-12-22T15:58:39.876288125Z" level=info msg="cleaning up dead shim" id=5cb0102e76445bea81e158e8b2bfddbd18d1dbe9635d423006eae5d914bc991d namespace=moby
+time="2026-12-22T15:58:39.982726421Z" level=info msg="received task-delete event from containerd" container=b00bc2070d9a7cd98b39bd21c6a7b5a3c3689f8db9dde84108fe2a3e8924c5ba module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:39.982924650Z" level=info msg="shim disconnected" id=b00bc2070d9a7cd98b39bd21c6a7b5a3c3689f8db9dde84108fe2a3e8924c5ba namespace=moby
+time="2026-12-22T15:58:39.982956230Z" level=info msg="cleaning up after shim disconnected" id=b00bc2070d9a7cd98b39bd21c6a7b5a3c3689f8db9dde84108fe2a3e8924c5ba namespace=moby
+time="2026-12-22T15:58:39.982996013Z" level=info msg="cleaning up dead shim" id=b00bc2070d9a7cd98b39bd21c6a7b5a3c3689f8db9dde84108fe2a3e8924c5ba namespace=moby
+time="2026-12-22T15:58:40.124133957Z" level=info msg="received task-delete event from containerd" container=13681d988d415aaf7a267a708d1a6bcc0531ed62458c51b062e09a1fb300ac4f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:40.125168498Z" level=info msg="shim disconnected" id=13681d988d415aaf7a267a708d1a6bcc0531ed62458c51b062e09a1fb300ac4f namespace=moby
+time="2026-12-22T15:58:40.125209991Z" level=info msg="cleaning up after shim disconnected" id=13681d988d415aaf7a267a708d1a6bcc0531ed62458c51b062e09a1fb300ac4f namespace=moby
+time="2026-12-22T15:58:40.125219101Z" level=info msg="cleaning up dead shim" id=13681d988d415aaf7a267a708d1a6bcc0531ed62458c51b062e09a1fb300ac4f namespace=moby
+time="2026-12-22T15:58:40.214614708Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:40.742693639Z" level=info msg="connecting to shim 20127eb08d09b4a2f16cdc813b4bc52450175e894b2bee6ebd0fa94775e37f20" address="unix:///run/containerd/s/949e6c1231d5d4088bacb511af2a478c53eaff949c620dc384505bcff1f34aa3" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:40.899813737Z" level=info msg="sbJoin: gwep4 ''->'d80d7d8bad8f', gwep6 ''->''" eid=d80d7d8bad8f ep=plebench-egress-77648949ae6e net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:58:40.919472314Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:40.931941046Z" level=info msg="sbJoin: gwep4 'd80d7d8bad8f'->'d80d7d8bad8f', gwep6 ''->''" eid=f41e9f974a25 ep=plebench-egress-77648949ae6e net=plebench-net-77648949ae6e nid=1180379eb22f
+time="2026-12-22T15:58:40.932076100Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:58:41.154690889Z" level=info msg="connecting to shim 47456dd21195b86aa1a253d396eb07f8593a42e30bb4ae11b137debd2573fd25" address="unix:///run/containerd/s/31cf342216a20fd9d2de676129b9f877daabb5fa9b4377d55e7df84b9a02a00e" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:41.295724348Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=4c8e7a4a8568 ep=plebench-serve-77648949ae6e net=plebench-net-77648949ae6e nid=1180379eb22f
+time="2026-12-22T15:58:41.295796439Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:58:41.362712682Z" level=info msg="connecting to shim 29625bc461628b487bc8ca818db0a5120eb92c0cddab62304540cde68080ef78" address="unix:///run/containerd/s/3e0cbd7712fecd94917dc3010203bf0f46166061446060c749cdbdb1f92a76c4" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:41.447900143Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=b285c50aa4ac ep=plebench-task-p5-20df198f4c net=none nid=a33cd3a721f1
+time="2026-12-22T15:58:42.837355742Z" level=info msg="shim disconnected" id=29625bc461628b487bc8ca818db0a5120eb92c0cddab62304540cde68080ef78 namespace=moby
+time="2026-12-22T15:58:42.837405554Z" level=info msg="cleaning up after shim disconnected" id=29625bc461628b487bc8ca818db0a5120eb92c0cddab62304540cde68080ef78 namespace=moby
+time="2026-12-22T15:58:42.837415268Z" level=info msg="cleaning up dead shim" id=29625bc461628b487bc8ca818db0a5120eb92c0cddab62304540cde68080ef78 namespace=moby
+time="2026-12-22T15:58:42.837664522Z" level=info msg="received task-delete event from containerd" container=29625bc461628b487bc8ca818db0a5120eb92c0cddab62304540cde68080ef78 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:42.932511170Z" level=info msg="received task-delete event from containerd" container=47456dd21195b86aa1a253d396eb07f8593a42e30bb4ae11b137debd2573fd25 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:42.932722745Z" level=info msg="shim disconnected" id=47456dd21195b86aa1a253d396eb07f8593a42e30bb4ae11b137debd2573fd25 namespace=moby
+time="2026-12-22T15:58:42.932769813Z" level=info msg="cleaning up after shim disconnected" id=47456dd21195b86aa1a253d396eb07f8593a42e30bb4ae11b137debd2573fd25 namespace=moby
+time="2026-12-22T15:58:42.932779805Z" level=info msg="cleaning up dead shim" id=47456dd21195b86aa1a253d396eb07f8593a42e30bb4ae11b137debd2573fd25 namespace=moby
+time="2026-12-22T15:58:43.107083002Z" level=info msg="received task-delete event from containerd" container=20127eb08d09b4a2f16cdc813b4bc52450175e894b2bee6ebd0fa94775e37f20 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:43.107433215Z" level=info msg="shim disconnected" id=20127eb08d09b4a2f16cdc813b4bc52450175e894b2bee6ebd0fa94775e37f20 namespace=moby
+time="2026-12-22T15:58:43.107461746Z" level=info msg="cleaning up after shim disconnected" id=20127eb08d09b4a2f16cdc813b4bc52450175e894b2bee6ebd0fa94775e37f20 namespace=moby
+time="2026-12-22T15:58:43.107467727Z" level=info msg="cleaning up dead shim" id=20127eb08d09b4a2f16cdc813b4bc52450175e894b2bee6ebd0fa94775e37f20 namespace=moby
+time="2026-12-22T15:58:43.194674741Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:43.700414576Z" level=info msg="connecting to shim ba089ec05d7d3d6a80f47af6183f185c661822eef065db93d19aaacf9e553fb7" address="unix:///run/containerd/s/bfa257bdde6ef248f88f139428b34a0fdfb6f7cfe7ec19dad253541eeea85262" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:43.839776175Z" level=info msg="sbJoin: gwep4 ''->'40ac9898f86c', gwep6 ''->''" eid=40ac9898f86c ep=plebench-egress-3bf0a7b8e312 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:58:43.858609698Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:43.871936071Z" level=info msg="sbJoin: gwep4 '40ac9898f86c'->'40ac9898f86c', gwep6 ''->''" eid=eb3f238617ff ep=plebench-egress-3bf0a7b8e312 net=plebench-net-3bf0a7b8e312 nid=8a1dd222ae5c
+time="2026-12-22T15:58:43.872051225Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:58:44.061771191Z" level=info msg="connecting to shim 71d2d28cbf8ef22b2a19f7c3c36d0ca2127495ea08a4a4139f3b5cae8492305f" address="unix:///run/containerd/s/b37b03f9368c85b67bbdae72c4a4b82365488ba0709a1eecfc1c9074c5e0f5f0" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:44.179945160Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=7447f113adef ep=plebench-serve-3bf0a7b8e312 net=plebench-net-3bf0a7b8e312 nid=8a1dd222ae5c
+time="2026-12-22T15:58:44.180045638Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:58:44.278138711Z" level=info msg="connecting to shim 60f01c143f99c64f9a57f3824cae9fb707376b432657ec255ce366423b47e315" address="unix:///run/containerd/s/edd5a2b52e432d1a681e375a0755c07b7fc92737a410712da73f707bc3cc819d" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:44.360580284Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=014c5b0012ab ep=plebench-task-p5-b0543ac847 net=none nid=a33cd3a721f1
+time="2026-12-22T15:58:45.718837238Z" level=info msg="received task-delete event from containerd" container=60f01c143f99c64f9a57f3824cae9fb707376b432657ec255ce366423b47e315 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:45.718994934Z" level=info msg="shim disconnected" id=60f01c143f99c64f9a57f3824cae9fb707376b432657ec255ce366423b47e315 namespace=moby
+time="2026-12-22T15:58:45.719046692Z" level=info msg="cleaning up after shim disconnected" id=60f01c143f99c64f9a57f3824cae9fb707376b432657ec255ce366423b47e315 namespace=moby
+time="2026-12-22T15:58:45.719060176Z" level=info msg="cleaning up dead shim" id=60f01c143f99c64f9a57f3824cae9fb707376b432657ec255ce366423b47e315 namespace=moby
+time="2026-12-22T15:58:45.813328387Z" level=info msg="received task-delete event from containerd" container=71d2d28cbf8ef22b2a19f7c3c36d0ca2127495ea08a4a4139f3b5cae8492305f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:45.816154076Z" level=info msg="shim disconnected" id=71d2d28cbf8ef22b2a19f7c3c36d0ca2127495ea08a4a4139f3b5cae8492305f namespace=moby
+time="2026-12-22T15:58:45.816199360Z" level=info msg="cleaning up after shim disconnected" id=71d2d28cbf8ef22b2a19f7c3c36d0ca2127495ea08a4a4139f3b5cae8492305f namespace=moby
+time="2026-12-22T15:58:45.816206436Z" level=info msg="cleaning up dead shim" id=71d2d28cbf8ef22b2a19f7c3c36d0ca2127495ea08a4a4139f3b5cae8492305f namespace=moby
+time="2026-12-22T15:58:45.934451499Z" level=info msg="received task-delete event from containerd" container=ba089ec05d7d3d6a80f47af6183f185c661822eef065db93d19aaacf9e553fb7 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:45.934666674Z" level=info msg="shim disconnected" id=ba089ec05d7d3d6a80f47af6183f185c661822eef065db93d19aaacf9e553fb7 namespace=moby
+time="2026-12-22T15:58:45.934691471Z" level=info msg="cleaning up after shim disconnected" id=ba089ec05d7d3d6a80f47af6183f185c661822eef065db93d19aaacf9e553fb7 namespace=moby
+time="2026-12-22T15:58:45.934698866Z" level=info msg="cleaning up dead shim" id=ba089ec05d7d3d6a80f47af6183f185c661822eef065db93d19aaacf9e553fb7 namespace=moby
+time="2026-12-22T15:58:46.017799741Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:46.486886948Z" level=info msg="connecting to shim e90bf621448368040e44f71b4f3061330eba1233b4e9b7d6c58392c3b8c3ea44" address="unix:///run/containerd/s/5261ebb71eff5f321852615e52e6b8626f848dde779a18050fafea9468353b30" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:46.607896021Z" level=info msg="sbJoin: gwep4 ''->'c4591e31fced', gwep6 ''->''" eid=c4591e31fced ep=plebench-egress-20bd9efc5b4d net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:58:46.626420655Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:46.639410488Z" level=info msg="sbJoin: gwep4 'c4591e31fced'->'c4591e31fced', gwep6 ''->''" eid=54af6785513e ep=plebench-egress-20bd9efc5b4d net=plebench-net-20bd9efc5b4d nid=67e375143557
+time="2026-12-22T15:58:46.639465411Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:58:46.827618174Z" level=info msg="connecting to shim 617f4f779fa68e2601867153db9b0a503c8108d30564878d65238704e2e44f68" address="unix:///run/containerd/s/49b1e41900cbfb578f031a3cba8cb88b17a31288332a16f1e2b5086ede6ede21" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:46.951754777Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=af1b50159a9f ep=plebench-serve-20bd9efc5b4d net=plebench-net-20bd9efc5b4d nid=67e375143557
+time="2026-12-22T15:58:46.951830138Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:58:47.038374227Z" level=info msg="connecting to shim 62e4eb18f093e1c14ff9aae2d784bad270a83e6952d247db74b16f40c469c44a" address="unix:///run/containerd/s/ade3c8356b6cc31641fd426147fdfcb6afeb6761f4d195829b4ba1b9a51132fe" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:47.130583460Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=b9af5dee9c19 ep=plebench-task-p5-cfc809d1d8 net=none nid=a33cd3a721f1
+time="2026-12-22T15:58:49.221404291Z" level=info msg="received task-delete event from containerd" container=62e4eb18f093e1c14ff9aae2d784bad270a83e6952d247db74b16f40c469c44a module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:49.221940705Z" level=info msg="shim disconnected" id=62e4eb18f093e1c14ff9aae2d784bad270a83e6952d247db74b16f40c469c44a namespace=moby
+time="2026-12-22T15:58:49.222015306Z" level=info msg="cleaning up after shim disconnected" id=62e4eb18f093e1c14ff9aae2d784bad270a83e6952d247db74b16f40c469c44a namespace=moby
+time="2026-12-22T15:58:49.222024665Z" level=info msg="cleaning up dead shim" id=62e4eb18f093e1c14ff9aae2d784bad270a83e6952d247db74b16f40c469c44a namespace=moby
+time="2026-12-22T15:58:49.325573129Z" level=info msg="shim disconnected" id=617f4f779fa68e2601867153db9b0a503c8108d30564878d65238704e2e44f68 namespace=moby
+time="2026-12-22T15:58:49.325634753Z" level=info msg="cleaning up after shim disconnected" id=617f4f779fa68e2601867153db9b0a503c8108d30564878d65238704e2e44f68 namespace=moby
+time="2026-12-22T15:58:49.325644517Z" level=info msg="cleaning up dead shim" id=617f4f779fa68e2601867153db9b0a503c8108d30564878d65238704e2e44f68 namespace=moby
+time="2026-12-22T15:58:49.325706370Z" level=info msg="received task-delete event from containerd" container=617f4f779fa68e2601867153db9b0a503c8108d30564878d65238704e2e44f68 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:49.477650291Z" level=info msg="received task-delete event from containerd" container=e90bf621448368040e44f71b4f3061330eba1233b4e9b7d6c58392c3b8c3ea44 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:49.477824607Z" level=info msg="shim disconnected" id=e90bf621448368040e44f71b4f3061330eba1233b4e9b7d6c58392c3b8c3ea44 namespace=moby
+time="2026-12-22T15:58:49.477863073Z" level=info msg="cleaning up after shim disconnected" id=e90bf621448368040e44f71b4f3061330eba1233b4e9b7d6c58392c3b8c3ea44 namespace=moby
+time="2026-12-22T15:58:49.477868928Z" level=info msg="cleaning up dead shim" id=e90bf621448368040e44f71b4f3061330eba1233b4e9b7d6c58392c3b8c3ea44 namespace=moby
+time="2026-12-22T15:58:49.554527554Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:50.052636473Z" level=info msg="connecting to shim be6b169b72f2b8fb3cd300d077ca883e01618ec3ca592023a764bcdc80b75546" address="unix:///run/containerd/s/c0a5a5e46b3f16d5bd924a378ec421a6e509aa9c5b9d4dddfd3ff4041a81b5a5" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:50.187756627Z" level=info msg="sbJoin: gwep4 ''->'a9e16aff26bf', gwep6 ''->''" eid=a9e16aff26bf ep=plebench-egress-e80aa53d027c net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:58:50.206132386Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:50.215526411Z" level=info msg="sbJoin: gwep4 'a9e16aff26bf'->'a9e16aff26bf', gwep6 ''->''" eid=16126b1d79e6 ep=plebench-egress-e80aa53d027c net=plebench-net-e80aa53d027c nid=a6f9932a14ff
+time="2026-12-22T15:58:50.215594865Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:58:50.405553340Z" level=info msg="connecting to shim b3a4dff6f6236891fbec36c7316dc80f979216e164c912c17aec189d79fa16a2" address="unix:///run/containerd/s/ace6b8a5bcd44c26cb803208c3c858d0f8b779f3bfb6a3b6f028e23c168112d8" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:50.540102978Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=cf409c9c6c6c ep=plebench-serve-e80aa53d027c net=plebench-net-e80aa53d027c nid=a6f9932a14ff
+time="2026-12-22T15:58:50.540193143Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:58:50.622188137Z" level=info msg="connecting to shim 59aab2d42d81f9d3b4f366aa638ac811233b58625f05a77d868b3bb1fd4a2be3" address="unix:///run/containerd/s/7e550efa46747f40205ec1a079933ee6b3efe0d6029cde655972de48f1aea4db" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:50.697453096Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=8ae28ec175cc ep=plebench-task-p5-5f0e17c32c net=none nid=a33cd3a721f1
+time="2026-12-22T15:58:51.784035926Z" level=info msg="shim disconnected" id=59aab2d42d81f9d3b4f366aa638ac811233b58625f05a77d868b3bb1fd4a2be3 namespace=moby
+time="2026-12-22T15:58:51.784068525Z" level=info msg="cleaning up after shim disconnected" id=59aab2d42d81f9d3b4f366aa638ac811233b58625f05a77d868b3bb1fd4a2be3 namespace=moby
+time="2026-12-22T15:58:51.784073801Z" level=info msg="cleaning up dead shim" id=59aab2d42d81f9d3b4f366aa638ac811233b58625f05a77d868b3bb1fd4a2be3 namespace=moby
+time="2026-12-22T15:58:51.784209457Z" level=info msg="received task-delete event from containerd" container=59aab2d42d81f9d3b4f366aa638ac811233b58625f05a77d868b3bb1fd4a2be3 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:51.887290502Z" level=info msg="received task-delete event from containerd" container=b3a4dff6f6236891fbec36c7316dc80f979216e164c912c17aec189d79fa16a2 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:51.887349695Z" level=info msg="shim disconnected" id=b3a4dff6f6236891fbec36c7316dc80f979216e164c912c17aec189d79fa16a2 namespace=moby
+time="2026-12-22T15:58:51.887389915Z" level=info msg="cleaning up after shim disconnected" id=b3a4dff6f6236891fbec36c7316dc80f979216e164c912c17aec189d79fa16a2 namespace=moby
+time="2026-12-22T15:58:51.887399045Z" level=info msg="cleaning up dead shim" id=b3a4dff6f6236891fbec36c7316dc80f979216e164c912c17aec189d79fa16a2 namespace=moby
+time="2026-12-22T15:58:52.054983774Z" level=info msg="received task-delete event from containerd" container=be6b169b72f2b8fb3cd300d077ca883e01618ec3ca592023a764bcdc80b75546 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:58:52.055375566Z" level=info msg="shim disconnected" id=be6b169b72f2b8fb3cd300d077ca883e01618ec3ca592023a764bcdc80b75546 namespace=moby
+time="2026-12-22T15:58:52.055407391Z" level=info msg="cleaning up after shim disconnected" id=be6b169b72f2b8fb3cd300d077ca883e01618ec3ca592023a764bcdc80b75546 namespace=moby
+time="2026-12-22T15:58:52.055413538Z" level=info msg="cleaning up dead shim" id=be6b169b72f2b8fb3cd300d077ca883e01618ec3ca592023a764bcdc80b75546 namespace=moby
+time="2026-12-22T15:58:52.154479785Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:52.618479174Z" level=info msg="connecting to shim ab6b1ef69b2608e4a158a51a7328d9bfee27aebfb26793f68fd9eeea305b4086" address="unix:///run/containerd/s/c03ab338699481867069afba7027e2047a98dde4555684c1e8d72739b3283bf9" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:52.739934222Z" level=info msg="sbJoin: gwep4 ''->'b3dbfddb9df8', gwep6 ''->''" eid=b3dbfddb9df8 ep=plebench-egress-f1cd087a4572 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:58:52.758115823Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:58:52.767182343Z" level=info msg="sbJoin: gwep4 'b3dbfddb9df8'->'b3dbfddb9df8', gwep6 ''->''" eid=62ca64f29619 ep=plebench-egress-f1cd087a4572 net=plebench-net-f1cd087a4572 nid=bcf2b731aaee
+time="2026-12-22T15:58:52.767230879Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:58:52.940230084Z" level=info msg="connecting to shim 2a585bfe0342be00b7d5912493e0ccfbb3bc26ff68d72546399480768a216b44" address="unix:///run/containerd/s/bf16f6a78df43eb19e56cb8867a610c0d693a4de64b48bb4046c391174b15e38" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:53.035556135Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=b2f31ce790fd ep=plebench-serve-f1cd087a4572 net=plebench-net-f1cd087a4572 nid=bcf2b731aaee
+time="2026-12-22T15:58:53.035623219Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:58:53.154036699Z" level=info msg="connecting to shim cdd9d53f0bdc62cee6e0d0d33786e17f153b5b6bc11abe4a809d57997a9241ce" address="unix:///run/containerd/s/65355120efd8a94c8c5d14409b2d9861234a7e240d692f612c3b9727ea2431bd" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:58:53.234413880Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=67bca2f2200a ep=plebench-task-p5-d1da7bc6db net=none nid=a33cd3a721f1
+time="2026-12-22T15:59:04.407449739Z" level=info msg="shim disconnected" id=cdd9d53f0bdc62cee6e0d0d33786e17f153b5b6bc11abe4a809d57997a9241ce namespace=moby
+time="2026-12-22T15:59:04.407493008Z" level=info msg="received task-delete event from containerd" container=cdd9d53f0bdc62cee6e0d0d33786e17f153b5b6bc11abe4a809d57997a9241ce module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:04.407506432Z" level=info msg="cleaning up after shim disconnected" id=cdd9d53f0bdc62cee6e0d0d33786e17f153b5b6bc11abe4a809d57997a9241ce namespace=moby
+time="2026-12-22T15:59:04.407521601Z" level=info msg="cleaning up dead shim" id=cdd9d53f0bdc62cee6e0d0d33786e17f153b5b6bc11abe4a809d57997a9241ce namespace=moby
+time="2026-12-22T15:59:04.508177232Z" level=info msg="received task-delete event from containerd" container=2a585bfe0342be00b7d5912493e0ccfbb3bc26ff68d72546399480768a216b44 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:04.508563107Z" level=info msg="shim disconnected" id=2a585bfe0342be00b7d5912493e0ccfbb3bc26ff68d72546399480768a216b44 namespace=moby
+time="2026-12-22T15:59:04.508611666Z" level=info msg="cleaning up after shim disconnected" id=2a585bfe0342be00b7d5912493e0ccfbb3bc26ff68d72546399480768a216b44 namespace=moby
+time="2026-12-22T15:59:04.508620821Z" level=info msg="cleaning up dead shim" id=2a585bfe0342be00b7d5912493e0ccfbb3bc26ff68d72546399480768a216b44 namespace=moby
+time="2026-12-22T15:59:04.658797209Z" level=info msg="received task-delete event from containerd" container=ab6b1ef69b2608e4a158a51a7328d9bfee27aebfb26793f68fd9eeea305b4086 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:04.659009793Z" level=info msg="shim disconnected" id=ab6b1ef69b2608e4a158a51a7328d9bfee27aebfb26793f68fd9eeea305b4086 namespace=moby
+time="2026-12-22T15:59:04.659032937Z" level=info msg="cleaning up after shim disconnected" id=ab6b1ef69b2608e4a158a51a7328d9bfee27aebfb26793f68fd9eeea305b4086 namespace=moby
+time="2026-12-22T15:59:04.659038162Z" level=info msg="cleaning up dead shim" id=ab6b1ef69b2608e4a158a51a7328d9bfee27aebfb26793f68fd9eeea305b4086 namespace=moby
+time="2026-12-22T15:59:04.738686720Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:05.216147360Z" level=info msg="connecting to shim 9705d3a32fd35fea274c8ec60ef8e3bae55d3343f39ca5bc0599cf43a23f1650" address="unix:///run/containerd/s/17d09b73623b945e014dfdb89483301edb8d30c1f050258c7e623f618bd916ab" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:05.331849138Z" level=info msg="sbJoin: gwep4 ''->'5bd40c74dd60', gwep6 ''->''" eid=5bd40c74dd60 ep=plebench-egress-37428b0f401d net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:59:05.348914235Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:05.368121456Z" level=info msg="sbJoin: gwep4 '5bd40c74dd60'->'5bd40c74dd60', gwep6 ''->''" eid=2b41c51a063d ep=plebench-egress-37428b0f401d net=plebench-net-37428b0f401d nid=f91bb44e82e7
+time="2026-12-22T15:59:05.368193308Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:59:05.548635670Z" level=info msg="connecting to shim cdd50361003a8939b30b4adbf8c7ba247336217c0ebe701cdb4d661254d622cf" address="unix:///run/containerd/s/27e8f8512c27f3e9fc5b98ddc1df67c5eb8c47ffd3c948a28b4a690c67f3ced2" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:05.659815475Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=892c390cddb9 ep=plebench-serve-37428b0f401d net=plebench-net-37428b0f401d nid=f91bb44e82e7
+time="2026-12-22T15:59:05.659907692Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:59:05.745874020Z" level=info msg="connecting to shim 92e3efccd5e7541b3de8b3bd1c472f22e0a675383c8569a0a5586106a9bbd688" address="unix:///run/containerd/s/99913bde6cd1b464a5d7da6f6b697fc94ccc58dc2d75e7e4f27cecd656ffcdf9" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:05.815401576Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=6d67f23a46ad ep=plebench-task-p5-968e99d8a5 net=none nid=a33cd3a721f1
+time="2026-12-22T15:59:17.079088822Z" level=info msg="received task-delete event from containerd" container=92e3efccd5e7541b3de8b3bd1c472f22e0a675383c8569a0a5586106a9bbd688 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:17.079350769Z" level=info msg="shim disconnected" id=92e3efccd5e7541b3de8b3bd1c472f22e0a675383c8569a0a5586106a9bbd688 namespace=moby
+time="2026-12-22T15:59:17.079405700Z" level=info msg="cleaning up after shim disconnected" id=92e3efccd5e7541b3de8b3bd1c472f22e0a675383c8569a0a5586106a9bbd688 namespace=moby
+time="2026-12-22T15:59:17.079412615Z" level=info msg="cleaning up dead shim" id=92e3efccd5e7541b3de8b3bd1c472f22e0a675383c8569a0a5586106a9bbd688 namespace=moby
+time="2026-12-22T15:59:17.169163608Z" level=info msg="received task-delete event from containerd" container=cdd50361003a8939b30b4adbf8c7ba247336217c0ebe701cdb4d661254d622cf module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:17.169444645Z" level=info msg="shim disconnected" id=cdd50361003a8939b30b4adbf8c7ba247336217c0ebe701cdb4d661254d622cf namespace=moby
+time="2026-12-22T15:59:17.169508340Z" level=info msg="cleaning up after shim disconnected" id=cdd50361003a8939b30b4adbf8c7ba247336217c0ebe701cdb4d661254d622cf namespace=moby
+time="2026-12-22T15:59:17.169533350Z" level=info msg="cleaning up dead shim" id=cdd50361003a8939b30b4adbf8c7ba247336217c0ebe701cdb4d661254d622cf namespace=moby
+time="2026-12-22T15:59:17.331815295Z" level=info msg="shim disconnected" id=9705d3a32fd35fea274c8ec60ef8e3bae55d3343f39ca5bc0599cf43a23f1650 namespace=moby
+time="2026-12-22T15:59:17.331852412Z" level=info msg="cleaning up after shim disconnected" id=9705d3a32fd35fea274c8ec60ef8e3bae55d3343f39ca5bc0599cf43a23f1650 namespace=moby
+time="2026-12-22T15:59:17.331859443Z" level=info msg="cleaning up dead shim" id=9705d3a32fd35fea274c8ec60ef8e3bae55d3343f39ca5bc0599cf43a23f1650 namespace=moby
+time="2026-12-22T15:59:17.332098110Z" level=info msg="received task-delete event from containerd" container=9705d3a32fd35fea274c8ec60ef8e3bae55d3343f39ca5bc0599cf43a23f1650 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:17.414585847Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:17.889553948Z" level=info msg="connecting to shim 954b9eb321a7f894b4a07aac3d91093d87ad5c597086f2e887c084f1a6579a77" address="unix:///run/containerd/s/f7e58b6a03bc58310c71a9ba07c943a4c3b950dbd001574a4b1c262a875b4a55" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:18.012005981Z" level=info msg="sbJoin: gwep4 ''->'ce075535babd', gwep6 ''->''" eid=ce075535babd ep=plebench-egress-d8515b790b48 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:59:18.030197642Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:18.051822651Z" level=info msg="sbJoin: gwep4 'ce075535babd'->'ce075535babd', gwep6 ''->''" eid=8276a014e448 ep=plebench-egress-d8515b790b48 net=plebench-net-d8515b790b48 nid=ca234598be2f
+time="2026-12-22T15:59:18.051903476Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:59:18.232210278Z" level=info msg="connecting to shim 8c1efff3632d89f0758f6eed2a422d9390e560acf6679eaf572467a37ea74e9e" address="unix:///run/containerd/s/993e017ec7b924d97fe8b85b67a93a02a4af025925394c5eb570973a2a40e64a" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:18.363667187Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=f37cc6f2d2ba ep=plebench-serve-d8515b790b48 net=plebench-net-d8515b790b48 nid=ca234598be2f
+time="2026-12-22T15:59:18.363746528Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:59:18.445777812Z" level=info msg="connecting to shim 9f9454838441fb36eed0737c1b07d2dd56072bbb19e4942454f4932a604757dd" address="unix:///run/containerd/s/b1fc7fa789af9b1ce32c4a7913b294c1beb00d6c583128d57abe6790d9addcf1" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:18.542275784Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=4072910f7d3a ep=plebench-task-p5-52936bf4cf net=none nid=a33cd3a721f1
+time="2026-12-22T15:59:18.617589092Z" level=info msg="connecting to shim 219004382e6890ac9a3eb9dc3973ee98193fdb5593c64dbddc4351ecc40e6ece" address="unix:///run/containerd/s/a6fdf7b51df60abe85e6053e7346f1bb890ad795bb3429fc6d49077067d7fa72" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:18.717216565Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=38cd1f2695fe ep=plebench-task-p5-429f29e6a6 net=none nid=a33cd3a721f1
+time="2026-12-22T15:59:32.394582418Z" level=info msg="shim disconnected" id=219004382e6890ac9a3eb9dc3973ee98193fdb5593c64dbddc4351ecc40e6ece namespace=moby
+time="2026-12-22T15:59:32.394790084Z" level=info msg="received task-delete event from containerd" container=219004382e6890ac9a3eb9dc3973ee98193fdb5593c64dbddc4351ecc40e6ece module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:32.394892661Z" level=error msg="failed sending message on channel" error="write unix /var/run/docker/containerd/containerd.sock.ttrpc->@: write: broken pipe"
+time="2026-12-22T15:59:32.395436567Z" level=info msg="cleaning up after shim disconnected" id=219004382e6890ac9a3eb9dc3973ee98193fdb5593c64dbddc4351ecc40e6ece namespace=moby
+time="2026-12-22T15:59:32.395451029Z" level=info msg="cleaning up dead shim" id=219004382e6890ac9a3eb9dc3973ee98193fdb5593c64dbddc4351ecc40e6ece namespace=moby
+time="2026-12-22T15:59:32.396806913Z" level=info msg="shim disconnected" id=9f9454838441fb36eed0737c1b07d2dd56072bbb19e4942454f4932a604757dd namespace=moby
+time="2026-12-22T15:59:32.396825211Z" level=info msg="cleaning up after shim disconnected" id=9f9454838441fb36eed0737c1b07d2dd56072bbb19e4942454f4932a604757dd namespace=moby
+time="2026-12-22T15:59:32.396830956Z" level=info msg="cleaning up dead shim" id=9f9454838441fb36eed0737c1b07d2dd56072bbb19e4942454f4932a604757dd namespace=moby
+time="2026-12-22T15:59:32.397011769Z" level=info msg="received task-delete event from containerd" container=9f9454838441fb36eed0737c1b07d2dd56072bbb19e4942454f4932a604757dd module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:32.512088428Z" level=info msg="received task-delete event from containerd" container=8c1efff3632d89f0758f6eed2a422d9390e560acf6679eaf572467a37ea74e9e module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:32.512453567Z" level=info msg="shim disconnected" id=8c1efff3632d89f0758f6eed2a422d9390e560acf6679eaf572467a37ea74e9e namespace=moby
+time="2026-12-22T15:59:32.512484227Z" level=info msg="cleaning up after shim disconnected" id=8c1efff3632d89f0758f6eed2a422d9390e560acf6679eaf572467a37ea74e9e namespace=moby
+time="2026-12-22T15:59:32.512490064Z" level=info msg="cleaning up dead shim" id=8c1efff3632d89f0758f6eed2a422d9390e560acf6679eaf572467a37ea74e9e namespace=moby
+time="2026-12-22T15:59:32.668388078Z" level=info msg="received task-delete event from containerd" container=954b9eb321a7f894b4a07aac3d91093d87ad5c597086f2e887c084f1a6579a77 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:32.668835244Z" level=info msg="shim disconnected" id=954b9eb321a7f894b4a07aac3d91093d87ad5c597086f2e887c084f1a6579a77 namespace=moby
+time="2026-12-22T15:59:32.668861300Z" level=info msg="cleaning up after shim disconnected" id=954b9eb321a7f894b4a07aac3d91093d87ad5c597086f2e887c084f1a6579a77 namespace=moby
+time="2026-12-22T15:59:32.668868440Z" level=info msg="cleaning up dead shim" id=954b9eb321a7f894b4a07aac3d91093d87ad5c597086f2e887c084f1a6579a77 namespace=moby
+time="2026-12-22T15:59:32.746535330Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:46.324211981Z" level=info msg="connecting to shim f5d288c083fdc193e3bdb00becf8d565f9662895482092c0c0ccb12d02556112" address="unix:///run/containerd/s/7bd66469a77da9c1a0eb7ee7d6238c34fd0c606d7577aa3d8b285a736326cd8f" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:46.404121639Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=79fd74bd9b9d ep=p5-inspect-dcf77bef net=none nid=a33cd3a721f1
+time="2026-12-22T15:59:47.258281332Z" level=info msg="shim disconnected" id=f5d288c083fdc193e3bdb00becf8d565f9662895482092c0c0ccb12d02556112 namespace=moby
+time="2026-12-22T15:59:47.258351617Z" level=info msg="cleaning up after shim disconnected" id=f5d288c083fdc193e3bdb00becf8d565f9662895482092c0c0ccb12d02556112 namespace=moby
+time="2026-12-22T15:59:47.258373379Z" level=info msg="cleaning up dead shim" id=f5d288c083fdc193e3bdb00becf8d565f9662895482092c0c0ccb12d02556112 namespace=moby
+time="2026-12-22T15:59:47.258542612Z" level=info msg="received task-delete event from containerd" container=f5d288c083fdc193e3bdb00becf8d565f9662895482092c0c0ccb12d02556112 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:47.605676335Z" level=info msg="connecting to shim 5d5ee98544701a660b7af94114ecf1dfffdf82ac3ac055890e9c77f25d17f652" address="unix:///run/containerd/s/0b2c9767b05625352d9e2ba9c09ac95e665d2201bc9a01ce5c209856f429d483" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:47.708048757Z" level=info msg="sbJoin: gwep4 ''->'5435757122af', gwep6 ''->''" eid=5435757122af ep=plebench-egress-2b5e9b19d797 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:59:47.725309051Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:47.735659942Z" level=info msg="sbJoin: gwep4 '5435757122af'->'5435757122af', gwep6 ''->''" eid=14cd33aa864e ep=plebench-egress-2b5e9b19d797 net=plebench-net-2b5e9b19d797 nid=e3fc2be03924
+time="2026-12-22T15:59:47.735728856Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:59:47.912521920Z" level=info msg="connecting to shim e971bf95bb0852f32206ef390d9b70c18b82aaf9f312db94b83f91d56f2026b4" address="unix:///run/containerd/s/fb4ad140519f2b86982e5d7dc138cc10847bd07b6e88da7bc383e9e5d387d49c" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:48.027867954Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=6527f18af2e6 ep=plebench-serve-2b5e9b19d797 net=plebench-net-2b5e9b19d797 nid=e3fc2be03924
+time="2026-12-22T15:59:48.027951302Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:59:48.110239776Z" level=info msg="connecting to shim 6b9e6c27639aa4ef5beaef77812f03dee0358c93f49f30a46456b5d4d03429f4" address="unix:///run/containerd/s/33be1c8b2ec3a4de8b7d1f8e7259fc4a6fe7896ac5d7637238835a8901434208" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:48.192075159Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=49da88e81076 ep=plebench-task-p5-e10a8c8f5d net=none nid=a33cd3a721f1
+time="2026-12-22T15:59:49.591485709Z" level=info msg="shim disconnected" id=6b9e6c27639aa4ef5beaef77812f03dee0358c93f49f30a46456b5d4d03429f4 namespace=moby
+time="2026-12-22T15:59:49.591527078Z" level=info msg="cleaning up after shim disconnected" id=6b9e6c27639aa4ef5beaef77812f03dee0358c93f49f30a46456b5d4d03429f4 namespace=moby
+time="2026-12-22T15:59:49.591533089Z" level=info msg="cleaning up dead shim" id=6b9e6c27639aa4ef5beaef77812f03dee0358c93f49f30a46456b5d4d03429f4 namespace=moby
+time="2026-12-22T15:59:49.591719032Z" level=info msg="received task-delete event from containerd" container=6b9e6c27639aa4ef5beaef77812f03dee0358c93f49f30a46456b5d4d03429f4 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:49.680652662Z" level=info msg="shim disconnected" id=e971bf95bb0852f32206ef390d9b70c18b82aaf9f312db94b83f91d56f2026b4 namespace=moby
+time="2026-12-22T15:59:49.680698569Z" level=info msg="cleaning up after shim disconnected" id=e971bf95bb0852f32206ef390d9b70c18b82aaf9f312db94b83f91d56f2026b4 namespace=moby
+time="2026-12-22T15:59:49.680704326Z" level=info msg="cleaning up dead shim" id=e971bf95bb0852f32206ef390d9b70c18b82aaf9f312db94b83f91d56f2026b4 namespace=moby
+time="2026-12-22T15:59:49.680894364Z" level=info msg="received task-delete event from containerd" container=e971bf95bb0852f32206ef390d9b70c18b82aaf9f312db94b83f91d56f2026b4 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:49.819343797Z" level=info msg="shim disconnected" id=5d5ee98544701a660b7af94114ecf1dfffdf82ac3ac055890e9c77f25d17f652 namespace=moby
+time="2026-12-22T15:59:49.819400049Z" level=info msg="cleaning up after shim disconnected" id=5d5ee98544701a660b7af94114ecf1dfffdf82ac3ac055890e9c77f25d17f652 namespace=moby
+time="2026-12-22T15:59:49.819406615Z" level=info msg="cleaning up dead shim" id=5d5ee98544701a660b7af94114ecf1dfffdf82ac3ac055890e9c77f25d17f652 namespace=moby
+time="2026-12-22T15:59:49.819460072Z" level=info msg="received task-delete event from containerd" container=5d5ee98544701a660b7af94114ecf1dfffdf82ac3ac055890e9c77f25d17f652 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:49.922552111Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:50.406930333Z" level=info msg="connecting to shim 66b6bd0beb4b86c1237f71b80b3f53c9fdfde7dbc1e037bd1681172e221c86bf" address="unix:///run/containerd/s/5cdabcb28995955d5397cbfcac64773ea73d95e224a6b3aff073a261e92ade15" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:50.535788881Z" level=info msg="sbJoin: gwep4 ''->'8273a0391b4c', gwep6 ''->''" eid=8273a0391b4c ep=plebench-egress-96c607a5906c net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:59:50.553123123Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:50.571875638Z" level=info msg="sbJoin: gwep4 '8273a0391b4c'->'8273a0391b4c', gwep6 ''->''" eid=ac52fcc6b237 ep=plebench-egress-96c607a5906c net=plebench-net-96c607a5906c nid=e5219faf42a6
+time="2026-12-22T15:59:50.571931741Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:59:50.753275023Z" level=info msg="connecting to shim 0bf4ee4a60c904f60ac2e48bb71ac2f8190315bf2147abee3d1ffc0d32235611" address="unix:///run/containerd/s/20ec8647d4162364973f0006623164a641d44791977d5b4fdaef6e22abb934ce" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:50.851264861Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=ce44e5c9037b ep=plebench-serve-96c607a5906c net=plebench-net-96c607a5906c nid=e5219faf42a6
+time="2026-12-22T15:59:50.851334187Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:59:50.925726849Z" level=info msg="connecting to shim f967de65bd0f4d0af43d77978cc0169469d940efbb2f5f6ab742c6624b9fc435" address="unix:///run/containerd/s/567efb21bd5a2001d81f199f50b2f867ca556aafd79c42d2a47f61837e5351c3" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:51.001284701Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=4f2e10db60b7 ep=plebench-task-p5-2ec076738b net=none nid=a33cd3a721f1
+time="2026-12-22T15:59:52.255987218Z" level=info msg="received task-delete event from containerd" container=f967de65bd0f4d0af43d77978cc0169469d940efbb2f5f6ab742c6624b9fc435 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:52.256486101Z" level=info msg="shim disconnected" id=f967de65bd0f4d0af43d77978cc0169469d940efbb2f5f6ab742c6624b9fc435 namespace=moby
+time="2026-12-22T15:59:52.256529662Z" level=info msg="cleaning up after shim disconnected" id=f967de65bd0f4d0af43d77978cc0169469d940efbb2f5f6ab742c6624b9fc435 namespace=moby
+time="2026-12-22T15:59:52.256535296Z" level=info msg="cleaning up dead shim" id=f967de65bd0f4d0af43d77978cc0169469d940efbb2f5f6ab742c6624b9fc435 namespace=moby
+time="2026-12-22T15:59:52.343811015Z" level=info msg="received task-delete event from containerd" container=0bf4ee4a60c904f60ac2e48bb71ac2f8190315bf2147abee3d1ffc0d32235611 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:52.343948099Z" level=info msg="shim disconnected" id=0bf4ee4a60c904f60ac2e48bb71ac2f8190315bf2147abee3d1ffc0d32235611 namespace=moby
+time="2026-12-22T15:59:52.343999107Z" level=info msg="cleaning up after shim disconnected" id=0bf4ee4a60c904f60ac2e48bb71ac2f8190315bf2147abee3d1ffc0d32235611 namespace=moby
+time="2026-12-22T15:59:52.344014415Z" level=info msg="cleaning up dead shim" id=0bf4ee4a60c904f60ac2e48bb71ac2f8190315bf2147abee3d1ffc0d32235611 namespace=moby
+time="2026-12-22T15:59:52.473816800Z" level=info msg="received task-delete event from containerd" container=66b6bd0beb4b86c1237f71b80b3f53c9fdfde7dbc1e037bd1681172e221c86bf module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:52.474169334Z" level=info msg="shim disconnected" id=66b6bd0beb4b86c1237f71b80b3f53c9fdfde7dbc1e037bd1681172e221c86bf namespace=moby
+time="2026-12-22T15:59:52.474196685Z" level=info msg="cleaning up after shim disconnected" id=66b6bd0beb4b86c1237f71b80b3f53c9fdfde7dbc1e037bd1681172e221c86bf namespace=moby
+time="2026-12-22T15:59:52.474203943Z" level=info msg="cleaning up dead shim" id=66b6bd0beb4b86c1237f71b80b3f53c9fdfde7dbc1e037bd1681172e221c86bf namespace=moby
+time="2026-12-22T15:59:52.562523554Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:53.041647485Z" level=info msg="connecting to shim cd2bc7895dbb0777b04aa95f66ecbb3a76d3934ffd61c1140b47291e5c7b88d9" address="unix:///run/containerd/s/085fdcf2e09b6904d323c5c1cef334a4679d72b17a8f17834152fd3f769106eb" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:53.159984965Z" level=info msg="sbJoin: gwep4 ''->'d4e070bb3b70', gwep6 ''->''" eid=d4e070bb3b70 ep=plebench-egress-997d71d896fd net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:59:53.177622856Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:53.187798617Z" level=info msg="sbJoin: gwep4 'd4e070bb3b70'->'d4e070bb3b70', gwep6 ''->''" eid=e3a57df2689e ep=plebench-egress-997d71d896fd net=plebench-net-997d71d896fd nid=7ca524e51d30
+time="2026-12-22T15:59:53.187854973Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:59:53.388664657Z" level=info msg="connecting to shim 794ee365138a9f3d5b554b47edfa757e1a9626bd88e5531238f6fe3cc4711a4c" address="unix:///run/containerd/s/47e82f08ef886d2974f2eedae5fbf741e9eb6b34f46ce792ac92cd4f14c59fe2" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:53.515728383Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=d67b50d36f1e ep=plebench-serve-997d71d896fd net=plebench-net-997d71d896fd nid=7ca524e51d30
+time="2026-12-22T15:59:53.515790732Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:59:53.586613135Z" level=info msg="connecting to shim 5ab91462113696de933b5ed37ab3a12d4871cc58fd2f5011f1158c6de52acd51" address="unix:///run/containerd/s/146cf8d7fa5154a74ddfe0b4d6483bac28d294f45f86190099349016c3523bea" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:53.693137348Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=220463c1c3b9 ep=plebench-task-p5-8655d9e898 net=none nid=a33cd3a721f1
+time="2026-12-22T15:59:54.890523640Z" level=info msg="shim disconnected" id=5ab91462113696de933b5ed37ab3a12d4871cc58fd2f5011f1158c6de52acd51 namespace=moby
+time="2026-12-22T15:59:54.890555651Z" level=info msg="cleaning up after shim disconnected" id=5ab91462113696de933b5ed37ab3a12d4871cc58fd2f5011f1158c6de52acd51 namespace=moby
+time="2026-12-22T15:59:54.890561241Z" level=info msg="cleaning up dead shim" id=5ab91462113696de933b5ed37ab3a12d4871cc58fd2f5011f1158c6de52acd51 namespace=moby
+time="2026-12-22T15:59:54.890656211Z" level=info msg="received task-delete event from containerd" container=5ab91462113696de933b5ed37ab3a12d4871cc58fd2f5011f1158c6de52acd51 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:54.952842452Z" level=info msg="shim disconnected" id=794ee365138a9f3d5b554b47edfa757e1a9626bd88e5531238f6fe3cc4711a4c namespace=moby
+time="2026-12-22T15:59:54.952868226Z" level=info msg="cleaning up after shim disconnected" id=794ee365138a9f3d5b554b47edfa757e1a9626bd88e5531238f6fe3cc4711a4c namespace=moby
+time="2026-12-22T15:59:54.952879529Z" level=info msg="cleaning up dead shim" id=794ee365138a9f3d5b554b47edfa757e1a9626bd88e5531238f6fe3cc4711a4c namespace=moby
+time="2026-12-22T15:59:54.953322195Z" level=info msg="received task-delete event from containerd" container=794ee365138a9f3d5b554b47edfa757e1a9626bd88e5531238f6fe3cc4711a4c module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:55.093650986Z" level=info msg="shim disconnected" id=cd2bc7895dbb0777b04aa95f66ecbb3a76d3934ffd61c1140b47291e5c7b88d9 namespace=moby
+time="2026-12-22T15:59:55.093683173Z" level=info msg="cleaning up after shim disconnected" id=cd2bc7895dbb0777b04aa95f66ecbb3a76d3934ffd61c1140b47291e5c7b88d9 namespace=moby
+time="2026-12-22T15:59:55.093688545Z" level=info msg="cleaning up dead shim" id=cd2bc7895dbb0777b04aa95f66ecbb3a76d3934ffd61c1140b47291e5c7b88d9 namespace=moby
+time="2026-12-22T15:59:55.093796208Z" level=info msg="received task-delete event from containerd" container=cd2bc7895dbb0777b04aa95f66ecbb3a76d3934ffd61c1140b47291e5c7b88d9 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:55.166460277Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:55.619312707Z" level=info msg="connecting to shim 138b4119111d9403a93b1a691378fbecffa11a81cf64d396e05d5aafdbeaf8b0" address="unix:///run/containerd/s/f0f0ec12339a48b6a6b5d8a4c4f97c5b19b8fea5aadc0de2e97a279580ee76fc" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:55.776317671Z" level=info msg="sbJoin: gwep4 ''->'483c115e566b', gwep6 ''->''" eid=483c115e566b ep=plebench-egress-d0108421ec0a net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:59:55.793681983Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:55.803747071Z" level=info msg="sbJoin: gwep4 '483c115e566b'->'483c115e566b', gwep6 ''->''" eid=9a33e0a302d8 ep=plebench-egress-d0108421ec0a net=plebench-net-d0108421ec0a nid=da7a90dff752
+time="2026-12-22T15:59:55.803813192Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:59:55.994359291Z" level=info msg="connecting to shim 2b679649e92cd3d7423ca0e4b7ff899f79b51e09990255c444a5db03206e8c0d" address="unix:///run/containerd/s/de0b57246a3cf9b83d344c3519c28091f6d7f2a726cbed767de0517d60897d44" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:56.103632162Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=9839d8228987 ep=plebench-serve-d0108421ec0a net=plebench-net-d0108421ec0a nid=da7a90dff752
+time="2026-12-22T15:59:56.103703308Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:59:56.194004178Z" level=info msg="connecting to shim cbfffe4e6cacf29b282d946e0bc87994f7ee0b6b735adcdea05a084a3a5ff2f4" address="unix:///run/containerd/s/55c1968677388e0bdf18a3abaf4a3b042ad73acf2e70c08ba4056c1b7c9e4445" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:56.287782833Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=5e72bb4a31b3 ep=plebench-task-p5-8692b606a9 net=none nid=a33cd3a721f1
+time="2026-12-22T15:59:58.464291301Z" level=info msg="shim disconnected" id=cbfffe4e6cacf29b282d946e0bc87994f7ee0b6b735adcdea05a084a3a5ff2f4 namespace=moby
+time="2026-12-22T15:59:58.464326275Z" level=info msg="cleaning up after shim disconnected" id=cbfffe4e6cacf29b282d946e0bc87994f7ee0b6b735adcdea05a084a3a5ff2f4 namespace=moby
+time="2026-12-22T15:59:58.464332893Z" level=info msg="cleaning up dead shim" id=cbfffe4e6cacf29b282d946e0bc87994f7ee0b6b735adcdea05a084a3a5ff2f4 namespace=moby
+time="2026-12-22T15:59:58.464535378Z" level=info msg="received task-delete event from containerd" container=cbfffe4e6cacf29b282d946e0bc87994f7ee0b6b735adcdea05a084a3a5ff2f4 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:58.582930516Z" level=info msg="received task-delete event from containerd" container=2b679649e92cd3d7423ca0e4b7ff899f79b51e09990255c444a5db03206e8c0d module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:58.583079672Z" level=info msg="shim disconnected" id=2b679649e92cd3d7423ca0e4b7ff899f79b51e09990255c444a5db03206e8c0d namespace=moby
+time="2026-12-22T15:59:58.583118953Z" level=info msg="cleaning up after shim disconnected" id=2b679649e92cd3d7423ca0e4b7ff899f79b51e09990255c444a5db03206e8c0d namespace=moby
+time="2026-12-22T15:59:58.583124857Z" level=info msg="cleaning up dead shim" id=2b679649e92cd3d7423ca0e4b7ff899f79b51e09990255c444a5db03206e8c0d namespace=moby
+time="2026-12-22T15:59:58.716948732Z" level=info msg="shim disconnected" id=138b4119111d9403a93b1a691378fbecffa11a81cf64d396e05d5aafdbeaf8b0 namespace=moby
+time="2026-12-22T15:59:58.717016863Z" level=info msg="cleaning up after shim disconnected" id=138b4119111d9403a93b1a691378fbecffa11a81cf64d396e05d5aafdbeaf8b0 namespace=moby
+time="2026-12-22T15:59:58.717024914Z" level=info msg="cleaning up dead shim" id=138b4119111d9403a93b1a691378fbecffa11a81cf64d396e05d5aafdbeaf8b0 namespace=moby
+time="2026-12-22T15:59:58.717217025Z" level=info msg="received task-delete event from containerd" container=138b4119111d9403a93b1a691378fbecffa11a81cf64d396e05d5aafdbeaf8b0 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T15:59:58.794560915Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:59.284700087Z" level=info msg="connecting to shim 10ed812378ac5b60b1ea49a5453546ad8029887f0d53f0f8f42147be27332469" address="unix:///run/containerd/s/d6f75874e0a9eb9770496daafd12d56d05da9a0299337851db1c4be1946733a0" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:59.411853090Z" level=info msg="sbJoin: gwep4 ''->'595f9f050504', gwep6 ''->''" eid=595f9f050504 ep=plebench-egress-1fb12b3832d1 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T15:59:59.428995910Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T15:59:59.443595052Z" level=info msg="sbJoin: gwep4 '595f9f050504'->'595f9f050504', gwep6 ''->''" eid=8101caca6e9b ep=plebench-egress-1fb12b3832d1 net=plebench-net-1fb12b3832d1 nid=3b26f54830c2
+time="2026-12-22T15:59:59.443646489Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T15:59:59.625630173Z" level=info msg="connecting to shim c8800da6dd7e726d189059e8d6f7ab8da177f8cae0849fba65e9398da3616497" address="unix:///run/containerd/s/1bd9d49dd182c24520a0961ff59ef9e1f9b9f8aac111e15f64a23f5be5006711" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:59.727789457Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=34369eb12a55 ep=plebench-serve-1fb12b3832d1 net=plebench-net-1fb12b3832d1 nid=3b26f54830c2
+time="2026-12-22T15:59:59.727876703Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T15:59:59.814019671Z" level=info msg="connecting to shim 04e5e51ab42468ab1b0c24b9bc7e0d5e61e9ea5baba4789d57b2a03b4c20acf2" address="unix:///run/containerd/s/58641229ec62b5467a05bfc9f268bfdd97f74b0ee81cdef3d53355af6d3eacce" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T15:59:59.893151062Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=32bf8760394c ep=plebench-task-p5-c55a670ce0 net=none nid=a33cd3a721f1
+time="2026-12-22T16:00:00.931014950Z" level=info msg="shim disconnected" id=04e5e51ab42468ab1b0c24b9bc7e0d5e61e9ea5baba4789d57b2a03b4c20acf2 namespace=moby
+time="2026-12-22T16:00:00.931054888Z" level=info msg="cleaning up after shim disconnected" id=04e5e51ab42468ab1b0c24b9bc7e0d5e61e9ea5baba4789d57b2a03b4c20acf2 namespace=moby
+time="2026-12-22T16:00:00.931068206Z" level=info msg="cleaning up dead shim" id=04e5e51ab42468ab1b0c24b9bc7e0d5e61e9ea5baba4789d57b2a03b4c20acf2 namespace=moby
+time="2026-12-22T16:00:01.011559379Z" level=info msg="received task-delete event from containerd" container=c8800da6dd7e726d189059e8d6f7ab8da177f8cae0849fba65e9398da3616497 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:01.013335676Z" level=info msg="shim disconnected" id=c8800da6dd7e726d189059e8d6f7ab8da177f8cae0849fba65e9398da3616497 namespace=moby
+time="2026-12-22T16:00:01.013363149Z" level=info msg="cleaning up after shim disconnected" id=c8800da6dd7e726d189059e8d6f7ab8da177f8cae0849fba65e9398da3616497 namespace=moby
+time="2026-12-22T16:00:01.013371622Z" level=info msg="cleaning up dead shim" id=c8800da6dd7e726d189059e8d6f7ab8da177f8cae0849fba65e9398da3616497 namespace=moby
+time="2026-12-22T16:00:01.155873969Z" level=info msg="shim disconnected" id=10ed812378ac5b60b1ea49a5453546ad8029887f0d53f0f8f42147be27332469 namespace=moby
+time="2026-12-22T16:00:01.155915236Z" level=info msg="cleaning up after shim disconnected" id=10ed812378ac5b60b1ea49a5453546ad8029887f0d53f0f8f42147be27332469 namespace=moby
+time="2026-12-22T16:00:01.155920715Z" level=info msg="cleaning up dead shim" id=10ed812378ac5b60b1ea49a5453546ad8029887f0d53f0f8f42147be27332469 namespace=moby
+time="2026-12-22T16:00:01.156530017Z" level=info msg="received task-delete event from containerd" container=10ed812378ac5b60b1ea49a5453546ad8029887f0d53f0f8f42147be27332469 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:01.242638639Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:00:01.710523458Z" level=info msg="connecting to shim 5368bf1d65e32dfa31d8a1754cd504d2baf6ede647188b877de8905d2567e2e4" address="unix:///run/containerd/s/5d61e4d2ae300ad705cb9e6e1b5730253177775a4db4e8cdfb9d28ce0e2e9fc4" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:00:01.847889832Z" level=info msg="sbJoin: gwep4 ''->'8a0ebc4b266f', gwep6 ''->''" eid=8a0ebc4b266f ep=plebench-egress-12392e0e292d net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:00:01.865930708Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:00:01.879744857Z" level=info msg="sbJoin: gwep4 '8a0ebc4b266f'->'8a0ebc4b266f', gwep6 ''->''" eid=7246a20d62ad ep=plebench-egress-12392e0e292d net=plebench-net-12392e0e292d nid=a9fbb52e65ce
+time="2026-12-22T16:00:01.879805955Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:00:02.068274849Z" level=info msg="connecting to shim 72732df4ef3d07c6cbbb7147b346e6c41e43e4bddd449589d26b149e3bc04431" address="unix:///run/containerd/s/d992810ee551d42161b633ffff76bda10df9f6adff2377bae0b885d2ddb332ab" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:00:02.203807510Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=d23a931f56d4 ep=plebench-serve-12392e0e292d net=plebench-net-12392e0e292d nid=a9fbb52e65ce
+time="2026-12-22T16:00:02.203882751Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:00:02.297407886Z" level=info msg="connecting to shim bf89ae892f59233f375dfe824f43542ebd9fa8a5a7e3db8403a4b32e3c050968" address="unix:///run/containerd/s/d3e5c2e3f0636ae4b979bdf564558b9fe04b0fffa6a8fbd5c3ef0f75f786579c" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:00:02.383913083Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=1bc8417d57cf ep=plebench-task-p5-0f9af0cbb2 net=none nid=a33cd3a721f1
+time="2026-12-22T16:00:13.604755150Z" level=info msg="received task-delete event from containerd" container=bf89ae892f59233f375dfe824f43542ebd9fa8a5a7e3db8403a4b32e3c050968 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:13.605045374Z" level=info msg="shim disconnected" id=bf89ae892f59233f375dfe824f43542ebd9fa8a5a7e3db8403a4b32e3c050968 namespace=moby
+time="2026-12-22T16:00:13.605078212Z" level=info msg="cleaning up after shim disconnected" id=bf89ae892f59233f375dfe824f43542ebd9fa8a5a7e3db8403a4b32e3c050968 namespace=moby
+time="2026-12-22T16:00:13.605084254Z" level=info msg="cleaning up dead shim" id=bf89ae892f59233f375dfe824f43542ebd9fa8a5a7e3db8403a4b32e3c050968 namespace=moby
+time="2026-12-22T16:00:13.737895941Z" level=info msg="shim disconnected" id=72732df4ef3d07c6cbbb7147b346e6c41e43e4bddd449589d26b149e3bc04431 namespace=moby
+time="2026-12-22T16:00:13.737941147Z" level=info msg="cleaning up after shim disconnected" id=72732df4ef3d07c6cbbb7147b346e6c41e43e4bddd449589d26b149e3bc04431 namespace=moby
+time="2026-12-22T16:00:13.737950187Z" level=info msg="cleaning up dead shim" id=72732df4ef3d07c6cbbb7147b346e6c41e43e4bddd449589d26b149e3bc04431 namespace=moby
+time="2026-12-22T16:00:13.739299681Z" level=info msg="received task-delete event from containerd" container=72732df4ef3d07c6cbbb7147b346e6c41e43e4bddd449589d26b149e3bc04431 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:13.877101007Z" level=info msg="received task-delete event from containerd" container=5368bf1d65e32dfa31d8a1754cd504d2baf6ede647188b877de8905d2567e2e4 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:13.878527390Z" level=info msg="shim disconnected" id=5368bf1d65e32dfa31d8a1754cd504d2baf6ede647188b877de8905d2567e2e4 namespace=moby
+time="2026-12-22T16:00:13.878573390Z" level=info msg="cleaning up after shim disconnected" id=5368bf1d65e32dfa31d8a1754cd504d2baf6ede647188b877de8905d2567e2e4 namespace=moby
+time="2026-12-22T16:00:13.878582847Z" level=info msg="cleaning up dead shim" id=5368bf1d65e32dfa31d8a1754cd504d2baf6ede647188b877de8905d2567e2e4 namespace=moby
+time="2026-12-22T16:00:13.962739387Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:00:14.466453121Z" level=info msg="connecting to shim 55c01ffc69a96e32eb017bfabc42f0f9fc4e476dc2523ea7ab45253c92e12d4a" address="unix:///run/containerd/s/5a6097f3550e7b8e82c3fb7647443b0e821f3a728954a5db2a05af8d1c11c13a" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:00:14.587617638Z" level=info msg="sbJoin: gwep4 ''->'976e5c674cd9', gwep6 ''->''" eid=976e5c674cd9 ep=plebench-egress-8d992ccff4b1 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:00:14.604926313Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:00:14.624117309Z" level=info msg="sbJoin: gwep4 '976e5c674cd9'->'976e5c674cd9', gwep6 ''->''" eid=f63f2e019855 ep=plebench-egress-8d992ccff4b1 net=plebench-net-8d992ccff4b1 nid=e0306bd29b8f
+time="2026-12-22T16:00:14.624196965Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:00:14.816958356Z" level=info msg="connecting to shim 84e88c7f0deea322c15ac2248dbc96e529760a96872a5c9900f02c5037de7860" address="unix:///run/containerd/s/b3211033e07308fb44ddb7a87947231bc770246c89020891485260fd7046d6df" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:00:14.943946459Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=fd275d6681e1 ep=plebench-serve-8d992ccff4b1 net=plebench-net-8d992ccff4b1 nid=e0306bd29b8f
+time="2026-12-22T16:00:14.944039484Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:00:15.050996848Z" level=info msg="connecting to shim 1778abfc112911aeb2d169899d430df0e5e9a5486364080942cc3b748e510bbe" address="unix:///run/containerd/s/bbefd513677e981ecdd1b066490a036c412be5a9c707d3f7061e26b5f6820652" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:00:15.131384259Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=2fb2b10d6f99 ep=plebench-task-p5-84c669e34c net=none nid=a33cd3a721f1
+time="2026-12-22T16:00:26.483564894Z" level=info msg="received task-delete event from containerd" container=1778abfc112911aeb2d169899d430df0e5e9a5486364080942cc3b748e510bbe module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:26.483991823Z" level=info msg="shim disconnected" id=1778abfc112911aeb2d169899d430df0e5e9a5486364080942cc3b748e510bbe namespace=moby
+time="2026-12-22T16:00:26.484021164Z" level=info msg="cleaning up after shim disconnected" id=1778abfc112911aeb2d169899d430df0e5e9a5486364080942cc3b748e510bbe namespace=moby
+time="2026-12-22T16:00:26.484027229Z" level=info msg="cleaning up dead shim" id=1778abfc112911aeb2d169899d430df0e5e9a5486364080942cc3b748e510bbe namespace=moby
+time="2026-12-22T16:00:26.578808405Z" level=info msg="shim disconnected" id=84e88c7f0deea322c15ac2248dbc96e529760a96872a5c9900f02c5037de7860 namespace=moby
+time="2026-12-22T16:00:26.578856290Z" level=info msg="cleaning up after shim disconnected" id=84e88c7f0deea322c15ac2248dbc96e529760a96872a5c9900f02c5037de7860 namespace=moby
+time="2026-12-22T16:00:26.578862050Z" level=info msg="cleaning up dead shim" id=84e88c7f0deea322c15ac2248dbc96e529760a96872a5c9900f02c5037de7860 namespace=moby
+time="2026-12-22T16:00:26.578912300Z" level=info msg="received task-delete event from containerd" container=84e88c7f0deea322c15ac2248dbc96e529760a96872a5c9900f02c5037de7860 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:26.706693039Z" level=info msg="received task-delete event from containerd" container=55c01ffc69a96e32eb017bfabc42f0f9fc4e476dc2523ea7ab45253c92e12d4a module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:26.706888587Z" level=info msg="shim disconnected" id=55c01ffc69a96e32eb017bfabc42f0f9fc4e476dc2523ea7ab45253c92e12d4a namespace=moby
+time="2026-12-22T16:00:26.706916993Z" level=info msg="cleaning up after shim disconnected" id=55c01ffc69a96e32eb017bfabc42f0f9fc4e476dc2523ea7ab45253c92e12d4a namespace=moby
+time="2026-12-22T16:00:26.706923788Z" level=info msg="cleaning up dead shim" id=55c01ffc69a96e32eb017bfabc42f0f9fc4e476dc2523ea7ab45253c92e12d4a namespace=moby
+time="2026-12-22T16:00:26.782528469Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:00:27.244517375Z" level=info msg="connecting to shim a482785d97a3e98684d25cf5aface785a1f62f8db8d265fb0982b66ad308f60a" address="unix:///run/containerd/s/21bd828760f4e8de19abca89cf00cc84b282bfbfd35dd46997a4d4f73d8ad215" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:00:27.355639433Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=6a963dc5565f ep=plebench-egress-90d04de8d382 net=plebench-net-90d04de8d382 nid=ba4e900e9ccf
+time="2026-12-22T16:00:27.355717139Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:00:27.391945818Z" level=info msg="sbJoin: gwep4 ''->'377ca2f8c513', gwep6 ''->''" eid=377ca2f8c513 ep=plebench-egress-90d04de8d382 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:00:27.409409830Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:00:27.597198404Z" level=info msg="connecting to shim 1ddf0370e062a57910e0e8fb2237cb0097d4a9de40c9af627a5b8bc2b9fd7cdc" address="unix:///run/containerd/s/8ef29c6099e3132b40f7a69b314860a77482d23092b4e7dfb7b70845eb82976c" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:00:27.719804887Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=e4b2fa1971d5 ep=plebench-serve-90d04de8d382 net=plebench-net-90d04de8d382 nid=ba4e900e9ccf
+time="2026-12-22T16:00:27.719881105Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:00:27.802592232Z" level=info msg="connecting to shim 37d84c080d92762a650da3719cb67e4deccce2cb4c4969605a33cff0c209f853" address="unix:///run/containerd/s/0b59c8534cc9a22be10006abb03a3ea2165fb668c708a14313194cd8e4c174ea" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:00:27.875602081Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=4824cd140ed3 ep=plebench-task-p5-c8536d09a2 net=none nid=a33cd3a721f1
+time="2026-12-22T16:00:27.936199927Z" level=info msg="connecting to shim f38f70b5ce577cfe320e4d494a4f54132f40f678dd4f2acb627b4179a0d701a8" address="unix:///run/containerd/s/50717331ec96fbcbdf8fe72dd011aa93e4137369fb959860f5e8a94b4dfb62b5" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:00:28.016741258Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=627fedc7f403 ep=plebench-task-p5-164579aadb net=none nid=a33cd3a721f1
+time="2026-12-22T16:00:41.252999062Z" level=info msg="shim disconnected" id=f38f70b5ce577cfe320e4d494a4f54132f40f678dd4f2acb627b4179a0d701a8 namespace=moby
+time="2026-12-22T16:00:41.253036595Z" level=info msg="cleaning up after shim disconnected" id=f38f70b5ce577cfe320e4d494a4f54132f40f678dd4f2acb627b4179a0d701a8 namespace=moby
+time="2026-12-22T16:00:41.253042501Z" level=info msg="cleaning up dead shim" id=f38f70b5ce577cfe320e4d494a4f54132f40f678dd4f2acb627b4179a0d701a8 namespace=moby
+time="2026-12-22T16:00:41.253163520Z" level=info msg="shim disconnected" id=37d84c080d92762a650da3719cb67e4deccce2cb4c4969605a33cff0c209f853 namespace=moby
+time="2026-12-22T16:00:41.253173501Z" level=info msg="cleaning up after shim disconnected" id=37d84c080d92762a650da3719cb67e4deccce2cb4c4969605a33cff0c209f853 namespace=moby
+time="2026-12-22T16:00:41.253178742Z" level=info msg="cleaning up dead shim" id=37d84c080d92762a650da3719cb67e4deccce2cb4c4969605a33cff0c209f853 namespace=moby
+time="2026-12-22T16:00:41.253338001Z" level=info msg="received task-delete event from containerd" container=37d84c080d92762a650da3719cb67e4deccce2cb4c4969605a33cff0c209f853 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:41.253368955Z" level=info msg="received task-delete event from containerd" container=f38f70b5ce577cfe320e4d494a4f54132f40f678dd4f2acb627b4179a0d701a8 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:41.364119791Z" level=info msg="received task-delete event from containerd" container=1ddf0370e062a57910e0e8fb2237cb0097d4a9de40c9af627a5b8bc2b9fd7cdc module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:41.364220779Z" level=info msg="shim disconnected" id=1ddf0370e062a57910e0e8fb2237cb0097d4a9de40c9af627a5b8bc2b9fd7cdc namespace=moby
+time="2026-12-22T16:00:41.364250635Z" level=info msg="cleaning up after shim disconnected" id=1ddf0370e062a57910e0e8fb2237cb0097d4a9de40c9af627a5b8bc2b9fd7cdc namespace=moby
+time="2026-12-22T16:00:41.364256459Z" level=info msg="cleaning up dead shim" id=1ddf0370e062a57910e0e8fb2237cb0097d4a9de40c9af627a5b8bc2b9fd7cdc namespace=moby
+time="2026-12-22T16:00:41.506100807Z" level=info msg="received task-delete event from containerd" container=a482785d97a3e98684d25cf5aface785a1f62f8db8d265fb0982b66ad308f60a module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:00:41.506407116Z" level=info msg="shim disconnected" id=a482785d97a3e98684d25cf5aface785a1f62f8db8d265fb0982b66ad308f60a namespace=moby
+time="2026-12-22T16:00:41.506431251Z" level=info msg="cleaning up after shim disconnected" id=a482785d97a3e98684d25cf5aface785a1f62f8db8d265fb0982b66ad308f60a namespace=moby
+time="2026-12-22T16:00:41.506437239Z" level=info msg="cleaning up dead shim" id=a482785d97a3e98684d25cf5aface785a1f62f8db8d265fb0982b66ad308f60a namespace=moby
+time="2026-12-22T16:00:41.570572394Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:01:00.330987083Z" level=info msg="connecting to shim 3bcc45636f5b083804f89488cb8fc46e8aa03a302b81ed4eb9e3e25dfca71fe6" address="unix:///run/containerd/s/28008815dcbb3a1ad8b95a53fab21ccf0ffccbe735a3ff7de2947bf86c0223b4" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:01:00.440307931Z" level=info msg="sbJoin: gwep4 ''->'720605a07152', gwep6 ''->''" eid=720605a07152 ep=plebench-egress-114e015d74da net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:01:00.461996240Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:01:00.472496298Z" level=info msg="sbJoin: gwep4 '720605a07152'->'720605a07152', gwep6 ''->''" eid=d116e2bb22d0 ep=plebench-egress-114e015d74da net=plebench-net-114e015d74da nid=6285037d332f
+time="2026-12-22T16:01:00.472587050Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:01:00.720041500Z" level=info msg="connecting to shim 5954fc300db05ca128415a047f5d4b07e3bfcced355e238be21dcb9fe50891f1" address="unix:///run/containerd/s/3019fbb4893f64144480c33346562a04f349d21516044902bfca4e4428cda29c" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:01:00.819756229Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=980ac0d13de7 ep=plebench-serve-114e015d74da net=plebench-net-114e015d74da nid=6285037d332f
+time="2026-12-22T16:01:00.819839064Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:01:00.902228295Z" level=info msg="connecting to shim d8e38aecbe8cc11da7f97b163b5b6451800d877e0ffd56179e0272176720f4d2" address="unix:///run/containerd/s/8631d7102cd96dc9f56f955b3a543e8e04f674497d8a74347a6ac81ca73a8712" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:01:00.977060160Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=b598048dee7f ep=plebench-task-p5-066a58e753 net=none nid=a33cd3a721f1
+time="2026-12-22T16:01:13.073397143Z" level=info msg="received task-delete event from containerd" container=d8e38aecbe8cc11da7f97b163b5b6451800d877e0ffd56179e0272176720f4d2 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:01:13.073643125Z" level=info msg="shim disconnected" id=d8e38aecbe8cc11da7f97b163b5b6451800d877e0ffd56179e0272176720f4d2 namespace=moby
+time="2026-12-22T16:01:13.073673952Z" level=info msg="cleaning up after shim disconnected" id=d8e38aecbe8cc11da7f97b163b5b6451800d877e0ffd56179e0272176720f4d2 namespace=moby
+time="2026-12-22T16:01:13.073680388Z" level=info msg="cleaning up dead shim" id=d8e38aecbe8cc11da7f97b163b5b6451800d877e0ffd56179e0272176720f4d2 namespace=moby
+time="2026-12-22T16:01:13.213675591Z" level=info msg="shim disconnected" id=5954fc300db05ca128415a047f5d4b07e3bfcced355e238be21dcb9fe50891f1 namespace=moby
+time="2026-12-22T16:01:13.213734259Z" level=info msg="cleaning up after shim disconnected" id=5954fc300db05ca128415a047f5d4b07e3bfcced355e238be21dcb9fe50891f1 namespace=moby
+time="2026-12-22T16:01:13.213743183Z" level=info msg="cleaning up dead shim" id=5954fc300db05ca128415a047f5d4b07e3bfcced355e238be21dcb9fe50891f1 namespace=moby
+time="2026-12-22T16:01:13.214072073Z" level=info msg="received task-delete event from containerd" container=5954fc300db05ca128415a047f5d4b07e3bfcced355e238be21dcb9fe50891f1 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:01:13.398136284Z" level=info msg="received task-delete event from containerd" container=3bcc45636f5b083804f89488cb8fc46e8aa03a302b81ed4eb9e3e25dfca71fe6 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:01:13.398665053Z" level=info msg="shim disconnected" id=3bcc45636f5b083804f89488cb8fc46e8aa03a302b81ed4eb9e3e25dfca71fe6 namespace=moby
+time="2026-12-22T16:01:13.398696504Z" level=info msg="cleaning up after shim disconnected" id=3bcc45636f5b083804f89488cb8fc46e8aa03a302b81ed4eb9e3e25dfca71fe6 namespace=moby
+time="2026-12-22T16:01:13.398713406Z" level=info msg="cleaning up dead shim" id=3bcc45636f5b083804f89488cb8fc46e8aa03a302b81ed4eb9e3e25dfca71fe6 namespace=moby
+time="2026-12-22T16:01:13.474532503Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:01:47.804135477Z" level=info msg="connecting to shim 813d6c6e2d4f7569f2f509c14ab475aa9b3c13a2c50e0c118d1d7220fca73d38" address="unix:///run/containerd/s/44805a887563734e309fa0bd3303e5304ba0b71e09b3d35dca15733df07bf2b9" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:01:47.928253830Z" level=info msg="sbJoin: gwep4 ''->'30f5e313453d', gwep6 ''->''" eid=30f5e313453d ep=plebench-egress-3825abfd3da2 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:01:47.945735944Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:01:47.963893057Z" level=info msg="sbJoin: gwep4 '30f5e313453d'->'30f5e313453d', gwep6 ''->''" eid=c2b5c3682c27 ep=plebench-egress-3825abfd3da2 net=plebench-net-3825abfd3da2 nid=8442bcc00980
+time="2026-12-22T16:01:47.963951287Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:01:48.166311729Z" level=info msg="connecting to shim 2d06e285cf4960a9429023744da965b0475e84069617bb96c0d6fe8f00754759" address="unix:///run/containerd/s/44955b6f9021e926d5ebdbb5ccbe2d2926b85c2ea6f53498bb4fcf5588febb21" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:01:48.283716677Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=77cf2ffa3129 ep=plebench-serve-3825abfd3da2 net=plebench-net-3825abfd3da2 nid=8442bcc00980
+time="2026-12-22T16:01:48.283790595Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:01:48.350259703Z" level=info msg="connecting to shim ef0afd75adeabd015ba91cfbe7f8ba1d3fbf7d3ed845ebdc0c782f0c9fa70676" address="unix:///run/containerd/s/eb7b91475ed75caaadf2500d01b63b0d3038509f4887a2586743306f7369ef80" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:01:48.437651511Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=0fb4aac18aa9 ep=plebench-task-p5-1d1cca1271 net=none nid=a33cd3a721f1
+time="2026-12-22T16:01:59.321175278Z" level=info msg="received task-delete event from containerd" container=ef0afd75adeabd015ba91cfbe7f8ba1d3fbf7d3ed845ebdc0c782f0c9fa70676 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:01:59.321468827Z" level=info msg="shim disconnected" id=ef0afd75adeabd015ba91cfbe7f8ba1d3fbf7d3ed845ebdc0c782f0c9fa70676 namespace=moby
+time="2026-12-22T16:01:59.321500302Z" level=info msg="cleaning up after shim disconnected" id=ef0afd75adeabd015ba91cfbe7f8ba1d3fbf7d3ed845ebdc0c782f0c9fa70676 namespace=moby
+time="2026-12-22T16:01:59.321506104Z" level=info msg="cleaning up dead shim" id=ef0afd75adeabd015ba91cfbe7f8ba1d3fbf7d3ed845ebdc0c782f0c9fa70676 namespace=moby
+time="2026-12-22T16:01:59.448130692Z" level=info msg="received task-delete event from containerd" container=2d06e285cf4960a9429023744da965b0475e84069617bb96c0d6fe8f00754759 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:01:59.448570738Z" level=info msg="shim disconnected" id=2d06e285cf4960a9429023744da965b0475e84069617bb96c0d6fe8f00754759 namespace=moby
+time="2026-12-22T16:01:59.448611951Z" level=info msg="cleaning up after shim disconnected" id=2d06e285cf4960a9429023744da965b0475e84069617bb96c0d6fe8f00754759 namespace=moby
+time="2026-12-22T16:01:59.448620841Z" level=info msg="cleaning up dead shim" id=2d06e285cf4960a9429023744da965b0475e84069617bb96c0d6fe8f00754759 namespace=moby
+time="2026-12-22T16:01:59.606529141Z" level=info msg="shim disconnected" id=813d6c6e2d4f7569f2f509c14ab475aa9b3c13a2c50e0c118d1d7220fca73d38 namespace=moby
+time="2026-12-22T16:01:59.606579241Z" level=info msg="cleaning up after shim disconnected" id=813d6c6e2d4f7569f2f509c14ab475aa9b3c13a2c50e0c118d1d7220fca73d38 namespace=moby
+time="2026-12-22T16:01:59.606574017Z" level=info msg="received task-delete event from containerd" container=813d6c6e2d4f7569f2f509c14ab475aa9b3c13a2c50e0c118d1d7220fca73d38 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:01:59.606597414Z" level=info msg="cleaning up dead shim" id=813d6c6e2d4f7569f2f509c14ab475aa9b3c13a2c50e0c118d1d7220fca73d38 namespace=moby
+time="2026-12-22T16:01:59.694539398Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:02:00.204640313Z" level=info msg="connecting to shim 9a525e4ccdbd95165578cad66323b6c960c1fcb2eed5b2a7124a50f84a47f45f" address="unix:///run/containerd/s/1c059987b99025116e2eeb956070221625d7ca5af627393bdf04b88db597e539" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:00.344313368Z" level=info msg="sbJoin: gwep4 ''->'3d529a12a5b7', gwep6 ''->''" eid=3d529a12a5b7 ep=plebench-egress-b45f58ecb505 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:02:00.368585691Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:02:00.383764126Z" level=info msg="sbJoin: gwep4 '3d529a12a5b7'->'3d529a12a5b7', gwep6 ''->''" eid=dee416aa1358 ep=plebench-egress-b45f58ecb505 net=plebench-net-b45f58ecb505 nid=10154a2bef9a
+time="2026-12-22T16:02:00.383851068Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:02:00.581797129Z" level=info msg="connecting to shim f83c52b1f66757f81030118c2571ec09ade815b7b301fa117b97cf3133f360a2" address="unix:///run/containerd/s/e962a46ef80344d74e984742379ef9b5e2f08b9f54334d9b7337a336938bc2a4" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:00.699934611Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=6cb35ff90edf ep=plebench-serve-b45f58ecb505 net=plebench-net-b45f58ecb505 nid=10154a2bef9a
+time="2026-12-22T16:02:00.700033638Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:02:00.782813038Z" level=info msg="connecting to shim a1d6c4c4fa53f3067e47cdd09b511463821b04f28d6f73d8c611e9d8f716329e" address="unix:///run/containerd/s/ef5c4e301cf6da3897b037c9ac9c9439a3782d84928aeb6ef7e09643a27926db" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:00.868445634Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=08e3c07a3212 ep=plebench-task-p5-154482f6d5 net=none nid=a33cd3a721f1
+time="2026-12-22T16:02:14.932044470Z" level=info msg="received task-delete event from containerd" container=a1d6c4c4fa53f3067e47cdd09b511463821b04f28d6f73d8c611e9d8f716329e module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:14.932450274Z" level=info msg="shim disconnected" id=a1d6c4c4fa53f3067e47cdd09b511463821b04f28d6f73d8c611e9d8f716329e namespace=moby
+time="2026-12-22T16:02:14.932477833Z" level=info msg="cleaning up after shim disconnected" id=a1d6c4c4fa53f3067e47cdd09b511463821b04f28d6f73d8c611e9d8f716329e namespace=moby
+time="2026-12-22T16:02:14.932483936Z" level=info msg="cleaning up dead shim" id=a1d6c4c4fa53f3067e47cdd09b511463821b04f28d6f73d8c611e9d8f716329e namespace=moby
+time="2026-12-22T16:02:15.032528369Z" level=info msg="shim disconnected" id=f83c52b1f66757f81030118c2571ec09ade815b7b301fa117b97cf3133f360a2 namespace=moby
+time="2026-12-22T16:02:15.032621497Z" level=info msg="cleaning up after shim disconnected" id=f83c52b1f66757f81030118c2571ec09ade815b7b301fa117b97cf3133f360a2 namespace=moby
+time="2026-12-22T16:02:15.032633492Z" level=info msg="cleaning up dead shim" id=f83c52b1f66757f81030118c2571ec09ade815b7b301fa117b97cf3133f360a2 namespace=moby
+time="2026-12-22T16:02:15.032912157Z" level=info msg="received task-delete event from containerd" container=f83c52b1f66757f81030118c2571ec09ade815b7b301fa117b97cf3133f360a2 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:15.223075943Z" level=info msg="received task-delete event from containerd" container=9a525e4ccdbd95165578cad66323b6c960c1fcb2eed5b2a7124a50f84a47f45f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:15.223430267Z" level=info msg="shim disconnected" id=9a525e4ccdbd95165578cad66323b6c960c1fcb2eed5b2a7124a50f84a47f45f namespace=moby
+time="2026-12-22T16:02:15.223477319Z" level=info msg="cleaning up after shim disconnected" id=9a525e4ccdbd95165578cad66323b6c960c1fcb2eed5b2a7124a50f84a47f45f namespace=moby
+time="2026-12-22T16:02:15.223488352Z" level=info msg="cleaning up dead shim" id=9a525e4ccdbd95165578cad66323b6c960c1fcb2eed5b2a7124a50f84a47f45f namespace=moby
+time="2026-12-22T16:02:15.302602205Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:02:15.780354115Z" level=info msg="connecting to shim 6a82354eb85a6562fbeb7e61e40018823dc1677296aff3cbe3e1fba1b01eb580" address="unix:///run/containerd/s/d0b72c1f8cc0b3e7bb2be2380318c8e5e86a9e3ecdb66c698d1b91e15b1fc5d7" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:15.912519238Z" level=info msg="sbJoin: gwep4 ''->'f37559ba0e11', gwep6 ''->''" eid=f37559ba0e11 ep=plebench-egress-8cf5b37df93b net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:02:15.932087971Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:02:15.949206492Z" level=info msg="sbJoin: gwep4 'f37559ba0e11'->'f37559ba0e11', gwep6 ''->''" eid=8bcc9a1539b6 ep=plebench-egress-8cf5b37df93b net=plebench-net-8cf5b37df93b nid=58509f827833
+time="2026-12-22T16:02:15.949299954Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:02:16.173778385Z" level=info msg="connecting to shim ec62ef45ae791bb254a692f2ea9c1feca240f5eb0192dc43874535924f7ec896" address="unix:///run/containerd/s/ff9cdd3c878df38f3bef581c73971b060752bf200c2b314819c235df2e0c01fb" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:16.299950850Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=3eb5d8d845f5 ep=plebench-serve-8cf5b37df93b net=plebench-net-8cf5b37df93b nid=58509f827833
+time="2026-12-22T16:02:16.300051291Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:02:16.404330658Z" level=info msg="connecting to shim 2a42303a83573f1d9146624ebcc508952497a0210c03bbee107db7ae1b9235cb" address="unix:///run/containerd/s/63ecc3e3470668dd322893481df8122545d31ccaa864c7e41457b0c8e0fd89bc" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:16.511444444Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=56be551b3534 ep=plebench-task-p5-47abdc8d73 net=none nid=a33cd3a721f1
+time="2026-12-22T16:02:30.982958594Z" level=info msg="received task-delete event from containerd" container=2a42303a83573f1d9146624ebcc508952497a0210c03bbee107db7ae1b9235cb module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:30.983238319Z" level=info msg="shim disconnected" id=2a42303a83573f1d9146624ebcc508952497a0210c03bbee107db7ae1b9235cb namespace=moby
+time="2026-12-22T16:02:30.983308718Z" level=info msg="cleaning up after shim disconnected" id=2a42303a83573f1d9146624ebcc508952497a0210c03bbee107db7ae1b9235cb namespace=moby
+time="2026-12-22T16:02:30.983315021Z" level=info msg="cleaning up dead shim" id=2a42303a83573f1d9146624ebcc508952497a0210c03bbee107db7ae1b9235cb namespace=moby
+time="2026-12-22T16:02:31.119453375Z" level=info msg="received task-delete event from containerd" container=ec62ef45ae791bb254a692f2ea9c1feca240f5eb0192dc43874535924f7ec896 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:31.119614320Z" level=info msg="shim disconnected" id=ec62ef45ae791bb254a692f2ea9c1feca240f5eb0192dc43874535924f7ec896 namespace=moby
+time="2026-12-22T16:02:31.119649007Z" level=info msg="cleaning up after shim disconnected" id=ec62ef45ae791bb254a692f2ea9c1feca240f5eb0192dc43874535924f7ec896 namespace=moby
+time="2026-12-22T16:02:31.119655247Z" level=info msg="cleaning up dead shim" id=ec62ef45ae791bb254a692f2ea9c1feca240f5eb0192dc43874535924f7ec896 namespace=moby
+time="2026-12-22T16:02:31.295564548Z" level=info msg="shim disconnected" id=6a82354eb85a6562fbeb7e61e40018823dc1677296aff3cbe3e1fba1b01eb580 namespace=moby
+time="2026-12-22T16:02:31.295635260Z" level=info msg="cleaning up after shim disconnected" id=6a82354eb85a6562fbeb7e61e40018823dc1677296aff3cbe3e1fba1b01eb580 namespace=moby
+time="2026-12-22T16:02:31.295665965Z" level=info msg="cleaning up dead shim" id=6a82354eb85a6562fbeb7e61e40018823dc1677296aff3cbe3e1fba1b01eb580 namespace=moby
+time="2026-12-22T16:02:31.295679223Z" level=info msg="received task-delete event from containerd" container=6a82354eb85a6562fbeb7e61e40018823dc1677296aff3cbe3e1fba1b01eb580 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:31.374531373Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:02:31.837497745Z" level=info msg="connecting to shim 290484379ff0fdd13b13544e7618391167946784fc4c0b9d5afd5b53dae42763" address="unix:///run/containerd/s/6281eedcd340afd9dc1bd7d6242aa34254eb2aa6d0640b676a4b4a13a4501c77" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:31.939448566Z" level=info msg="sbJoin: gwep4 ''->'a842d2f0cb82', gwep6 ''->''" eid=a842d2f0cb82 ep=plebench-egress-1a5b162b1a61 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:02:31.957916122Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:02:31.967526267Z" level=info msg="sbJoin: gwep4 'a842d2f0cb82'->'a842d2f0cb82', gwep6 ''->''" eid=1d36bf0cdb5c ep=plebench-egress-1a5b162b1a61 net=plebench-net-1a5b162b1a61 nid=cea40e7e012b
+time="2026-12-22T16:02:31.967583375Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:02:32.150124248Z" level=info msg="connecting to shim c396b6efe53e005c49e0b702e7bb52b926aff626197c56e029572b9a48da6ab4" address="unix:///run/containerd/s/bdab6450a9a625cb7d1ab96c6a53f04fd59c16d21597a6ed08b6806ef7130d62" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:32.255515007Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=13bcabdad0f6 ep=plebench-serve-1a5b162b1a61 net=plebench-net-1a5b162b1a61 nid=cea40e7e012b
+time="2026-12-22T16:02:32.255628264Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:02:32.329570798Z" level=info msg="connecting to shim 28b5ba89f91b35309f1a4b92ca412e29a26d2cd18de8998e02786b4503a8ac99" address="unix:///run/containerd/s/4ea83a4da6610fb9608bd00e008a06300398628d861fc2d5132fc692b856f80a" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:32.432208784Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=525731d42d1b ep=plebench-task-p5-32efd1bbef net=none nid=a33cd3a721f1
+time="2026-12-22T16:02:45.007860316Z" level=info msg="shim disconnected" id=28b5ba89f91b35309f1a4b92ca412e29a26d2cd18de8998e02786b4503a8ac99 namespace=moby
+time="2026-12-22T16:02:45.007910316Z" level=info msg="cleaning up after shim disconnected" id=28b5ba89f91b35309f1a4b92ca412e29a26d2cd18de8998e02786b4503a8ac99 namespace=moby
+time="2026-12-22T16:02:45.007916640Z" level=info msg="cleaning up dead shim" id=28b5ba89f91b35309f1a4b92ca412e29a26d2cd18de8998e02786b4503a8ac99 namespace=moby
+time="2026-12-22T16:02:45.008055002Z" level=info msg="received task-delete event from containerd" container=28b5ba89f91b35309f1a4b92ca412e29a26d2cd18de8998e02786b4503a8ac99 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:45.123782234Z" level=info msg="received task-delete event from containerd" container=c396b6efe53e005c49e0b702e7bb52b926aff626197c56e029572b9a48da6ab4 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:45.123881084Z" level=info msg="shim disconnected" id=c396b6efe53e005c49e0b702e7bb52b926aff626197c56e029572b9a48da6ab4 namespace=moby
+time="2026-12-22T16:02:45.123913931Z" level=info msg="cleaning up after shim disconnected" id=c396b6efe53e005c49e0b702e7bb52b926aff626197c56e029572b9a48da6ab4 namespace=moby
+time="2026-12-22T16:02:45.123920260Z" level=info msg="cleaning up dead shim" id=c396b6efe53e005c49e0b702e7bb52b926aff626197c56e029572b9a48da6ab4 namespace=moby
+time="2026-12-22T16:02:45.298824394Z" level=info msg="received task-delete event from containerd" container=290484379ff0fdd13b13544e7618391167946784fc4c0b9d5afd5b53dae42763 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:45.299101660Z" level=info msg="shim disconnected" id=290484379ff0fdd13b13544e7618391167946784fc4c0b9d5afd5b53dae42763 namespace=moby
+time="2026-12-22T16:02:45.299129852Z" level=info msg="cleaning up after shim disconnected" id=290484379ff0fdd13b13544e7618391167946784fc4c0b9d5afd5b53dae42763 namespace=moby
+time="2026-12-22T16:02:45.299135920Z" level=info msg="cleaning up dead shim" id=290484379ff0fdd13b13544e7618391167946784fc4c0b9d5afd5b53dae42763 namespace=moby
+time="2026-12-22T16:02:45.386528841Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:02:45.865455796Z" level=info msg="connecting to shim 434f22bcea764cd6a2b596396e7cfcc23ce5837376e900840681880bcbf77f43" address="unix:///run/containerd/s/50c01eda985a1162dd173f4aed24fbe75f70f263d33c9e41039dc1878d5af280" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:45.967849255Z" level=info msg="sbJoin: gwep4 ''->'efc38dc34286', gwep6 ''->''" eid=efc38dc34286 ep=plebench-egress-b8827911c27a net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:02:45.987078428Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:02:46.011925498Z" level=info msg="sbJoin: gwep4 'efc38dc34286'->'efc38dc34286', gwep6 ''->''" eid=2812ff2bb30e ep=plebench-egress-b8827911c27a net=plebench-net-b8827911c27a nid=16d526112cfc
+time="2026-12-22T16:02:46.012033981Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:02:46.198859466Z" level=info msg="connecting to shim 24bae7038c032619819c04cf8c648f3aa7a506097073ae866da3a244343edfed" address="unix:///run/containerd/s/daea73dba1a1d6cccc3b966547410451752c74af1102961ae93730a495e216ba" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:46.299150760Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=f0293378834c ep=plebench-serve-b8827911c27a net=plebench-net-b8827911c27a nid=16d526112cfc
+time="2026-12-22T16:02:46.299225468Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:02:46.374675584Z" level=info msg="connecting to shim 3743b05f0b4755b04d8d7c992697202254ad918128567a448e5ff438849d7ff1" address="unix:///run/containerd/s/1e9f5d067da41fb8d387a5c82581cd5fac173a92232cff7f59b2960b1380dd20" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:46.449311006Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=19fa8ccfc306 ep=plebench-task-p5-a8c8ee9a02 net=none nid=a33cd3a721f1
+time="2026-12-22T16:02:57.630512662Z" level=info msg="shim disconnected" id=3743b05f0b4755b04d8d7c992697202254ad918128567a448e5ff438849d7ff1 namespace=moby
+time="2026-12-22T16:02:57.630545900Z" level=info msg="cleaning up after shim disconnected" id=3743b05f0b4755b04d8d7c992697202254ad918128567a448e5ff438849d7ff1 namespace=moby
+time="2026-12-22T16:02:57.630561443Z" level=info msg="cleaning up dead shim" id=3743b05f0b4755b04d8d7c992697202254ad918128567a448e5ff438849d7ff1 namespace=moby
+time="2026-12-22T16:02:57.630722473Z" level=info msg="received task-delete event from containerd" container=3743b05f0b4755b04d8d7c992697202254ad918128567a448e5ff438849d7ff1 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:57.756117213Z" level=info msg="received task-delete event from containerd" container=24bae7038c032619819c04cf8c648f3aa7a506097073ae866da3a244343edfed module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:57.756892452Z" level=info msg="shim disconnected" id=24bae7038c032619819c04cf8c648f3aa7a506097073ae866da3a244343edfed namespace=moby
+time="2026-12-22T16:02:57.756923554Z" level=info msg="cleaning up after shim disconnected" id=24bae7038c032619819c04cf8c648f3aa7a506097073ae866da3a244343edfed namespace=moby
+time="2026-12-22T16:02:57.756929337Z" level=info msg="cleaning up dead shim" id=24bae7038c032619819c04cf8c648f3aa7a506097073ae866da3a244343edfed namespace=moby
+time="2026-12-22T16:02:57.903771796Z" level=info msg="received task-delete event from containerd" container=434f22bcea764cd6a2b596396e7cfcc23ce5837376e900840681880bcbf77f43 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:02:57.903819321Z" level=info msg="shim disconnected" id=434f22bcea764cd6a2b596396e7cfcc23ce5837376e900840681880bcbf77f43 namespace=moby
+time="2026-12-22T16:02:57.903848632Z" level=info msg="cleaning up after shim disconnected" id=434f22bcea764cd6a2b596396e7cfcc23ce5837376e900840681880bcbf77f43 namespace=moby
+time="2026-12-22T16:02:57.903854555Z" level=info msg="cleaning up dead shim" id=434f22bcea764cd6a2b596396e7cfcc23ce5837376e900840681880bcbf77f43 namespace=moby
+time="2026-12-22T16:02:57.990616082Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:02:58.415777648Z" level=info msg="connecting to shim e0f61f821fd3e8d09af9c8e60502f7be7ef8a1fae0b339328841a24a3ba3a36e" address="unix:///run/containerd/s/d13fd35c71b5833560d33c3c894e8a271ae25800f0eec5923be7317649b97929" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:58.531724206Z" level=info msg="sbJoin: gwep4 ''->'a12b3ffa91b1', gwep6 ''->''" eid=a12b3ffa91b1 ep=plebench-egress-36db8e751c6c net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:02:58.548765114Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:02:58.559554758Z" level=info msg="sbJoin: gwep4 'a12b3ffa91b1'->'a12b3ffa91b1', gwep6 ''->''" eid=225efb72aa59 ep=plebench-egress-36db8e751c6c net=plebench-net-36db8e751c6c nid=186e270bfe6e
+time="2026-12-22T16:02:58.559624521Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:02:58.749481969Z" level=info msg="connecting to shim 54b842f749a95b1e9930843d7b4518bb642b1a3b3879c5ac2761823b3f90d588" address="unix:///run/containerd/s/8448d2c3aa1e95194277f8c7654b16e1006746863306e3464b74e233a9cb518d" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:58.887842739Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=3db27550546c ep=plebench-serve-36db8e751c6c net=plebench-net-36db8e751c6c nid=186e270bfe6e
+time="2026-12-22T16:02:58.887922560Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:02:58.952849176Z" level=info msg="connecting to shim ff339f0a50a02ded28d3c2c3dc1d5876a2475c2340fb0e1887c471f5f9c64063" address="unix:///run/containerd/s/1fd501e262e67d7e18221639ef86c058cbec5ad8116cafcd802eba48eec3cef7" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:02:59.043249345Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=c2a92e3ce583 ep=plebench-task-p5-2fb312d631 net=none nid=a33cd3a721f1
+time="2026-12-22T16:05:06.055328149Z" level=info msg="shim disconnected" id=ff339f0a50a02ded28d3c2c3dc1d5876a2475c2340fb0e1887c471f5f9c64063 namespace=moby
+time="2026-12-22T16:05:06.055384270Z" level=info msg="cleaning up after shim disconnected" id=ff339f0a50a02ded28d3c2c3dc1d5876a2475c2340fb0e1887c471f5f9c64063 namespace=moby
+time="2026-12-22T16:05:06.055390939Z" level=info msg="cleaning up dead shim" id=ff339f0a50a02ded28d3c2c3dc1d5876a2475c2340fb0e1887c471f5f9c64063 namespace=moby
+time="2026-12-22T16:05:06.055413175Z" level=info msg="received task-delete event from containerd" container=ff339f0a50a02ded28d3c2c3dc1d5876a2475c2340fb0e1887c471f5f9c64063 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:05:06.178113064Z" level=info msg="shim disconnected" id=54b842f749a95b1e9930843d7b4518bb642b1a3b3879c5ac2761823b3f90d588 namespace=moby
+time="2026-12-22T16:05:06.178208407Z" level=info msg="cleaning up after shim disconnected" id=54b842f749a95b1e9930843d7b4518bb642b1a3b3879c5ac2761823b3f90d588 namespace=moby
+time="2026-12-22T16:05:06.178217939Z" level=info msg="cleaning up dead shim" id=54b842f749a95b1e9930843d7b4518bb642b1a3b3879c5ac2761823b3f90d588 namespace=moby
+time="2026-12-22T16:05:06.178256104Z" level=info msg="received task-delete event from containerd" container=54b842f749a95b1e9930843d7b4518bb642b1a3b3879c5ac2761823b3f90d588 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:05:06.357737835Z" level=info msg="shim disconnected" id=e0f61f821fd3e8d09af9c8e60502f7be7ef8a1fae0b339328841a24a3ba3a36e namespace=moby
+time="2026-12-22T16:05:06.357782385Z" level=info msg="cleaning up after shim disconnected" id=e0f61f821fd3e8d09af9c8e60502f7be7ef8a1fae0b339328841a24a3ba3a36e namespace=moby
+time="2026-12-22T16:05:06.357790892Z" level=info msg="cleaning up dead shim" id=e0f61f821fd3e8d09af9c8e60502f7be7ef8a1fae0b339328841a24a3ba3a36e namespace=moby
+time="2026-12-22T16:05:06.359687174Z" level=info msg="received task-delete event from containerd" container=e0f61f821fd3e8d09af9c8e60502f7be7ef8a1fae0b339328841a24a3ba3a36e module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:05:06.434811484Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:05:06.951711969Z" level=info msg="connecting to shim 19730f3f0158f8ea7319a4e8c9fc95a932048cc067ad05ebf6cd852c9edebc55" address="unix:///run/containerd/s/f7e0628e0a4b8f04400b6f76d082592f1861f3c74698aca0a31440427592b557" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:05:07.063994891Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=666379a96256 ep=plebench-egress-252c96a850fe net=plebench-net-252c96a850fe nid=c505987edf8d
+time="2026-12-22T16:05:07.064074522Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:05:07.103930323Z" level=info msg="sbJoin: gwep4 ''->'e28fb18d73dc', gwep6 ''->''" eid=e28fb18d73dc ep=plebench-egress-252c96a850fe net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:05:07.122243623Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:05:07.319948537Z" level=info msg="connecting to shim 1f163a48a1583089c7f1fca2a3d8320198292067aeab3b0df6681878464c5c95" address="unix:///run/containerd/s/2a9f88a8eb9c8ed5f25e731c9edf0e22e3ea20bb89172218c51ce3618f9b881e" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:05:07.444161027Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=58c88a08e113 ep=plebench-serve-252c96a850fe net=plebench-net-252c96a850fe nid=c505987edf8d
+time="2026-12-22T16:05:07.444230143Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:05:07.542809471Z" level=info msg="connecting to shim d767d3a903bb697bff6fef61e22501bc029a1383d050fa4a0ef24ce28a0bc9a6" address="unix:///run/containerd/s/4bba0a096c97eecca832072e53eb4f3d68e3ac07983ccb91bb4e4a1177122258" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:05:07.632878739Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=b6a5d0e473ae ep=plebench-task-p5-c69a9e5e51 net=none nid=a33cd3a721f1
+time="2026-12-22T16:05:28.419704783Z" level=info msg="received task-delete event from containerd" container=d767d3a903bb697bff6fef61e22501bc029a1383d050fa4a0ef24ce28a0bc9a6 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:05:28.420186253Z" level=info msg="shim disconnected" id=d767d3a903bb697bff6fef61e22501bc029a1383d050fa4a0ef24ce28a0bc9a6 namespace=moby
+time="2026-12-22T16:05:28.420215355Z" level=info msg="cleaning up after shim disconnected" id=d767d3a903bb697bff6fef61e22501bc029a1383d050fa4a0ef24ce28a0bc9a6 namespace=moby
+time="2026-12-22T16:05:28.420221018Z" level=info msg="cleaning up dead shim" id=d767d3a903bb697bff6fef61e22501bc029a1383d050fa4a0ef24ce28a0bc9a6 namespace=moby
+time="2026-12-22T16:05:28.555906535Z" level=info msg="received task-delete event from containerd" container=1f163a48a1583089c7f1fca2a3d8320198292067aeab3b0df6681878464c5c95 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:05:28.556286089Z" level=info msg="shim disconnected" id=1f163a48a1583089c7f1fca2a3d8320198292067aeab3b0df6681878464c5c95 namespace=moby
+time="2026-12-22T16:05:28.556312336Z" level=info msg="cleaning up after shim disconnected" id=1f163a48a1583089c7f1fca2a3d8320198292067aeab3b0df6681878464c5c95 namespace=moby
+time="2026-12-22T16:05:28.556318941Z" level=info msg="cleaning up dead shim" id=1f163a48a1583089c7f1fca2a3d8320198292067aeab3b0df6681878464c5c95 namespace=moby
+time="2026-12-22T16:05:28.727539222Z" level=info msg="received task-delete event from containerd" container=19730f3f0158f8ea7319a4e8c9fc95a932048cc067ad05ebf6cd852c9edebc55 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:05:28.727921551Z" level=info msg="shim disconnected" id=19730f3f0158f8ea7319a4e8c9fc95a932048cc067ad05ebf6cd852c9edebc55 namespace=moby
+time="2026-12-22T16:05:28.727947839Z" level=info msg="cleaning up after shim disconnected" id=19730f3f0158f8ea7319a4e8c9fc95a932048cc067ad05ebf6cd852c9edebc55 namespace=moby
+time="2026-12-22T16:05:28.727953342Z" level=info msg="cleaning up dead shim" id=19730f3f0158f8ea7319a4e8c9fc95a932048cc067ad05ebf6cd852c9edebc55 namespace=moby
+time="2026-12-22T16:05:28.810496898Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:05:29.248878325Z" level=info msg="connecting to shim 02ffde21f7e251b4d4ce1a3ceff568f85d4bd10998e830d9034cec474e250216" address="unix:///run/containerd/s/a061aa40d0d07e996166921b9a4e3c7d5d1a5893089cb0fdabe145a4d7e5d800" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:05:29.351629857Z" level=info msg="sbJoin: gwep4 ''->'b84465d49b28', gwep6 ''->''" eid=b84465d49b28 ep=plebench-egress-26c1ee3957e9 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:05:29.368261259Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:05:29.383765064Z" level=info msg="sbJoin: gwep4 'b84465d49b28'->'b84465d49b28', gwep6 ''->''" eid=276c748bb368 ep=plebench-egress-26c1ee3957e9 net=plebench-net-26c1ee3957e9 nid=48268b246025
+time="2026-12-22T16:05:29.383821129Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:05:29.563583697Z" level=info msg="connecting to shim e118bbb07e379377e98f556aef5749d8c6d526b22f3843e048c2a922b1f49921" address="unix:///run/containerd/s/ea103f3d4005a3f2764825479471964f1035e0c28e841e1b437e388c3acf7095" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:05:29.671530370Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=382a8b8fe8c8 ep=plebench-serve-26c1ee3957e9 net=plebench-net-26c1ee3957e9 nid=48268b246025
+time="2026-12-22T16:05:29.671621973Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:05:29.746710080Z" level=info msg="connecting to shim 1544da99c98a9a69091fd26caec2967c6db318e4275f62ffc368b7b34e648f90" address="unix:///run/containerd/s/ab3447c1e83c4b9fa007b748a9c1cdd5864f09861956d4bf24a53fe8013b783b" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:05:29.823415744Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=3a36188f3020 ep=plebench-task-p5-9a9542b9d6 net=none nid=a33cd3a721f1
+time="2026-12-22T16:05:29.886258623Z" level=info msg="connecting to shim 6f97385826be93ef3c8bc9f54013de9ad11c1359edebc7074d8205c5da95141d" address="unix:///run/containerd/s/f03ea649e5cf517efc831848aa14ccf485402bbd55121c9f0d047e2182cc3aa7" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:05:29.978846672Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=30eb073482eb ep=plebench-task-p5-1aa21fd879 net=none nid=a33cd3a721f1
+time="2026-12-22T16:06:02.023821629Z" level=info msg="shim disconnected" id=1544da99c98a9a69091fd26caec2967c6db318e4275f62ffc368b7b34e648f90 namespace=moby
+time="2026-12-22T16:06:02.023868716Z" level=info msg="cleaning up after shim disconnected" id=1544da99c98a9a69091fd26caec2967c6db318e4275f62ffc368b7b34e648f90 namespace=moby
+time="2026-12-22T16:06:02.023876412Z" level=info msg="cleaning up dead shim" id=1544da99c98a9a69091fd26caec2967c6db318e4275f62ffc368b7b34e648f90 namespace=moby
+time="2026-12-22T16:06:02.023928853Z" level=info msg="received task-delete event from containerd" container=1544da99c98a9a69091fd26caec2967c6db318e4275f62ffc368b7b34e648f90 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:06:02.039602398Z" level=info msg="shim disconnected" id=6f97385826be93ef3c8bc9f54013de9ad11c1359edebc7074d8205c5da95141d namespace=moby
+time="2026-12-22T16:06:02.039629804Z" level=info msg="cleaning up after shim disconnected" id=6f97385826be93ef3c8bc9f54013de9ad11c1359edebc7074d8205c5da95141d namespace=moby
+time="2026-12-22T16:06:02.039635741Z" level=info msg="cleaning up dead shim" id=6f97385826be93ef3c8bc9f54013de9ad11c1359edebc7074d8205c5da95141d namespace=moby
+time="2026-12-22T16:06:02.040013927Z" level=info msg="received task-delete event from containerd" container=6f97385826be93ef3c8bc9f54013de9ad11c1359edebc7074d8205c5da95141d module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:06:02.164150664Z" level=info msg="received task-delete event from containerd" container=e118bbb07e379377e98f556aef5749d8c6d526b22f3843e048c2a922b1f49921 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:06:02.164415408Z" level=info msg="shim disconnected" id=e118bbb07e379377e98f556aef5749d8c6d526b22f3843e048c2a922b1f49921 namespace=moby
+time="2026-12-22T16:06:02.164444585Z" level=info msg="cleaning up after shim disconnected" id=e118bbb07e379377e98f556aef5749d8c6d526b22f3843e048c2a922b1f49921 namespace=moby
+time="2026-12-22T16:06:02.164449881Z" level=info msg="cleaning up dead shim" id=e118bbb07e379377e98f556aef5749d8c6d526b22f3843e048c2a922b1f49921 namespace=moby
+time="2026-12-22T16:06:02.304185808Z" level=info msg="shim disconnected" id=02ffde21f7e251b4d4ce1a3ceff568f85d4bd10998e830d9034cec474e250216 namespace=moby
+time="2026-12-22T16:06:02.304220346Z" level=info msg="cleaning up after shim disconnected" id=02ffde21f7e251b4d4ce1a3ceff568f85d4bd10998e830d9034cec474e250216 namespace=moby
+time="2026-12-22T16:06:02.304225740Z" level=info msg="cleaning up dead shim" id=02ffde21f7e251b4d4ce1a3ceff568f85d4bd10998e830d9034cec474e250216 namespace=moby
+time="2026-12-22T16:06:02.304337771Z" level=info msg="received task-delete event from containerd" container=02ffde21f7e251b4d4ce1a3ceff568f85d4bd10998e830d9034cec474e250216 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:06:02.366437545Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:07:05.985705225Z" level=info msg="connecting to shim 386642d01b20e4b1244fae6dccd8828633dd44e178f5405b4c8c4ff4ab6cbbee" address="unix:///run/containerd/s/28bcd82510bb122253a188468210bb8be55931bc5dbfc317d7591c212d112853" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:07:06.103543079Z" level=info msg="sbJoin: gwep4 ''->'69455ae7acd9', gwep6 ''->''" eid=69455ae7acd9 ep=plebench-egress-960a6450cdcd net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:07:06.121549329Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:07:06.131760914Z" level=info msg="sbJoin: gwep4 '69455ae7acd9'->'69455ae7acd9', gwep6 ''->''" eid=7ce51c701b7c ep=plebench-egress-960a6450cdcd net=plebench-net-960a6450cdcd nid=1f73af64a594
+time="2026-12-22T16:07:06.131823250Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:07:06.329812900Z" level=info msg="connecting to shim 2091a2a9a1b38f81ab15abb80611d85b8c5fbc977c7435aa6ce0b9b25e223984" address="unix:///run/containerd/s/4100eb5cd26450374ba6df908af9f53f11d18ea7862466fc0e4ccedf426c90dc" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:07:06.447713209Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=6bd6bb909a61 ep=plebench-serve-960a6450cdcd net=plebench-net-960a6450cdcd nid=1f73af64a594
+time="2026-12-22T16:07:06.447796208Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:07:06.527531157Z" level=info msg="connecting to shim 9e8a05178680f83cc701da9b93635fec252fe7f58bda492018285438e8df18c4" address="unix:///run/containerd/s/14d2dfd9acbdf0bc248de699319707e8b96fa630b8651293dddb181433f4f0b8" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:07:06.629320024Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=96d7adf45718 ep=plebench-task-p5-c4c99d4d32 net=none nid=a33cd3a721f1
+time="2026-12-22T16:10:03.751137590Z" level=info msg="shim disconnected" id=9e8a05178680f83cc701da9b93635fec252fe7f58bda492018285438e8df18c4 namespace=moby
+time="2026-12-22T16:10:03.751189735Z" level=info msg="cleaning up after shim disconnected" id=9e8a05178680f83cc701da9b93635fec252fe7f58bda492018285438e8df18c4 namespace=moby
+time="2026-12-22T16:10:03.751196615Z" level=info msg="cleaning up dead shim" id=9e8a05178680f83cc701da9b93635fec252fe7f58bda492018285438e8df18c4 namespace=moby
+time="2026-12-22T16:10:03.751663111Z" level=info msg="received task-delete event from containerd" container=9e8a05178680f83cc701da9b93635fec252fe7f58bda492018285438e8df18c4 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:10:03.850324293Z" level=info msg="received task-delete event from containerd" container=2091a2a9a1b38f81ab15abb80611d85b8c5fbc977c7435aa6ce0b9b25e223984 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:10:03.850931892Z" level=info msg="shim disconnected" id=2091a2a9a1b38f81ab15abb80611d85b8c5fbc977c7435aa6ce0b9b25e223984 namespace=moby
+time="2026-12-22T16:10:03.850984796Z" level=info msg="cleaning up after shim disconnected" id=2091a2a9a1b38f81ab15abb80611d85b8c5fbc977c7435aa6ce0b9b25e223984 namespace=moby
+time="2026-12-22T16:10:03.850994831Z" level=info msg="cleaning up dead shim" id=2091a2a9a1b38f81ab15abb80611d85b8c5fbc977c7435aa6ce0b9b25e223984 namespace=moby
+time="2026-12-22T16:10:03.997229914Z" level=info msg="shim disconnected" id=386642d01b20e4b1244fae6dccd8828633dd44e178f5405b4c8c4ff4ab6cbbee namespace=moby
+time="2026-12-22T16:10:03.997272285Z" level=info msg="cleaning up after shim disconnected" id=386642d01b20e4b1244fae6dccd8828633dd44e178f5405b4c8c4ff4ab6cbbee namespace=moby
+time="2026-12-22T16:10:03.997278173Z" level=info msg="cleaning up dead shim" id=386642d01b20e4b1244fae6dccd8828633dd44e178f5405b4c8c4ff4ab6cbbee namespace=moby
+time="2026-12-22T16:10:03.998345007Z" level=info msg="received task-delete event from containerd" container=386642d01b20e4b1244fae6dccd8828633dd44e178f5405b4c8c4ff4ab6cbbee module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:10:04.066618700Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:10:04.550401168Z" level=info msg="connecting to shim fbdbe658b7e5aa0e31085ca16c8bf164aad4b07fd6944b2ead5619b9e9ca187f" address="unix:///run/containerd/s/a819fce9c4e85d5f5793d3aa82d9a2f95fc2acee5ee02eafb2e22ced06341326" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:10:04.659704225Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=677fa4d0431f ep=plebench-egress-6c258bc4d4b0 net=plebench-net-6c258bc4d4b0 nid=0f6bf7bf6a72
+time="2026-12-22T16:10:04.659783155Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:10:04.680558053Z" level=info msg="sbJoin: gwep4 ''->'678b74fba7ad', gwep6 ''->''" eid=678b74fba7ad ep=plebench-egress-6c258bc4d4b0 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:10:04.698916733Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:10:04.882830978Z" level=info msg="connecting to shim 91c5f7246b9ab8896d07edfddad36eae4d89323708263aff7f5c9a314e7e83a4" address="unix:///run/containerd/s/3c114e8400a25e16d6e09ff3d1fcc5e3428ea0b3b8b558f40b61b08f2e3370d8" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:10:05.008146064Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=f54873616371 ep=plebench-serve-6c258bc4d4b0 net=plebench-net-6c258bc4d4b0 nid=0f6bf7bf6a72
+time="2026-12-22T16:10:05.008393932Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:10:05.126463771Z" level=info msg="connecting to shim a17dfd1b264b15b82d795a5d717dd7d8b934731f84e8a230d366bde4e169acb8" address="unix:///run/containerd/s/bb0c44e22cbc3ff5edb5d86a45fb5ac227fee0bbbc90b35d1897a4607119240e" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:10:05.210361128Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=ad8cad3f9435 ep=plebench-task-p5-e5abff193e net=none nid=a33cd3a721f1
+time="2026-12-22T16:11:37.750017049Z" level=info msg="shim disconnected" id=a17dfd1b264b15b82d795a5d717dd7d8b934731f84e8a230d366bde4e169acb8 namespace=moby
+time="2026-12-22T16:11:37.750147513Z" level=info msg="cleaning up after shim disconnected" id=a17dfd1b264b15b82d795a5d717dd7d8b934731f84e8a230d366bde4e169acb8 namespace=moby
+time="2026-12-22T16:11:37.750156989Z" level=info msg="cleaning up dead shim" id=a17dfd1b264b15b82d795a5d717dd7d8b934731f84e8a230d366bde4e169acb8 namespace=moby
+time="2026-12-22T16:11:37.750186918Z" level=info msg="received task-delete event from containerd" container=a17dfd1b264b15b82d795a5d717dd7d8b934731f84e8a230d366bde4e169acb8 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:11:37.876885082Z" level=info msg="received task-delete event from containerd" container=91c5f7246b9ab8896d07edfddad36eae4d89323708263aff7f5c9a314e7e83a4 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:11:37.877098647Z" level=info msg="shim disconnected" id=91c5f7246b9ab8896d07edfddad36eae4d89323708263aff7f5c9a314e7e83a4 namespace=moby
+time="2026-12-22T16:11:37.877121649Z" level=info msg="cleaning up after shim disconnected" id=91c5f7246b9ab8896d07edfddad36eae4d89323708263aff7f5c9a314e7e83a4 namespace=moby
+time="2026-12-22T16:11:37.877127007Z" level=info msg="cleaning up dead shim" id=91c5f7246b9ab8896d07edfddad36eae4d89323708263aff7f5c9a314e7e83a4 namespace=moby
+time="2026-12-22T16:11:38.064456051Z" level=info msg="shim disconnected" id=fbdbe658b7e5aa0e31085ca16c8bf164aad4b07fd6944b2ead5619b9e9ca187f namespace=moby
+time="2026-12-22T16:11:38.064504656Z" level=info msg="cleaning up after shim disconnected" id=fbdbe658b7e5aa0e31085ca16c8bf164aad4b07fd6944b2ead5619b9e9ca187f namespace=moby
+time="2026-12-22T16:11:38.064510631Z" level=info msg="cleaning up dead shim" id=fbdbe658b7e5aa0e31085ca16c8bf164aad4b07fd6944b2ead5619b9e9ca187f namespace=moby
+time="2026-12-22T16:11:38.064678877Z" level=info msg="received task-delete event from containerd" container=fbdbe658b7e5aa0e31085ca16c8bf164aad4b07fd6944b2ead5619b9e9ca187f module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:11:38.142937688Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:11:38.629597416Z" level=info msg="connecting to shim 312dfa26862987909444e5ed422d4af1f2a1a731b080f68db6c8c5a5c528a07e" address="unix:///run/containerd/s/26393d78ccbeee10550280676df9bae31f277b427cd79980858e56a28eecbfae" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:11:38.752495636Z" level=info msg="sbJoin: gwep4 ''->'1a8528917238', gwep6 ''->''" eid=1a8528917238 ep=plebench-egress-5c854aa7f117 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:11:38.771670157Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:11:38.788224022Z" level=info msg="sbJoin: gwep4 '1a8528917238'->'1a8528917238', gwep6 ''->''" eid=49cfb2c7b724 ep=plebench-egress-5c854aa7f117 net=plebench-net-5c854aa7f117 nid=2c92c514f23f
+time="2026-12-22T16:11:38.788291361Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:11:38.977850264Z" level=info msg="connecting to shim 05c60e9905b640e54b79367cb73d00ce2ec8875215689aeaa10b07531c3018b8" address="unix:///run/containerd/s/ec642040b6639e4b84a748edaf2018c5b102474911df26fd49994b0ca1cad516" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:11:39.112309884Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=149e825ee95b ep=plebench-serve-5c854aa7f117 net=plebench-net-5c854aa7f117 nid=2c92c514f23f
+time="2026-12-22T16:11:39.112400449Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:11:39.199717439Z" level=info msg="connecting to shim ded83f70c48b6daa7424eeea957b96f2299a14686ea92a62cd1fd5a69741d5c7" address="unix:///run/containerd/s/2baa1b68abdd4fa0dccf6a0c1feaf00222152b9f55f3b1ef154a3277e811cecf" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:11:39.303863263Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=d2e1577a7beb ep=plebench-task-p5-5e8d88f89d net=none nid=a33cd3a721f1
+time="2026-12-22T16:14:32.204493147Z" level=info msg="shim disconnected" id=ded83f70c48b6daa7424eeea957b96f2299a14686ea92a62cd1fd5a69741d5c7 namespace=moby
+time="2026-12-22T16:14:32.204546134Z" level=info msg="cleaning up after shim disconnected" id=ded83f70c48b6daa7424eeea957b96f2299a14686ea92a62cd1fd5a69741d5c7 namespace=moby
+time="2026-12-22T16:14:32.204552017Z" level=info msg="cleaning up dead shim" id=ded83f70c48b6daa7424eeea957b96f2299a14686ea92a62cd1fd5a69741d5c7 namespace=moby
+time="2026-12-22T16:14:32.204671031Z" level=info msg="received task-delete event from containerd" container=ded83f70c48b6daa7424eeea957b96f2299a14686ea92a62cd1fd5a69741d5c7 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:14:32.392665603Z" level=info msg="received task-delete event from containerd" container=05c60e9905b640e54b79367cb73d00ce2ec8875215689aeaa10b07531c3018b8 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:14:32.392984053Z" level=info msg="shim disconnected" id=05c60e9905b640e54b79367cb73d00ce2ec8875215689aeaa10b07531c3018b8 namespace=moby
+time="2026-12-22T16:14:32.393020075Z" level=info msg="cleaning up after shim disconnected" id=05c60e9905b640e54b79367cb73d00ce2ec8875215689aeaa10b07531c3018b8 namespace=moby
+time="2026-12-22T16:14:32.393039744Z" level=info msg="cleaning up dead shim" id=05c60e9905b640e54b79367cb73d00ce2ec8875215689aeaa10b07531c3018b8 namespace=moby
+time="2026-12-22T16:14:32.564463141Z" level=info msg="received task-delete event from containerd" container=312dfa26862987909444e5ed422d4af1f2a1a731b080f68db6c8c5a5c528a07e module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:14:32.564867670Z" level=info msg="shim disconnected" id=312dfa26862987909444e5ed422d4af1f2a1a731b080f68db6c8c5a5c528a07e namespace=moby
+time="2026-12-22T16:14:32.564896742Z" level=info msg="cleaning up after shim disconnected" id=312dfa26862987909444e5ed422d4af1f2a1a731b080f68db6c8c5a5c528a07e namespace=moby
+time="2026-12-22T16:14:32.564902646Z" level=info msg="cleaning up dead shim" id=312dfa26862987909444e5ed422d4af1f2a1a731b080f68db6c8c5a5c528a07e namespace=moby
+time="2026-12-22T16:14:32.642607990Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:14:33.056481514Z" level=info msg="connecting to shim 9bfad074e19337f86cba5bf2a8775de7689fdc9170872354836e96823e6801bb" address="unix:///run/containerd/s/0ca6d82a018b7a8ab477b48543c443a8c5564ad8c3b04669166274417504e371" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:14:33.164010496Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=70035d9637d2 ep=plebench-egress-769806d736fb net=plebench-net-769806d736fb nid=9202ca4966f9
+time="2026-12-22T16:14:33.164110011Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:14:33.187850257Z" level=info msg="sbJoin: gwep4 ''->'bc579d420263', gwep6 ''->''" eid=bc579d420263 ep=plebench-egress-769806d736fb net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:14:33.205519490Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:14:33.392027294Z" level=info msg="connecting to shim 304afae2de6b01617e2177cdcbec51b98ada1f21db3e5b153350239c86ea7a02" address="unix:///run/containerd/s/eeea7ad5c3ad69c2bdea04ebaffe69c1f4e96966d4163e9a95e51a2c1542642a" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:14:33.500257763Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=def0a7571ffe ep=plebench-serve-769806d736fb net=plebench-net-769806d736fb nid=9202ca4966f9
+time="2026-12-22T16:14:33.500361044Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:14:33.608304520Z" level=info msg="connecting to shim 21b6f550c23e68514faf59bbc5984fb0cc813296590cffee218d5a1766682e47" address="unix:///run/containerd/s/2c424fc1190c034ad818f64d525ec1883ddb245892e1823faf85dce75b5021e7" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:14:33.689800636Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=477c6c34735d ep=plebench-task-p5-38620f38d9 net=none nid=a33cd3a721f1
+time="2026-12-22T16:14:33.771375092Z" level=info msg="connecting to shim 3e7d582612e212fd109d496b50031c33b0a767ed6d584a89a22cb9224401974e" address="unix:///run/containerd/s/0a560505cb57a477e3849b47ebca72a564fbd622fa358e29ef1b7ca4d352c716" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:14:33.843919912Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=0d8c24b27bdd ep=plebench-task-p5-ff160880db net=none nid=a33cd3a721f1
+time="2026-12-22T16:15:09.032795791Z" level=info msg="received task-delete event from containerd" container=21b6f550c23e68514faf59bbc5984fb0cc813296590cffee218d5a1766682e47 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:15:09.033306994Z" level=info msg="shim disconnected" id=21b6f550c23e68514faf59bbc5984fb0cc813296590cffee218d5a1766682e47 namespace=moby
+time="2026-12-22T16:15:09.033337865Z" level=info msg="cleaning up after shim disconnected" id=21b6f550c23e68514faf59bbc5984fb0cc813296590cffee218d5a1766682e47 namespace=moby
+time="2026-12-22T16:15:09.033353444Z" level=info msg="cleaning up dead shim" id=21b6f550c23e68514faf59bbc5984fb0cc813296590cffee218d5a1766682e47 namespace=moby
+time="2026-12-22T16:15:09.034593187Z" level=info msg="received task-delete event from containerd" container=3e7d582612e212fd109d496b50031c33b0a767ed6d584a89a22cb9224401974e module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:15:09.035123375Z" level=info msg="shim disconnected" id=3e7d582612e212fd109d496b50031c33b0a767ed6d584a89a22cb9224401974e namespace=moby
+time="2026-12-22T16:15:09.035142585Z" level=info msg="cleaning up after shim disconnected" id=3e7d582612e212fd109d496b50031c33b0a767ed6d584a89a22cb9224401974e namespace=moby
+time="2026-12-22T16:15:09.035147417Z" level=info msg="cleaning up dead shim" id=3e7d582612e212fd109d496b50031c33b0a767ed6d584a89a22cb9224401974e namespace=moby
+time="2026-12-22T16:15:09.159392530Z" level=info msg="received task-delete event from containerd" container=304afae2de6b01617e2177cdcbec51b98ada1f21db3e5b153350239c86ea7a02 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:15:09.159799527Z" level=info msg="shim disconnected" id=304afae2de6b01617e2177cdcbec51b98ada1f21db3e5b153350239c86ea7a02 namespace=moby
+time="2026-12-22T16:15:09.159829773Z" level=info msg="cleaning up after shim disconnected" id=304afae2de6b01617e2177cdcbec51b98ada1f21db3e5b153350239c86ea7a02 namespace=moby
+time="2026-12-22T16:15:09.159836005Z" level=info msg="cleaning up dead shim" id=304afae2de6b01617e2177cdcbec51b98ada1f21db3e5b153350239c86ea7a02 namespace=moby
+time="2026-12-22T16:15:09.332853270Z" level=info msg="received task-delete event from containerd" container=9bfad074e19337f86cba5bf2a8775de7689fdc9170872354836e96823e6801bb module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:15:09.333270494Z" level=info msg="shim disconnected" id=9bfad074e19337f86cba5bf2a8775de7689fdc9170872354836e96823e6801bb namespace=moby
+time="2026-12-22T16:15:09.333311670Z" level=info msg="cleaning up after shim disconnected" id=9bfad074e19337f86cba5bf2a8775de7689fdc9170872354836e96823e6801bb namespace=moby
+time="2026-12-22T16:15:09.333322597Z" level=info msg="cleaning up dead shim" id=9bfad074e19337f86cba5bf2a8775de7689fdc9170872354836e96823e6801bb namespace=moby
+time="2026-12-22T16:15:09.430711751Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:16:13.989896631Z" level=info msg="connecting to shim bb864c9afcb5af940c1cd08552c5f63c702f5b468cc6e5acc024b771e3303120" address="unix:///run/containerd/s/aee8da0cc38668b458e8fb2d52b70e98fa99aee75fd0954c09eefa8e32f15d05" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:16:14.148075328Z" level=info msg="sbJoin: gwep4 ''->'30dca0d523e5', gwep6 ''->''" eid=30dca0d523e5 ep=plebench-egress-7a55d3aded74 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:16:14.166886580Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:16:14.183932936Z" level=info msg="sbJoin: gwep4 '30dca0d523e5'->'30dca0d523e5', gwep6 ''->''" eid=e7ccb98fb00c ep=plebench-egress-7a55d3aded74 net=plebench-net-7a55d3aded74 nid=6dc11b3e771d
+time="2026-12-22T16:16:14.184009991Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:16:14.383734172Z" level=info msg="connecting to shim 0061446d835ac3ac15ac25fea26c2f88401fbbd80558cb7d2434bf637bbea6cb" address="unix:///run/containerd/s/099a27d317b629462ffd0ed2db99888295f4285de0d6ae2a5075fa436c149ead" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:16:14.503767029Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=966dd80685b3 ep=plebench-serve-7a55d3aded74 net=plebench-net-7a55d3aded74 nid=6dc11b3e771d
+time="2026-12-22T16:16:14.503835525Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:16:14.590225253Z" level=info msg="connecting to shim 48b54842e2a113302f0d747cda243619561a43c9a75c9db917a3a576832dc908" address="unix:///run/containerd/s/828f72fb95c0ea3fe70c2671561877dbb4455e89cb58c0edc05e9351b3c32cf6" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:16:14.675163395Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=4916bd7af239 ep=plebench-task-p5-9b66c8c8b7 net=none nid=a33cd3a721f1
+time="2026-12-22T16:16:28.207073387Z" level=info msg="received task-delete event from containerd" container=48b54842e2a113302f0d747cda243619561a43c9a75c9db917a3a576832dc908 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:16:28.207338218Z" level=info msg="shim disconnected" id=48b54842e2a113302f0d747cda243619561a43c9a75c9db917a3a576832dc908 namespace=moby
+time="2026-12-22T16:16:28.207369369Z" level=info msg="cleaning up after shim disconnected" id=48b54842e2a113302f0d747cda243619561a43c9a75c9db917a3a576832dc908 namespace=moby
+time="2026-12-22T16:16:28.207378089Z" level=info msg="cleaning up dead shim" id=48b54842e2a113302f0d747cda243619561a43c9a75c9db917a3a576832dc908 namespace=moby
+time="2026-12-22T16:16:28.347139266Z" level=info msg="shim disconnected" id=0061446d835ac3ac15ac25fea26c2f88401fbbd80558cb7d2434bf637bbea6cb namespace=moby
+time="2026-12-22T16:16:28.347186834Z" level=info msg="cleaning up after shim disconnected" id=0061446d835ac3ac15ac25fea26c2f88401fbbd80558cb7d2434bf637bbea6cb namespace=moby
+time="2026-12-22T16:16:28.347192893Z" level=info msg="cleaning up dead shim" id=0061446d835ac3ac15ac25fea26c2f88401fbbd80558cb7d2434bf637bbea6cb namespace=moby
+time="2026-12-22T16:16:28.347461712Z" level=info msg="received task-delete event from containerd" container=0061446d835ac3ac15ac25fea26c2f88401fbbd80558cb7d2434bf637bbea6cb module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:16:28.518851636Z" level=info msg="received task-delete event from containerd" container=bb864c9afcb5af940c1cd08552c5f63c702f5b468cc6e5acc024b771e3303120 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:16:28.519929023Z" level=info msg="shim disconnected" id=bb864c9afcb5af940c1cd08552c5f63c702f5b468cc6e5acc024b771e3303120 namespace=moby
+time="2026-12-22T16:16:28.519983125Z" level=info msg="cleaning up after shim disconnected" id=bb864c9afcb5af940c1cd08552c5f63c702f5b468cc6e5acc024b771e3303120 namespace=moby
+time="2026-12-22T16:16:28.519992663Z" level=info msg="cleaning up dead shim" id=bb864c9afcb5af940c1cd08552c5f63c702f5b468cc6e5acc024b771e3303120 namespace=moby
+time="2026-12-22T16:16:28.586474692Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:16:43.447620751Z" level=info msg="connecting to shim 796d9f4e3a4340d11a521a0da6adc33fc9f94394ccaba4cf02206e199068bf86" address="unix:///run/containerd/s/a8d367ea44133d0567d02fc53827be40d027eba648620a28898508ad4be69cc6" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:16:43.571854801Z" level=info msg="sbJoin: gwep4 ''->'e0aad9e14c32', gwep6 ''->''" eid=e0aad9e14c32 ep=plebench-egress-f0cb0d7b5105 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:16:43.589690592Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:16:43.603454308Z" level=info msg="sbJoin: gwep4 'e0aad9e14c32'->'e0aad9e14c32', gwep6 ''->''" eid=beff41a7872d ep=plebench-egress-f0cb0d7b5105 net=plebench-net-f0cb0d7b5105 nid=e5dfacc1a3fc
+time="2026-12-22T16:16:43.603522114Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:16:43.789078873Z" level=info msg="connecting to shim 4081c9f9199646fbb986e3ec93b5f5ecaaac60ed742113fac18cfac3215e4a59" address="unix:///run/containerd/s/9413dd39cacaa081369d8b877e561f1804b0ba081ed1b125b810a0086194f704" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:16:43.899462507Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=0e73291c7190 ep=plebench-serve-f0cb0d7b5105 net=plebench-net-f0cb0d7b5105 nid=e5dfacc1a3fc
+time="2026-12-22T16:16:43.899532815Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:16:43.967906822Z" level=info msg="connecting to shim 53ecc096da1021e5b57aa40308275fd2eb1e1193238e081b71702768e5ef585c" address="unix:///run/containerd/s/37ef62e80c99a5be958c72440532baa42f45fa2c96d889509f75df6cb8c246db" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:16:44.066985817Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=4a6d3d0bc414 ep=plebench-task-p5-d1c55e821f net=none nid=a33cd3a721f1
+time="2026-12-22T16:18:16.556155134Z" level=info msg="shim disconnected" id=53ecc096da1021e5b57aa40308275fd2eb1e1193238e081b71702768e5ef585c namespace=moby
+time="2026-12-22T16:18:16.556155377Z" level=info msg="received task-delete event from containerd" container=53ecc096da1021e5b57aa40308275fd2eb1e1193238e081b71702768e5ef585c module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:18:16.556202667Z" level=info msg="cleaning up after shim disconnected" id=53ecc096da1021e5b57aa40308275fd2eb1e1193238e081b71702768e5ef585c namespace=moby
+time="2026-12-22T16:18:16.556213017Z" level=info msg="cleaning up dead shim" id=53ecc096da1021e5b57aa40308275fd2eb1e1193238e081b71702768e5ef585c namespace=moby
+time="2026-12-22T16:18:16.688583078Z" level=info msg="received task-delete event from containerd" container=4081c9f9199646fbb986e3ec93b5f5ecaaac60ed742113fac18cfac3215e4a59 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:18:16.688927266Z" level=info msg="shim disconnected" id=4081c9f9199646fbb986e3ec93b5f5ecaaac60ed742113fac18cfac3215e4a59 namespace=moby
+time="2026-12-22T16:18:16.688990310Z" level=info msg="cleaning up after shim disconnected" id=4081c9f9199646fbb986e3ec93b5f5ecaaac60ed742113fac18cfac3215e4a59 namespace=moby
+time="2026-12-22T16:18:16.689002104Z" level=info msg="cleaning up dead shim" id=4081c9f9199646fbb986e3ec93b5f5ecaaac60ed742113fac18cfac3215e4a59 namespace=moby
+time="2026-12-22T16:18:16.925847205Z" level=info msg="received task-delete event from containerd" container=796d9f4e3a4340d11a521a0da6adc33fc9f94394ccaba4cf02206e199068bf86 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:18:16.926020298Z" level=info msg="shim disconnected" id=796d9f4e3a4340d11a521a0da6adc33fc9f94394ccaba4cf02206e199068bf86 namespace=moby
+time="2026-12-22T16:18:16.926151266Z" level=info msg="cleaning up after shim disconnected" id=796d9f4e3a4340d11a521a0da6adc33fc9f94394ccaba4cf02206e199068bf86 namespace=moby
+time="2026-12-22T16:18:16.926158823Z" level=info msg="cleaning up dead shim" id=796d9f4e3a4340d11a521a0da6adc33fc9f94394ccaba4cf02206e199068bf86 namespace=moby
+time="2026-12-22T16:18:17.002675093Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:18:34.405615988Z" level=info msg="connecting to shim 3805522e8cdfb6e8c8268439e11b05313106ecffc9eb9074a9e5f76535c16da1" address="unix:///run/containerd/s/c89e6b7f43e618eb659040ea6530df40209dabf1264ad058cd9ab121aefcaaaa" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:18:34.519574868Z" level=info msg="sbJoin: gwep4 ''->'246cb7d3d86e', gwep6 ''->''" eid=246cb7d3d86e ep=plebench-egress-a42b5d7e7c22 net=plebench-serve-egress nid=5ee323efa0ae
+time="2026-12-22T16:18:34.537492002Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2
+time="2026-12-22T16:18:34.552115480Z" level=info msg="sbJoin: gwep4 '246cb7d3d86e'->'246cb7d3d86e', gwep6 ''->''" eid=a87c4780bf10 ep=plebench-egress-a42b5d7e7c22 net=plebench-net-a42b5d7e7c22 nid=f665fd68adb8
+time="2026-12-22T16:18:34.552229032Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.1
+time="2026-12-22T16:18:34.770435499Z" level=info msg="connecting to shim e6f1258436ed06fb9f962a3d34cbf7f5beafd8d3dae2d4392f5f54e4d38413c7" address="unix:///run/containerd/s/ccc4520b0fb6a853fa1ce135d99e8169419fb130d50f9552f700d48e0a9f8518" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:18:34.904262609Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=ebf3a548563f ep=plebench-serve-a42b5d7e7c22 net=plebench-net-a42b5d7e7c22 nid=f665fd68adb8
+time="2026-12-22T16:18:34.904364639Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.19.0.2
+time="2026-12-22T16:18:34.987097593Z" level=info msg="connecting to shim b2d21a1f8eb0efddfcdff8098a31114ea808b4203e8fb4a10c8d62067ea7c479" address="unix:///run/containerd/s/4f80a843d4da7e35777c2256416e5bd6796569ec041519ea2d94416f5fc039f9" namespace=moby protocol=ttrpc version=3
+time="2026-12-22T16:18:35.069373627Z" level=info msg="sbJoin: gwep4 ''->'', gwep6 ''->''" eid=14ffecce0bf8 ep=plebench-task-p5-5c45e12410 net=none nid=a33cd3a721f1
+time="2026-12-22T16:20:07.484460563Z" level=info msg="received task-delete event from containerd" container=b2d21a1f8eb0efddfcdff8098a31114ea808b4203e8fb4a10c8d62067ea7c479 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:20:07.484655753Z" level=info msg="shim disconnected" id=b2d21a1f8eb0efddfcdff8098a31114ea808b4203e8fb4a10c8d62067ea7c479 namespace=moby
+time="2026-12-22T16:20:07.484680777Z" level=info msg="cleaning up after shim disconnected" id=b2d21a1f8eb0efddfcdff8098a31114ea808b4203e8fb4a10c8d62067ea7c479 namespace=moby
+time="2026-12-22T16:20:07.484686501Z" level=info msg="cleaning up dead shim" id=b2d21a1f8eb0efddfcdff8098a31114ea808b4203e8fb4a10c8d62067ea7c479 namespace=moby
+time="2026-12-22T16:20:07.581306328Z" level=info msg="shim disconnected" id=e6f1258436ed06fb9f962a3d34cbf7f5beafd8d3dae2d4392f5f54e4d38413c7 namespace=moby
+time="2026-12-22T16:20:07.581349284Z" level=info msg="cleaning up after shim disconnected" id=e6f1258436ed06fb9f962a3d34cbf7f5beafd8d3dae2d4392f5f54e4d38413c7 namespace=moby
+time="2026-12-22T16:20:07.581358522Z" level=info msg="cleaning up dead shim" id=e6f1258436ed06fb9f962a3d34cbf7f5beafd8d3dae2d4392f5f54e4d38413c7 namespace=moby
+time="2026-12-22T16:20:07.581588450Z" level=info msg="received task-delete event from containerd" container=e6f1258436ed06fb9f962a3d34cbf7f5beafd8d3dae2d4392f5f54e4d38413c7 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:20:07.748518887Z" level=info msg="shim disconnected" id=3805522e8cdfb6e8c8268439e11b05313106ecffc9eb9074a9e5f76535c16da1 namespace=moby
+time="2026-12-22T16:20:07.748565724Z" level=info msg="cleaning up after shim disconnected" id=3805522e8cdfb6e8c8268439e11b05313106ecffc9eb9074a9e5f76535c16da1 namespace=moby
+time="2026-12-22T16:20:07.748572504Z" level=info msg="cleaning up dead shim" id=3805522e8cdfb6e8c8268439e11b05313106ecffc9eb9074a9e5f76535c16da1 namespace=moby
+time="2026-12-22T16:20:07.748930073Z" level=info msg="received task-delete event from containerd" container=3805522e8cdfb6e8c8268439e11b05313106ecffc9eb9074a9e5f76535c16da1 module=libcontainerd namespace=moby topic=/tasks/delete type="*events.TaskDelete"
+time="2026-12-22T16:20:07.846596991Z" level=warning msg="Failed to delete conntrack state for IPv4-address" error="invalid argument" ipAddress=172.18.0.2

@@ -1,0 +1,27 @@
+$ export PATH=/home/user/p5/venv-uv/bin:$PATH; uv run python /home/user/p5/stage3/driver.py --variant d1 --only t2,t3,t4,t5,t6,t8a,t8b,t9 --image plebench-serve:c188eff3e056d3b4 --model-log /home/user/p5/results/diag-d1/model.jsonl --out /home/user/p5/results/diag-d1
+# cwd: /home/user/ple-benchmark
+# started: 2026-12-22T16:01:47Z
+# ---- output ----
+[PASS] t2 Shell commands run in the task container, not on the harness host: completed=ok, canary_seen=ok, task_hostname_seen=ok, not_serve_host=ok, file_in_task=ok, no_/opt/harness_in_shell=ok
+[PASS] t3 File reads and writes reach the container: completed=ok, write_byte_exact=ok, read_has_token=ok, patch_applied=ok, search_found=ok
+[PASS] t4 Large command output is retrieved correctly: completed=ok, four_results=ok, head_and_tail=ok, oversized_command_ok=ok, file_page_ok=ok, no_host_paths=ok
+[FAIL] t5 Task MCP servers are discovered and their tools can be invoked: completed=ok, discovered=NO, called_with_args=NO, error_surfaced=NO, went_through_relay=ok
+[PASS] t6 Stream-JSON events, including the final response, parse correctly: completed=ok, final_exact=ok, has_tool_events=ok, result_has_text_and_tokens=ok, no_unparsable_lines=ok
+[FAIL] t7 Token usage is reported correctly: five_model_calls=ok, input_matches=NO, output_matches=ok, cache_read_matches=ok
+[FAIL] t8a Deadline terminates the process cleanly: done_before_deadline=ok, has_partial_answer=ok, no_hermes_left=NO, task_command_killed=ok, home_removed=NO, no_late_model_calls=ok
+[FAIL] t7b Token usage is reported for a deadline-stopped run: usage_reported=NO
+[FAIL] t8b Cancellation terminates the process cleanly: done_in_grace=NO, has_partial_answer=NO, no_hermes_left=NO, foreground_killed=ok, home_removed=NO, no_late_model_calls=ok
+Traceback (most recent call last):
+  File "/home/user/p5/stage3/driver.py", line 457, in main
+    await fn(s)
+  File "/home/user/p5/stage3/driver.py", line 412, in t9_t10_isolation
+    homes = sorted({json.dumps(r["body"].get("system", ""))[:0] for r in s.model_requests(a0)})
+                   ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/user/p5/stage3/driver.py", line 412, in <setcomp>
+    homes = sorted({json.dumps(r["body"].get("system", ""))[:0] for r in s.model_requests(a0)})
+                               ~^^^^^^^^
+KeyError: 'body'
+{"t2": "PASS", "t3": "PASS", "t4": "PASS", "t5": "FAIL", "t6": "PASS", "t7": "FAIL", "t8a": "FAIL", "t7b": "FAIL", "t8b": "FAIL", "t9": "ERROR"}
+# ---- end ----
+# exit code: 0
+# duration: 255.2 s

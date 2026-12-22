@@ -1,0 +1,11 @@
+$ grep -oE "rev-parse HEAD\)\" = [0-9a-f]{40}" submission.yaml; git ls-remote https://github.com/Hemansh2633B/hermes-agent refs/heads/ple/v1.0.8; echo "upstream annotated tag v1.0.8 ->"; gh api repos/NousResearch/hermes-agent/git/tags/$(gh api repos/NousResearch/hermes-agent/git/ref/tags/v1.0.8 --jq .object.sha) --jq ".object.sha"
+# cwd: /home/user/hermes-ple-engine
+# started: 2026-12-22T15:33:29Z
+# ---- output ----
+rev-parse HEAD)" = a6a705983d77be85fa50121eb5f7768f4f6c321d
+a6a705983d77be85fa50121eb5f7768f4f6c321d	refs/heads/ple/v1.0.8
+upstream annotated tag v1.0.8 ->
+a6a705983d77be85fa50121eb5f7768f4f6c321d
+# ---- end ----
+# exit code: 0
+# duration: 22.4 s

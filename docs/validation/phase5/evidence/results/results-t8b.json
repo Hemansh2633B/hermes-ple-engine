@@ -1,0 +1,40 @@
+[
+ {
+  "id": "t8b",
+  "title": "Cancellation terminates the process cleanly",
+  "expected": "done within the cancel grace with the partial answer; no Hermes process left; foreground task command killed",
+  "observed": {
+   "status": "interrupted",
+   "reason": "cancelled (timeout)",
+   "done_after_cancel": true,
+   "elapsed_s": 32.0,
+   "final_message": "PARTIAL-BEFORE-CANCEL",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "serve_procs": [
+    "133901              133879              92                  /opt/harness/venv/bin/python -c import json, pathlib, taskbridge _rp = taskbridge.run_process async def rp(argv, session, **kw): if '--run-budget' in argv: i = argv.index('--run-budget'); budget = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:] cfg = pathlib.Path(kw['env']['HERMES_HOME']) / 'config.yaml' data = json.loads(cfg.read_text()); data['agent']['run_budget_seconds'] = budget; cfg.write_text(json.dumps(data)) return await _rp(argv, session, **kw) taskbridge.run_process = rp import sys, taskbridge, serve _orig = serve.Events.on_line async def tee(self, line): sys.stderr.write('P5RAW ' + line.decode('utf-8', 'replace').rstrip() + '\\n'); sys.stderr.flush() await _orig(self, line) serve.Events.on_line = tee taskbridge.run(serve.solve)",
+    "134000              133901              90                  /opt/harness/venv/bin/python -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+   ],
+   "serve_tmp": [
+    "hermes-3uwpcbu2"
+   ],
+   "task_procs": [
+    "133979              133956              92                  sleep infinity"
+   ],
+   "model_requests_after_done": 0
+  },
+  "checks": {
+   "done_in_grace": true,
+   "has_partial_answer": true,
+   "no_hermes_left": false,
+   "foreground_killed": true,
+   "home_removed": false,
+   "no_late_model_calls": true
+  },
+  "result": "FAIL",
+  "notes": "the detached 'sleep 731' in task_procs is reported for information: the task container belongs to the evaluator"
+ }
+]

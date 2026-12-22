@@ -1,0 +1,8 @@
+$ python3 mkrootfs.py builder img/builder.tar
+# cwd: /home/user/p5/build
+# started: 2026-12-22T15:51:48Z
+# ---- output ----
+builder: 175 packages, 10389 package paths -> img/builder.tar (1143 MB)
+# ---- end ----
+# exit code: 0
+# duration: 13.5 s

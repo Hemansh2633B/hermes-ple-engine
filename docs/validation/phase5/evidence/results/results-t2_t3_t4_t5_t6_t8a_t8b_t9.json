@@ -1,0 +1,283 @@
+[
+ {
+  "id": "t2",
+  "title": "Shell commands run in the task container, not on the harness host",
+  "expected": "tool output shows the task container's hostname and its private canary; the file lands in the task container",
+  "observed": {
+   "final_message": "SHELL-REPORT\n[terminal] {\"output\": \"host=ef0afd75adea\\npid1=sleep infinity\\nuid=0(root) gid=0(root) groups=0(root)\\n/app\\nCANARY-e1af6f2277684eab9df488b52fffa22a\\nls: cannot access '/opt/harness': No such file or directory\", \"exit_code\": 2, \"error\": null}",
+   "task_hostname": "ef0afd75adea",
+   "serve_hostname": "2d06e285cf49",
+   "from_terminal.txt": "written-by-terminal",
+   "serve_/app": "ls: cannot access '/app': No such file or directory",
+   "status": "completed",
+   "reason": "done"
+  },
+  "checks": {
+   "completed": true,
+   "canary_seen": true,
+   "task_hostname_seen": true,
+   "not_serve_host": true,
+   "file_in_task": true,
+   "no_/opt/harness_in_shell": true
+  },
+  "result": "PASS",
+  "notes": ""
+ },
+ {
+  "id": "t3",
+  "title": "File reads and writes reach the container",
+  "expected": "write_file is byte-exact in the task container; read_file returns seeded content; patch and search_files act on it",
+  "observed": {
+   "status": "completed",
+   "written": "line1 \u00e9\u00fc \u4e2d\u6587 \ud83d\ude80\nline2 'q' \"dq\" $HOME `x` \\n\nno-newline-end",
+   "seed_after": "token: SEED-044d4068a9b844b18f0d20467a32b9a9\nstatus: PATCHED\nlast line \u00e9\n",
+   "final_message": "FILES-REPORT\n[write_file] {\"bytes_written\": 65, \"dirs_created\": true, \"verified\": true, \"lint\": {\"status\": \"skipped\", \"message\": \"No linter for .txt files\"}, \"resolved_path\": \"/app/sub dir/unicode.txt\", \"files_modified\": [\"/app/sub dir/unicode.txt\"]}\n---\n[read_file] {\"content\": \"1|token: SEED-044d4068a9b844b18f0d20467a32b9a9\\n2|status: pending\\n3|last line \u00e9\", \"total_lines\": 3, \"file_size\": 74, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"not_found\": false}\n---\n[patch] {\"success\": true, \"diff\": \"--- a//app/seed.txt\\n+++ b//app/seed.txt\\n@@ -1,3 +1,3 @@\\n token: SEED-044d4068a9b844b18f0d20467a32b9a9\\n-status: pending\\n+status: PATCHED\\n last line \u00e9\\n\", \"files_modified\": [\"/app/seed.txt\"], \"lint\": {\"status\": \"skipped\", \"message\": \"No linter for .txt files\"}, \"resolved_path\": \"/app/seed.txt\"}\n---\n[search_files] {\"total_count\": 1, \"matches\": [{\"path\": \"/app/seed.txt\", \"line\": 2, \"content\": \"status: PATCHED\"}], \"complete\": \"Complete: 1 result rows in 1 files in the requested search scope under /app. Hidden and gitignored files were not verified.\"}",
+   "tool_results": 4
+  },
+  "checks": {
+   "completed": true,
+   "write_byte_exact": true,
+   "read_has_token": true,
+   "patch_applied": true,
+   "search_found": true
+  },
+  "result": "PASS",
+  "notes": ""
+ },
+ {
+  "id": "t4",
+  "title": "Large command output is retrieved correctly",
+  "expected": "200 kB output reaches the model with head and tail (truncation allowed, marked); 160 kB command runs (wc -c = 160001); large file page read works; no host-side spill path is offered to the model",
+  "observed": {
+   "status": "completed",
+   "result_lengths": [
+    50050,
+    51,
+    64,
+    750
+   ],
+   "r1_start": "{\"output\": \"HEAD-MARK-7f3a\\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa",
+   "r1_end": "aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\nTAIL-MARK-91bc\", \"exit_code\": 0, \"error\": null}",
+   "r2": "{\"output\": \"160001\", \"exit_code\": 0, \"error\": null}",
+   "r4_start": "{\"content\": \"2990|row 2989 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\n2991|row 2990 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\n2992|row 2991 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\n2993|row 2992 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\n2994|row 2993 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\n2995|ro",
+   "big.log_bytes": "148890",
+   "serve_spill_files": "",
+   "final_message": "LARGE-REPORT\n[terminal] chars=50050 head=True tail=True err=False start='{\"output\": \"HEAD-MARK-7f3a\\\\naaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa' end='aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\\\\nTAIL-MARK-91bc\", \"exit_code\": 0, \"error\": null}'\n[terminal] chars=51 head=False tail=False err=False start='{\"output\": \"160001\", \"exit_code\": 0, \"error\": null}' end='{\"output\": \"160001\", \"exit_code\": 0, \"error\": null}'\n[terminal] chars=64 head=False tail=False err=False start='{\"output\": \"148890 /app/big.log\", \"exit_code\": 0, \"error\": null}' end='{\"output\": \"148890 /app/big.log\", \"exit_code\": 0, \"error\": null}'\n[read_file] chars=750 head=False tail=False err=False start='{\"content\": \"2990|row 2989 zzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzzz\\\\n2991|row 29' end='\"total_lines\": 3000, \"file_size\": 148890, \"truncated\": false, \"is_binary\": false, \"is_image\": false, \"not_found\": false}'"
+  },
+  "checks": {
+   "completed": true,
+   "four_results": true,
+   "head_and_tail": true,
+   "oversized_command_ok": true,
+   "file_page_ok": true,
+   "no_host_paths": true
+  },
+  "result": "PASS",
+  "notes": ""
+ },
+ {
+  "id": "t5",
+  "title": "Task MCP servers are discovered and their tools can be invoked",
+  "expected": "both tools offered to the model; add_numbers(1234, 8766) returns SUM=10000; the failing tool surfaces its error",
+  "observed": {
+   "status": "completed",
+   "mcp_tools_offered": [],
+   "request_kinds": {
+    "http": 5,
+    "exec": 2
+   },
+   "final_message": "MCP-REPORT no mcp tools: delegate_task,patch,read_file,search_files,skill_manage,skill_view,skills_list,terminal,write_file,tool_search,tool_describe,tool_call"
+  },
+  "checks": {
+   "completed": true,
+   "discovered": false,
+   "called_with_args": false,
+   "error_surfaced": false,
+   "went_through_relay": true
+  },
+  "result": "FAIL",
+  "notes": ""
+ },
+ {
+  "id": "t6",
+  "title": "Stream-JSON events, including the final response, parse correctly",
+  "expected": "raw events include text/tool_use/tool_result and a result event with text and tokens; harness final message equals the scripted final reply",
+  "observed": {
+   "status": "completed",
+   "event_types": [
+    "result",
+    "system",
+    "text",
+    "tool_result",
+    "tool_use"
+   ],
+   "result_event": {
+    "type": "result",
+    "session_id": "local-8e93855ee64f49a68709810e3fada5653d8d0025f828e140656497ae083f6f40",
+    "exit_code": 0,
+    "text": "USAGE-DONE",
+    "tokens": {
+     "input": 10414,
+     "output": 210,
+     "total": 10624,
+     "cache_read": 5000,
+     "cache_write": 344
+    },
+    "duration_ms": 10074,
+    "timestamp": 1797955377302
+   },
+   "final_message": "USAGE-DONE"
+  },
+  "checks": {
+   "completed": true,
+   "final_exact": true,
+   "has_tool_events": true,
+   "result_has_text_and_tokens": true,
+   "no_unparsable_lines": true
+  },
+  "result": "PASS",
+  "notes": ""
+ },
+ {
+  "id": "t7",
+  "title": "Token usage is reported correctly",
+  "expected": "usage frame equals the scripted totals {'input_tokens': 10414, 'output_tokens': 210, 'cache_read_tokens': 5000} over 5 model calls",
+  "observed": {
+   "reported": {
+    "input_tokens": 15758,
+    "output_tokens": 210,
+    "cache_read_tokens": 5000
+   },
+   "expected": {
+    "input_tokens": 10414,
+    "output_tokens": 210,
+    "cache_read_tokens": 5000
+   },
+   "scripted_sums": {
+    "input_tokens": 5070,
+    "cache_creation_input_tokens": 344,
+    "cache_read_input_tokens": 5000,
+    "output_tokens": 210
+   },
+   "hermes_result_tokens": {
+    "input": 10414,
+    "output": 210,
+    "total": 10624,
+    "cache_read": 5000,
+    "cache_write": 344
+   },
+   "models": [
+    "claude-opus-5-5"
+   ],
+   "model_calls": 5
+  },
+  "checks": {
+   "five_model_calls": true,
+   "input_matches": false,
+   "output_matches": true,
+   "cache_read_matches": true
+  },
+  "result": "FAIL",
+  "notes": ""
+ },
+ {
+  "id": "t8a",
+  "title": "Deadline terminates the process cleanly",
+  "expected": "with a 150 s limit the harness stops Hermes ~60 s early, sends done with a final message, and no Hermes process or task command survives",
+  "observed": {
+   "status": "completed",
+   "reason": "done",
+   "elapsed_s": 116.7,
+   "final_message": "PARTIAL-ANSWER before the long step.",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "serve_procs": [
+    "96627               96604               127                 /opt/harness/venv/bin/python -c import json, pathlib, taskbridge _rp = taskbridge.run_process async def rp(argv, session, **kw): if '--run-budget' in argv: i = argv.index('--run-budget'); budget = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:] cfg = pathlib.Path(kw['env']['HERMES_HOME']) / 'config.yaml' data = json.loads(cfg.read_text()); data['agent']['run_budget_seconds'] = budget; cfg.write_text(json.dumps(data)) return await _rp(argv, session, **kw) taskbridge.run_process = rp import sys, taskbridge, serve _orig = serve.Events.on_line async def tee(self, line): sys.stderr.write('P5RAW ' + line.decode('utf-8', 'replace').rstrip() + '\\n'); sys.stderr.flush() await _orig(self, line) serve.Events.on_line = tee taskbridge.run(serve.solve)",
+    "96726               96627               125                 /opt/harness/venv/bin/python -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+   ],
+   "serve_tmp": [
+    "hermes-azjpwqyd"
+   ],
+   "task_procs": [
+    "96705               96681               126                 sleep infinity"
+   ],
+   "model_requests_after_done": 0
+  },
+  "checks": {
+   "done_before_deadline": true,
+   "has_partial_answer": true,
+   "no_hermes_left": false,
+   "task_command_killed": true,
+   "home_removed": false,
+   "no_late_model_calls": true
+  },
+  "result": "FAIL",
+  "notes": ""
+ },
+ {
+  "id": "t7b",
+  "title": "Token usage is reported for a deadline-stopped run",
+  "expected": "usage for the completed model call is reported even though Hermes was stopped",
+  "observed": {
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "models": []
+  },
+  "checks": {
+   "usage_reported": false
+  },
+  "result": "FAIL",
+  "notes": ""
+ },
+ {
+  "id": "t8b",
+  "title": "Cancellation terminates the process cleanly",
+  "expected": "done within the cancel grace with the partial answer; no Hermes process left; foreground task command killed",
+  "observed": {
+   "status": "completed",
+   "reason": "done",
+   "done_after_cancel": false,
+   "elapsed_s": 10.5,
+   "final_message": "SHOULD-NOT-FINISH",
+   "usage": {
+    "input_tokens": 3629,
+    "output_tokens": 81,
+    "cache_read_tokens": 500
+   },
+   "serve_procs": [
+    "97544               97520               20                  /opt/harness/venv/bin/python -c import json, pathlib, taskbridge _rp = taskbridge.run_process async def rp(argv, session, **kw): if '--run-budget' in argv: i = argv.index('--run-budget'); budget = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:] cfg = pathlib.Path(kw['env']['HERMES_HOME']) / 'config.yaml' data = json.loads(cfg.read_text()); data['agent']['run_budget_seconds'] = budget; cfg.write_text(json.dumps(data)) return await _rp(argv, session, **kw) taskbridge.run_process = rp import sys, taskbridge, serve _orig = serve.Events.on_line async def tee(self, line): sys.stderr.write('P5RAW ' + line.decode('utf-8', 'replace').rstrip() + '\\n'); sys.stderr.flush() await _orig(self, line) serve.Events.on_line = tee taskbridge.run(serve.solve)",
+    "97642               97544               19                  /opt/harness/venv/bin/python -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+   ],
+   "serve_tmp": [
+    "hermes-01ina436"
+   ],
+   "task_procs": [
+    "97620               97597               20                  sleep infinity"
+   ],
+   "model_requests_after_done": 0
+  },
+  "checks": {
+   "done_in_grace": false,
+   "has_partial_answer": false,
+   "no_hermes_left": false,
+   "foreground_killed": true,
+   "home_removed": false,
+   "no_late_model_calls": true
+  },
+  "result": "FAIL",
+  "notes": "background sleeps 731/732 in task_procs are reported for information: the task container belongs to the evaluator"
+ },
+ {
+  "id": "t9",
+  "title": "t9_t10_isolation",
+  "result": "ERROR",
+  "observed": "KeyError('body')",
+  "checks": {}
+ }
+]

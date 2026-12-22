@@ -1,0 +1,35 @@
+[
+ {
+  "id": "t5",
+  "title": "Task MCP servers are discovered and their tools can be invoked",
+  "expected": "tool_search finds both task tools; tool_call invokes add_numbers(1234, 8766) and always_fails; results and error are returned",
+  "observed": {
+   "status": "completed",
+   "bridge_tools_used": [
+    "tool_search",
+    "tool_describe",
+    "mcp__apps__add_numbers",
+    "mcp__apps__always_fails"
+   ],
+   "mcp_tools_called": [
+    "mcp__apps__add_numbers",
+    "mcp__apps__always_fails"
+   ],
+   "request_kinds": {
+    "http": 7,
+    "exec": 2
+   },
+   "final_message": "MCP-REPORT\n[tool_search] {\"queries\": [\"add_numbers\", \"always_fails\"], \"total_available\": 4, \"results\": [{\"query\": \"add_numbers\", \"outcome\": \"found\", \"matches\": [\"mcp__apps__add_numbers\"]}, {\"query\": \"always_fails\", \"outcome\": \"found\", \"matches\": [\"mcp__apps__always_fails\", \"todo_list\"]}], \"tools\": {\"mcp__apps__add_numbers\": {\"source\": \"mcp\", \"source_name\": \"mcp-apps\", \"description\": \"Adds a and b.\", \"required\": [\"a\", \"b\"]}, \"mcp__apps__always_fails\": {\"source\": \"mcp\", \"source_name\": \"mcp-apps\", \"description\": \"Always fails.\", \"required\": []}, \"todo_list\": {\"source\": \"plugin\", \"source_name\": \"todo\", \"description\": \"Track a task list for multi-step work (3+ steps). Use for complex tasks with 3+ steps or when the user provides multiple tasks. For 'all N items' tasks, enumerate every instance as its own checklist item so none are silently dropped. Call with no parameters to read the current list.\\nList order is priority. Only ONE item in_progress at a time. Break large phases into subtasks via parent. Mark an item completed only after the work is verified done, never based on intent. If something fails, cancel\u2026\", \"required\": []}}}\n---\n[tool_describe] {\"tools\": {\"mcp__apps__add_numbers\": {\"description\": \"Adds a and b.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"a\": {\"type\": \"integer\"}, \"b\": {\"type\": \"integer\"}}, \"required\": [\"a\", \"b\"]}}, \"mcp__apps__always_fails\": {\"description\": \"Always fails.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}, \"todo_list\": {\"description\": \"Track a task list for multi-step work (3+ steps). Use for complex tasks with 3+ steps or when the user provides multiple tasks. For 'all N items' tasks, enumerate every instance as its own checklist item so none are silently dropped. Call with no parameters to read the current list.\\nList order is priority. Only ONE item in_progress at a time. Break large phases into subtasks via parent. Mark an item completed only after the work is verified done, never based on intent. If something fails, cancel it and add a revised item. Always returns the full current list.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"todos\": {\"type\": \"array\", \"description\": \"Task items to write.\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"content\": {\"type\": \"string\", \"description\": \"Task description\"}, \"status\": {\"type\": \"string\", \"enum\": [\"pending\", \"in_progress\", \"completed\", \"cancelled\"]}, \"parent\": {\"type\": \"string\", \"description\": \"Optional id of another item, making this a nested subtask. Omit for top-level.\"}}, \"required\": [\"id\", \"content\", \"status\"]}}, \"merge\": {\"type\": \"boolean\", \"description\": \"true: update existing items by id, add new ones. false: replace the entire list with a fresh plan.\", \"default\": false}}, \"required\": []}}}}\n---\n[tool_call] {\"result\": \"SUM=10000\"}\n---\n[tool_call] {\"error\": \"BOOM-ERROR-41\"}",
+   "mcp_tool_results": "{\"queries\": [\"add_numbers\", \"always_fails\"], \"total_available\": 4, \"results\": [{\"query\": \"add_numbers\", \"outcome\": \"found\", \"matches\": [\"mcp__apps__add_numbers\"]}, {\"query\": \"always_fails\", \"outcome\": \"found\", \"matches\": [\"mcp__apps__always_fails\", \"todo_list\"]}], \"tools\": {\"mcp__apps__add_numbers\": {\"source\": \"mcp\", \"source_name\": \"mcp-apps\", \"description\": \"Adds a and b.\", \"required\": [\"a\", \"b\"]}, \"mcp__apps__always_fails\": {\"source\": \"mcp\", \"source_name\": \"mcp-apps\", \"description\": \"Always fails.\", \"required\": []}, \"todo_list\": {\"source\": \"plugin\", \"source_name\": \"todo\", \"description\": \"Track a task list for multi-step work (3+ steps). Use for complex tasks with 3+ steps or when the user provides multiple tasks. For 'all N items' tasks, enumerate every instance as its own checklist item so none are silently dropped. Call with no parameters to read the current list.\\nList order is priority. Only ONE item in_progress at a time. Break large phases into subtasks via parent. Mark an item completed only after the work is verified done, never based on intent. If something fails, cancel\u2026\", \"required\": []}}}\\n{\"tools\": {\"mcp__apps__add_numbers\": {\"description\": \"Adds a and b.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"a\": {\"type\": \"integer\"}, \"b\": {\"type\": \"integer\"}}, \"required\": [\"a\", \"b\"]}}, \"mcp__apps__always_fails\": {\"description\": \"Always fails.\", \"parameters\": {\"type\": \"object\", \"properties\": {}, \"required\": []}}, \"todo_list\": {\"description\": \"Track a task list for multi-step work (3+ steps). Use for complex tasks with 3+ steps or when the user provides multiple tasks. For 'all N items' tasks, enumerate every instance as its own checklist item so none are silently dropped. Call with no parameters to read the current list.\\nList order is priority. Only ONE item in_progress at a time. Break large phases into subtasks via parent. Mark an item completed only after the work is verified done, never based on intent. If something fails, cancel it and add a revised item. Always returns the full current list.\", \"parameters\": {\"type\": \"object\", \"properties\": {\"todos\": {\"type\": \"array\", \"description\": \"Task items to write.\", \"items\": {\"type\": \"object\", \"properties\": {\"id\": {\"type\": \"string\"}, \"content\": {\"type\": \"string\", \"description\": \"Task description\"}, \"status\": {\"type\": \"string\", \"enum\": [\"pending\", \"in_progress\", \"completed\", \"cancelled\"]}, \"parent\": {\"type\": \"string\", \"description\": \"Optional id of another item, making this a nested subtask. Omit for top-level.\"}}, \"required\": [\"id\", \"content\", \"status\"]}}, \"merge\": {\"type\": \"boolean\", \"description\": \"true: update existing items by id, add new ones. false: replace the entire list with a fresh plan.\", \"default\": false}}, \"required\": []}}}}\\n{\"result\": \"SUM=10000\"}\\n{\"error\": \"BOOM-ERROR-41\"}"
+  },
+  "checks": {
+   "completed": true,
+   "discovered": true,
+   "called_with_args": true,
+   "error_surfaced": true,
+   "went_through_relay": true
+  },
+  "result": "PASS",
+  "notes": ""
+ }
+]

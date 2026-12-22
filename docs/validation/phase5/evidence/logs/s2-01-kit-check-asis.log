@@ -1,0 +1,16 @@
+$ export PATH=/home/user/p5/venv-uv/bin:$PATH; for v in MODEL_PROXY_URL MODEL_PROXY_KEY HF_TOKEN JUDGE_API_KEY; do if [ -n "${!v+x}" ]; then echo "$v: set"; else echo "$v: unset"; fi; done; command -v docker || echo "docker: not installed"; uv run python -m kit check ../hermes-ple-engine
+# cwd: /home/user/ple-benchmark
+# started: 2026-12-22T15:34:42Z
+# ---- output ----
+MODEL_PROXY_URL: unset
+MODEL_PROXY_KEY: unset
+HF_TOKEN: unset
+JUDGE_API_KEY: unset
+docker: not installed
+[PASS] submission.yaml: hermes-ple-engine: google-cloud/claude-opus-5-5, egress none
+[FAIL] model: not set: MODEL_PROXY_URL, MODEL_PROXY_KEY: export them or put NAME=value lines in --env-file (google-cloud models run locally through a model server of your own: see kit/model_proxy)
+
+not ready: fix the FAIL lines above (logs in /home/user/.cache/plebench/hermes-ple-engine)
+# ---- end ----
+# exit code: 1
+# duration: 0.2 s

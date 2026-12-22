@@ -1,0 +1,18 @@
+$ ./build-python.sh
+# cwd: /home/user/p5/build
+# started: 2026-12-22T15:45:19Z
+# ---- output ----
+python/cpython-source-deps tags/bzip2-1.0.8 sha256=ab8d1b0cc087c20d
+python/cpython tags/v3.14.6 sha256=7f77ccf3613ddadc
+python/cpython tags/v3.12.16 sha256=e0fac3812252d674
+[15:45:31Z] headers
+[15:45:42Z] CPython cpython314 -> /opt/harness/python/cpython-3.14.6-linux-x86_64-gnu
+Checked 114 modules (36 built-in, 69 shared, 1 n/a on linux-x86_64, 0 disabled, 8 missing, 0 failed on import)
+3.14.6 OpenSSL 3.0.20 7 Apr 2026 sqlite 3.40.1
+[15:48:44Z] CPython cpython312 -> /usr/local
+Checked 111 modules (31 built-in, 71 shared, 1 n/a on linux-x86_64, 0 disabled, 8 missing, 0 failed on import)
+3.12.16 OpenSSL 3.0.20 7 Apr 2026 sqlite 3.40.1
+[15:51:21Z] done
+# ---- end ----
+# exit code: 0
+# duration: 362.1 s

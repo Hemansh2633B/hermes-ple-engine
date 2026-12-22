@@ -1,0 +1,58 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    name: Unit tests and syntax (Python ${{ matrix.python-version }})
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ['3.11', '3.14']
+    steps:
+      - name: Check out submission
+        uses: actions/checkout@v4
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Install test dependencies
+        run: python -m pip install websockets==15.0.1 PyYAML==6.0.5 python-dotenv==1.2.4
+      - name: Compile Python sources
+        run: python -m compileall -q serve.py taskbridge.py thinking_patch.py task_env tests docs/validation/phase5/repro
+      - name: Run full unit test suite
+        run: python -m unittest discover -s tests -v
+
+  kit-validation:
+    name: PLE submission validation
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out submission
+        uses: actions/checkout@v4
+      - name: Check out pinned PLE benchmark kit
+        uses: actions/checkout@v4
+        with:
+          repository: google-research/ple
+          ref: 40357c967e22240509792623c54ffd4a61e044d3
+          path: ple-benchmark
+      - name: Set up uv
+        uses: astral-sh/setup-uv@v5
+        with:
+          enable-cache: true
+          cache-dependency-glob: ple-benchmark/uv.lock
+      - name: Install pinned PLE kit dependencies
+        run: uv sync --locked --directory ple-benchmark
+      - name: Validate submission metadata
+        run: uv run --directory ple-benchmark python -m kit validate "$GITHUB_WORKSPACE"

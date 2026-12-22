@@ -1,0 +1,9 @@
+$ export PATH=/home/user/p5/venv-uv/bin:$PATH; echo "PROBE ONLY: placeholder proxy values (not credentials) to reveal the next blocker"; MODEL_PROXY_URL=http://127.0.0.1:9 MODEL_PROXY_KEY=placeholder-not-a-key timeout 200 uv run python eval/run.py ../hermes-ple-engine
+# cwd: /home/user/ple-benchmark
+# started: 2026-12-22T15:35:02Z
+# ---- output ----
+PROBE ONLY: placeholder proxy values (not credentials) to reveal the next blocker
+dev tasks: the dev tasks could not be downloaded from https://huggingface.co/datasets/google/physical-engineerings-last-exam (ConnectError: TLS/SSL connection has been closed (EOF) (_ssl.c:992)); check this machine's internet access and run again, or give --tasks-dir
+# ---- end ----
+# exit code: 1
+# duration: 0.6 s
