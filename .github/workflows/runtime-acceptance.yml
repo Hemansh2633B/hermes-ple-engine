@@ -92,6 +92,8 @@ jobs:
             ${{ runner.temp }}/hermes-ple-phase6.5/fake-model*.log
             ${{ runner.temp }}/hermes-ple-phase6.5/model-requests.jsonl
             ${{ runner.temp }}/hermes-ple-phase6.5/serve-image.txt
+            ${{ runner.temp }}/hermes-ple-phase6.5/runtime-run.log
+            ${{ runner.temp }}/hermes-ple-phase6.5/failure-detail.txt
             ${{ runner.temp }}/hermes-ple-phase6.5/phase6.5-runtime-results.json
             ${{ runner.temp }}/hermes-ple-phase6.5/kit-work/*.log
             ${{ runner.temp }}/hermes-ple-phase6.5/runtime/**

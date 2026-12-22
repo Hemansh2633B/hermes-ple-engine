@@ -25,10 +25,20 @@ on_error() {
     kit-validate) log="$OUT/kit-validate.log" ;;
     kit-build) log="$IMAGE_LOG" ;;
     kit-check) log="$CHECK_LOG" ;;
-    t1-t10-runtime) log="$OUT/runtime/runner.log" ;;
     *) log="" ;;
   esac
-  if [[ -n "$log" && -s "$log" ]]; then
+  if [[ "$PHASE" == t1-t10-runtime && -s "$OUT/runtime/phase6.5-runtime-results.json" ]]; then
+    python - "$OUT/runtime/phase6.5-runtime-results.json" >"$OUT/failure-detail.txt" <<'PY'
+import json, sys
+r = json.load(open(sys.argv[1]))
+print(json.dumps({"accepted": r.get("accepted"), "missing": r.get("missing_result_ids"),
+                  "results": [{k: x.get(k) for k in ("id", "result", "observed", "checks")}
+                              for x in r.get("results", []) if x.get("result") != "PASS"]},
+                 separators=(",", ":")))
+PY
+    detail="$(python -c 'import pathlib,sys; s=pathlib.Path(sys.argv[1]).read_text(errors="replace"); print(s.replace("%","%25").replace("\r","%0D").replace("\n","%0A").replace(":","%3A"))' "$OUT/failure-detail.txt")"
+    echo "::error title=Runtime result summary::$detail"
+  elif [[ -n "$log" && -s "$log" ]]; then
     tail -n 30 "$log" >"$OUT/failure-detail.txt"
     detail="$(python -c 'import pathlib,sys; s=pathlib.Path(sys.argv[1]).read_text(errors="replace"); print(s.replace("%","%25").replace("\r","%0D").replace("\n","%0A").replace(":","%3A"))' "$OUT/failure-detail.txt")"
     echo "::error title=Acceptance failure detail::$detail"
@@ -124,7 +134,8 @@ uv run --project "$PLE_BENCHMARK" --python 3.14 python -m kit check "$ROOT" \
 PHASE=t1-t10-runtime
 uv run --project "$PLE_BENCHMARK" --python 3.14 python \
   "$ROOT/scripts/runtime_acceptance.py" \
-  --image "$IMAGE" --model-log "$MODEL_LOG" --out "$OUT/runtime"
+  --image "$IMAGE" --model-log "$MODEL_LOG" --out "$OUT/runtime" \
+  2>&1 | tee "$OUT/runtime-run.log"
 
 # Preserve the final image inventory and versioned acceptance result.
 PHASE=artifact-finalization
