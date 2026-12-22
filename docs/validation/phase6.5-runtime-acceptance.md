@@ -1,6 +1,6 @@
 # Phase 6.5 — Hermes PLE runtime acceptance & integration proof
 
-**Status: BLOCKED LOCALLY; hosted integration workflow added, execution not yet observed. No runtime acceptance is claimed.**
+**Status: BLOCKED — first hosted run failed in its main acceptance step; failure diagnostics are being improved and no runtime acceptance is claimed.**
 **Current branch:** `arena/5b1db7a5-hermes-ple-engine`, fast-forwarded to latest observed `origin/main` at `32e18923afeebc5173dc9c58a0529372ba6f8a39` after Phase 6 PR #4 was found already merged on GitHub.
 **Requested pinned Hermes SHA:** `a6a705983d77be85fa50121eb5f7768f4f6c321d`
 **Machine-readable results:** [`phase6.5-runtime-results.json`](phase6.5-runtime-results.json)
@@ -11,7 +11,7 @@
 
 This workspace cannot run the requested live container acceptance: Docker Engine and `uv` are not installed, and only Python 3.11.2 is available locally. Therefore the exact `uv sync --locked --python 3.14` production installation, `kit check`, scripted-model task runtime, and t1–t10 suite have **not** executed here. Python unit tests, `kit validate`, source inspection, or an unstarted workflow are not substitutes for runtime evidence.
 
-A hosted GitHub Actions workflow has been added to run the real production installation and submission in an Ubuntu 24.04 Docker environment. It uses Python 3.14, a PLE checkout pinned to the existing CI revision, the exact Hermes source SHA, the Phase 5 deterministic Anthropic-compatible model, `kit validate`, `kit check`, and an expanded t1–t10 runner that starts the `submission.yaml` serve command unchanged. The runtime runner contains no D1 wrapper, no import-time monkeypatch, no production source rewrite, no `--frozen`, and no alternate dependency install. **Until a hosted workflow run completes and its evidence is reviewed, this report remains blocked.**
+A hosted GitHub Actions workflow was added to run the real production installation and submission in an Ubuntu 24.04 Docker environment. It uses Python 3.14, a PLE checkout pinned to the existing CI revision, the exact Hermes source SHA, the Phase 5 deterministic Anthropic-compatible model, `kit validate`, `kit check`, and an expanded t1–t10 runner that starts the `submission.yaml` serve command unchanged. The runtime runner contains no D1 wrapper, no import-time monkeypatch, no production source rewrite, no `--frozen`, and no alternate dependency install. First hosted run [51118142007](https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51118142007) checked out the submission, pinned PLE and Hermes sources, set up Python 3.14 and `uv`, and passed the Docker availability/base-image step, but the main install/check/runtime step failed. Its underlying log and artifact download requests returned EOF in this environment; therefore the failure cause and any individual runtime outcome are unknown. Instrumentation is being added to make the failing phase and command visible on the next run. **The workflow failure is not an acceptance result; this report remains blocked.**
 
 The model service is deterministic scripted test infrastructure, not a real language model, not a competition model proxy, and not a benchmark-quality result. The local key is a disposable protocol-test string; it is not a credential. The Phase 5 fake endpoint redacts its authorization/API-key header before writing request logs.
 
@@ -72,7 +72,7 @@ The previously completed Phase 6 `kit validate` was structural validation only. 
 
 ## t1–t10 acceptance plan and current result
 
-The test IDs retain the Phase 5 scenario definitions where they remain useful, but the new runner launches the production entry unmodified. `BLOCKED (not executed)` is not a pass/fail result.
+The test IDs retain the Phase 5 scenario definitions where they remain useful, but the new runner launches the production entry unmodified. The first hosted run failed in the combined install/check/runtime step, and the unavailable logs prevent determining whether the failure occurred before or during any test. All individual results therefore remain **UNKNOWN / NOT ACCEPTED**, not PASS; the local host also cannot execute them.
 
 | ID | Runtime assertion | Current result |
 |---|---|---|

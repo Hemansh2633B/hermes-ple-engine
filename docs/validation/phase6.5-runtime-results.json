@@ -1,7 +1,20 @@
 {
   "format": "hermes-ple-phase6.5-runtime-acceptance-v1",
-  "status": "BLOCKED_ENVIRONMENT",
+  "status": "BLOCKED_HOSTED_RUN_FAILED",
   "accepted": false,
+  "hosted_workflow_runs": [
+    {
+      "run_id": 51118142007,
+      "head_sha": "6d670e1451e1ccea32b129b8f3645df80b0fc11d",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51118142007",
+      "conclusion": "failure",
+      "observed_completed_steps": ["pinned PLE checkout", "pinned Hermes checkout", "Python 3.14 setup", "uv setup", "Docker availability and task base pull"],
+      "failed_step": "Run exact install, official checks, and t1-t10 deterministic runtime suite",
+      "failure_phase": null,
+      "failure_reason": "Not established: GitHub Actions log and artifact downloads returned EOF in this environment; a diagnostic rerun is required.",
+      "artifact_id": 17572536997
+    }
+  ],
   "environment": {
     "repository_head": "32e18923afeebc5173dc9c58a0529372ba6f8a39",
     "repository_branch": "arena/5b1db7a5-hermes-ple-engine",
@@ -21,7 +34,7 @@
       "commit": "40357c967e22240509792623c54ffd4a61e044d3"
     }
   },
-  "reason": "The current host has no Docker Engine or uv and only Python 3.11.2; production Python 3.14 locked installation and container runtime cannot be executed locally.",
+  "reason": "Local runtime remains unavailable (no Docker Engine or uv; Python 3.11.2). The first hosted workflow prepared Python 3.14, uv, Docker, and pinned checkouts, but its main acceptance step failed; the failure phase is unknown because logs/artifact downloads returned EOF. No runtime acceptance evidence is established.",
   "production_install": {
     "attempted": false,
     "install_command_modified": false,
@@ -33,7 +46,7 @@
   },
   "readiness": {
     "kit_validate": "Previous Phase 6 structural validation passed; Phase 6.5 command not executed locally.",
-    "kit_check": "BLOCKED: no uv/Docker locally; hosted workflow pending.",
+    "kit_check": "NOT ESTABLISHED: hosted run 51118142007 failed in the combined install/check/runtime step; logs unavailable for diagnosis.",
     "real_model_proxy": "NOT RUN; no credentials requested or fabricated."
   },
   "first_model_request": null,
@@ -66,6 +79,7 @@
     "container_teardown_observation": "NOT VERIFIED"
   },
   "workflow": ".github/workflows/runtime-acceptance.yml",
+  "diagnostic_rerun_needed": true,
   "reproduction_command": "scripts/run-runtime-acceptance.sh",
   "acceptance_criteria_met": [],
   "acceptance_criteria_blocked": [

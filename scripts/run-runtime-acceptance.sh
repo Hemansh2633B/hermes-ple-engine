@@ -15,19 +15,32 @@ WORK="$OUT/kit-work"
 MODEL_LOG="$OUT/model-requests.jsonl"
 IMAGE_LOG="$OUT/kit-build.log"
 CHECK_LOG="$OUT/kit-check.log"
+PHASE=preflight
 
 mkdir -p "$OUT"
-command -v docker >/dev/null || { echo "missing Docker Engine" >&2; exit 2; }
-command -v uv >/dev/null || { echo "missing uv" >&2; exit 2; }
-command -v git >/dev/null || { echo "missing git" >&2; exit 2; }
-command -v "$PYTHON" >/dev/null || { echo "missing Python 3.14 executable: $PYTHON" >&2; exit 2; }
-"$PYTHON" -c 'import sys; assert sys.version_info >= (3, 14), sys.version'
-[[ -f "$PLE_BENCHMARK/kit/__main__.py" ]] || { echo "PLE kit not found: $PLE_BENCHMARK" >&2; exit 2; }
-[[ -d "$HERMES_PIN/.git" ]] || { echo "Hermes source checkout not found: $HERMES_PIN" >&2; exit 2; }
-PIN="$(git -C "$HERMES_PIN" rev-parse HEAD)"
-[[ "$PIN" == a6a705983d77be85fa50121eb5f7768f4f6c321d ]] || {
-  echo "wrong Hermes pin: $PIN" >&2; exit 2;
+on_error() {
+  rc=$?
+  echo "::error title=Phase 6.5 runtime failed::phase=$PHASE exit=$rc command=${BASH_COMMAND}"
+  printf '{"phase":"%s","exit_code":%d}\n' "$PHASE" "$rc" >"$OUT/runner-failure.json"
+  exit "$rc"
 }
+trap on_error ERR
+fail() {
+  echo "::error title=Phase 6.5 preflight failed::$*"
+  printf '{"phase":"preflight","error":"%s"}\n' "$*" >"$OUT/runner-failure.json"
+  exit 2
+}
+command -v docker >/dev/null || fail "missing Docker Engine"
+command -v uv >/dev/null || fail "missing uv"
+command -v git >/dev/null || fail "missing git"
+command -v "$PYTHON" >/dev/null || fail "missing Python executable: $PYTHON"
+PHASE=python-version
+"$PYTHON" -c 'import sys; assert sys.version_info >= (3, 14), sys.version'
+PHASE=checkout-validation
+[[ -f "$PLE_BENCHMARK/kit/__main__.py" ]] || fail "PLE kit not found: $PLE_BENCHMARK"
+[[ -d "$HERMES_PIN/.git" ]] || fail "Hermes source checkout not found: $HERMES_PIN"
+PIN="$(git -C "$HERMES_PIN" rev-parse HEAD)"
+[[ "$PIN" == a6a705983d77be85fa50121eb5f7768f4f6c321d ]] || fail "wrong Hermes pin: $PIN"
 
 {
   echo "date_utc=$(date -u +%FT%TZ)"
@@ -40,11 +53,13 @@ PIN="$(git -C "$HERMES_PIN" rev-parse HEAD)"
   echo "disk=$(df -h "$ROOT" | tail -1)"
   echo "docker_images_before=$(docker image ls --format '{{.Repository}}:{{.Tag}} {{.ID}}')"
 } | tee "$OUT/environment.txt"
+PHASE=environment-report
 docker info >"$OUT/docker-info.txt"
 
 # The endpoint is a deterministic protocol stand-in, not a model and not a
 # competition credential. It listens on the host and the PLE kit routes the
 # container request through host.docker.internal and its scoped egress exception.
+PHASE=model-startup
 "$PYTHON" "$ROOT/docs/validation/phase5/repro/fake_model.py" \
   --port "$PORT" --log "$MODEL_LOG" --key "$MODEL_PROXY_KEY" \
   >"$OUT/fake-model.stdout.log" 2>"$OUT/fake-model.stderr.log" &
@@ -73,8 +88,10 @@ export MODEL_PROXY_URL MODEL_PROXY_KEY
 # Run the official kit against the exact source tree. The build follows the
 # submission's unmodified install command, including uv sync --locked --python
 # 3.14, pin assertion, extras, thinking patch, and plugin packaging.
+PHASE=kit-validate
 uv run --project "$PLE_BENCHMARK" --python 3.14 python -m kit validate "$ROOT" \
   2>&1 | tee "$OUT/kit-validate.log"
+PHASE=kit-build
 uv run --project "$PLE_BENCHMARK" --python 3.14 python -m kit build "$ROOT" \
   --work "$WORK" --rebuild 2>&1 | tee "$IMAGE_LOG"
 IMAGE="$(sed -n 's/.*serve image \([^[:space:]]*\).*/\1/p' "$IMAGE_LOG" | tail -1)"
@@ -83,16 +100,19 @@ echo "$IMAGE" > "$OUT/serve-image.txt"
 
 # kit check exercises its own scripted smoke and MCP tasks. All model responses
 # come from fake_model.py; the key is disposable local test data.
+PHASE=kit-check
 uv run --project "$PLE_BENCHMARK" --python 3.14 python -m kit check "$ROOT" \
   --work "$WORK" 2>&1 | tee "$CHECK_LOG"
 
 # Expanded t1-t10 suite uses the exact production serve command. No source
 # monkeypatch, D1 wrapper, --frozen install, or source-tree substitution.
+PHASE=t1-t10-runtime
 uv run --project "$PLE_BENCHMARK" --python 3.14 python \
   "$ROOT/scripts/runtime_acceptance.py" \
   --image "$IMAGE" --model-log "$MODEL_LOG" --out "$OUT/runtime"
 
 # Preserve the final image inventory and versioned acceptance result.
+PHASE=artifact-finalization
 docker image ls --format '{{.Repository}}:{{.Tag}} {{.ID}}' >"$OUT/docker-images-after.txt"
 cp "$OUT/runtime/phase6.5-runtime-results.json" "$OUT/phase6.5-runtime-results.json"
 echo "Runtime acceptance artifacts: $OUT"

@@ -56,7 +56,7 @@ jobs:
         uses: astral-sh/setup-uv@v6
         with:
           enable-cache: true
-          cache-dependency-glob: hermes-ple-engine/ple-benchmark/uv.lock
+          cache-dependency-glob: ple-benchmark/uv.lock
 
       - name: Record Docker availability and pull the PLE task base
         run: |
@@ -84,6 +84,7 @@ jobs:
           name: phase6.5-runtime-acceptance-${{ github.run_id }}
           path: |
             ${{ runner.temp }}/hermes-ple-phase6.5/environment.txt
+            ${{ runner.temp }}/hermes-ple-phase6.5/runner-failure.json
             ${{ runner.temp }}/hermes-ple-phase6.5/docker-info.txt
             ${{ runner.temp }}/hermes-ple-phase6.5/docker-images-after.txt
             ${{ runner.temp }}/hermes-ple-phase6.5/kit-validate.log
