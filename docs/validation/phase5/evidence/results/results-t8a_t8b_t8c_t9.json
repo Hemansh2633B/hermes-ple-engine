@@ -1,0 +1,183 @@
+[
+ {
+  "id": "t8a",
+  "title": "Deadline terminates the process cleanly",
+  "expected": "with a 150 s limit the harness stops Hermes ~60 s early, sends done with a final message, and no Hermes process or task command survives",
+  "observed": {
+   "status": "completed",
+   "reason": "done",
+   "elapsed_s": 116.7,
+   "final_message": "PARTIAL-ANSWER before the long step.",
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "serve_procs": [
+    "99651               99627               177                 /opt/harness/venv/bin/python -c import json, pathlib, taskbridge _rp = taskbridge.run_process async def rp(argv, session, **kw): if '--run-budget' in argv: i = argv.index('--run-budget'); budget = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:] cfg = pathlib.Path(kw['env']['HERMES_HOME']) / 'config.yaml' data = json.loads(cfg.read_text()); data['agent']['run_budget_seconds'] = budget; cfg.write_text(json.dumps(data)) return await _rp(argv, session, **kw) taskbridge.run_process = rp import sys, taskbridge, serve _orig = serve.Events.on_line async def tee(self, line): sys.stderr.write('P5RAW ' + line.decode('utf-8', 'replace').rstrip() + '\\n'); sys.stderr.flush() await _orig(self, line) serve.Events.on_line = tee taskbridge.run(serve.solve)",
+    "99757               99651               175                 /opt/harness/venv/bin/python -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+   ],
+   "serve_tmp": [
+    "hermes-kdj4j9o_"
+   ],
+   "task_procs": [
+    "99725               99704               177                 sleep infinity"
+   ],
+   "model_requests_after_done": 0
+  },
+  "checks": {
+   "done_before_deadline": true,
+   "has_partial_answer": true,
+   "no_hermes_left": false,
+   "task_command_killed": true,
+   "home_removed": false,
+   "no_late_model_calls": true
+  },
+  "result": "FAIL",
+  "notes": ""
+ },
+ {
+  "id": "t7b",
+  "title": "Token usage is reported for a deadline-stopped run",
+  "expected": "usage for the completed model call is reported even though Hermes was stopped",
+  "observed": {
+   "usage": {
+    "input_tokens": 0,
+    "output_tokens": 0,
+    "cache_read_tokens": 0
+   },
+   "models": []
+  },
+  "checks": {
+   "usage_reported": false
+  },
+  "result": "FAIL",
+  "notes": ""
+ },
+ {
+  "id": "t8b",
+  "title": "Cancellation terminates the process cleanly",
+  "expected": "done within the cancel grace with the partial answer; no Hermes process left; foreground task command killed",
+  "observed": {
+   "status": "interrupted",
+   "reason": "cancelled (timeout)",
+   "done_after_cancel": true,
+   "elapsed_s": 32.1,
+   "final_message": "SHOULD-NOT-FINISH",
+   "usage": {
+    "input_tokens": 3629,
+    "output_tokens": 81,
+    "cache_read_tokens": 500
+   },
+   "serve_procs": [
+    "108817              108795              92                  /opt/harness/venv/bin/python -c import json, pathlib, taskbridge _rp = taskbridge.run_process async def rp(argv, session, **kw): if '--run-budget' in argv: i = argv.index('--run-budget'); budget = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:] cfg = pathlib.Path(kw['env']['HERMES_HOME']) / 'config.yaml' data = json.loads(cfg.read_text()); data['agent']['run_budget_seconds'] = budget; cfg.write_text(json.dumps(data)) return await _rp(argv, session, **kw) taskbridge.run_process = rp import sys, taskbridge, serve _orig = serve.Events.on_line async def tee(self, line): sys.stderr.write('P5RAW ' + line.decode('utf-8', 'replace').rstrip() + '\\n'); sys.stderr.flush() await _orig(self, line) serve.Events.on_line = tee taskbridge.run(serve.solve)",
+    "109030              108817              91                  /opt/harness/venv/bin/python -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+   ],
+   "serve_tmp": [
+    "hermes-wi54pb7d"
+   ],
+   "task_procs": [
+    "108952              108929              92                  sleep infinity",
+    "109795              108952              82                  sleep 731"
+   ],
+   "model_requests_after_done": 0
+  },
+  "checks": {
+   "done_in_grace": true,
+   "has_partial_answer": false,
+   "no_hermes_left": false,
+   "foreground_killed": true,
+   "home_removed": false,
+   "no_late_model_calls": true
+  },
+  "result": "FAIL",
+  "notes": "the detached 'sleep 731' in task_procs is reported for information: the task container belongs to the evaluator"
+ },
+ {
+  "id": "t8c",
+  "title": "Deadline during a long model reply terminates the process cleanly",
+  "expected": "harness sends done before the deadline and closes the in-flight model stream; no Hermes process remains",
+  "observed": {
+   "status": "completed",
+   "elapsed_s": 112.5,
+   "final_message": "hermes exited with code -1 without a final answer.",
+   "serve_procs": [
+    "113599              113576              172                 /opt/harness/venv/bin/python -c import json, pathlib, taskbridge _rp = taskbridge.run_process async def rp(argv, session, **kw): if '--run-budget' in argv: i = argv.index('--run-budget'); budget = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:] cfg = pathlib.Path(kw['env']['HERMES_HOME']) / 'config.yaml' data = json.loads(cfg.read_text()); data['agent']['run_budget_seconds'] = budget; cfg.write_text(json.dumps(data)) return await _rp(argv, session, **kw) taskbridge.run_process = rp import sys, taskbridge, serve _orig = serve.Events.on_line async def tee(self, line): sys.stderr.write('P5RAW ' + line.decode('utf-8', 'replace').rstrip() + '\\n'); sys.stderr.flush() await _orig(self, line) serve.Events.on_line = tee taskbridge.run(serve.solve)",
+    "113755              113599              171                 /opt/harness/venv/bin/python -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+   ],
+   "serve_tmp": [
+    "hermes-8yiac5_6"
+   ],
+   "model_stream_closed_s_after_done": [
+    32.8
+   ],
+   "watched_s_after_done": 60.2
+  },
+  "checks": {
+   "done_before_deadline": true,
+   "model_stream_closed": true,
+   "no_hermes_left": false,
+   "home_removed": false
+  },
+  "result": "FAIL",
+  "notes": ""
+ },
+ {
+  "id": "t9",
+  "title": "Separate tasks get isolated Hermes homes",
+  "expected": "a skill and todo created by task A are invisible to task B in the same serve process; A's home is removed",
+  "observed": {
+   "a_final": "ISOLATION-A\n[skill_manage] {\"success\": true, \"message\": \"Skill 'p5-leak-canary' created.\", \"path\": \"p5-leak-canary\", \"skill_md\": \"/tmp/hermes-wdweni0y/skills/p5-leak-canary/SKILL.md\", \"_change\": {\"description\": \"canary skill from task A\"}, \"hint\": \"To add reference files, templates, or scripts, use skill_manage(action='write_file', name='p5-leak-canary', file_path='references/example.md', file_content='...')\", \"lint_warnings\": [{\"severity\": \"warning\", \"rule\": \"missing-metadata\", \"message\": \"frontmatter is missing 'version'; every peer skill has it.\"}, {\"severity\": \"warning\", \"rule\": \"missing-metadata\", \"message\": \"frontmatter is missing 'author'; every peer skill has it.\"}, {\"severity\": \"warning\", \"rule\": \"missing-metadata\", \"message\": \"frontmatter is missing 'license'; every peer skill ha",
+   "b_final": "ISOLATION-B leaked_skill=False \n[skills_list] {\"success\": true, \"skills\": [{\"name\": \"claude-code\", \"description\": \"Delegate coding to Claude Code CLI (features, PRs).\", \"category\": \"autonomous-ai-agents\"}, {\"name\": \"codex\", \"description\": \"Delegate coding to OpenAI Codex CLI (features, PRs).\", \"category\": \"autonomous-ai-agents\"}, {\"name\": \"computer-use\", \"description\": \"Drive the desktop background-first; escalate on signal.\", \"category\": \"autonomous-ai-agents\"}, {\"name\": \"hermes-agent\", \"description\": \"Use, configure, theme, extend, and orchestrate Hermes Agent.\", \"category\": \"autonomous-ai-agents\"}, {\"name\": \"architecture",
+   "tmp_between": [
+    "hermes-wdweni0y"
+   ],
+   "tmp_after": [
+    "hermes-hmd31v_s",
+    "hermes-wdweni0y"
+   ]
+  },
+  "checks": {
+   "a_created_state": true,
+   "both_completed": true,
+   "skill_not_leaked": true,
+   "todo_not_leaked": true,
+   "homes_removed": false
+  },
+  "result": "FAIL",
+  "notes": ""
+ },
+ {
+  "id": "t10",
+  "title": "No subprocesses or relay requests remain after task termination",
+  "expected": "serve container returns to its baseline processes; no model or relay traffic after done",
+  "observed": {
+   "baseline_procs": [
+    "122878              122849              0                   /opt/harness/venv/bin/python -c import json, pathlib, taskbridge _rp = taskbridge.run_process async def rp(argv, session, **kw): if '--run-budget' in argv: i = argv.index('--run-budget'); budget = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:] cfg = pathlib.Path(kw['env']['HERMES_HOME']) / 'config.yaml' data = json.loads(cfg.read_text()); data['agent']['run_budget_seconds'] = budget; cfg.write_text(json.dumps(data)) return await _rp(argv, session, **kw) taskbridge.run_process = rp import sys, taskbridge, serve _orig = serve.Events.on_line async def tee(self, line): sys.stderr.write('P5RAW ' + line.decode('utf-8', 'replace').rstrip() + '\\n'); sys.stderr.flush() await _orig(self, line) serve.Events.on_line = tee taskbridge.run(serve.solve)"
+   ],
+   "procs_after_a": [
+    "122878              122849              15                  /opt/harness/venv/bin/python -c import json, pathlib, taskbridge _rp = taskbridge.run_process async def rp(argv, session, **kw): if '--run-budget' in argv: i = argv.index('--run-budget'); budget = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:] cfg = pathlib.Path(kw['env']['HERMES_HOME']) / 'config.yaml' data = json.loads(cfg.read_text()); data['agent']['run_budget_seconds'] = budget; cfg.write_text(json.dumps(data)) return await _rp(argv, session, **kw) taskbridge.run_process = rp import sys, taskbridge, serve _orig = serve.Events.on_line async def tee(self, line): sys.stderr.write('P5RAW ' + line.decode('utf-8', 'replace').rstrip() + '\\n'); sys.stderr.flush() await _orig(self, line) serve.Events.on_line = tee taskbridge.run(serve.solve)",
+    "123148              122878              13                  /opt/harness/venv/bin/python -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+   ],
+   "procs_after_b": [
+    "122878              122849              35                  /opt/harness/venv/bin/python -c import json, pathlib, taskbridge _rp = taskbridge.run_process async def rp(argv, session, **kw): if '--run-budget' in argv: i = argv.index('--run-budget'); budget = int(argv[i + 1]); argv = argv[:i] + argv[i + 2:] cfg = pathlib.Path(kw['env']['HERMES_HOME']) / 'config.yaml' data = json.loads(cfg.read_text()); data['agent']['run_budget_seconds'] = budget; cfg.write_text(json.dumps(data)) return await _rp(argv, session, **kw) taskbridge.run_process = rp import sys, taskbridge, serve _orig = serve.Events.on_line async def tee(self, line): sys.stderr.write('P5RAW ' + line.decode('utf-8', 'replace').rstrip() + '\\n'); sys.stderr.flush() await _orig(self, line) serve.Events.on_line = tee taskbridge.run(serve.solve)",
+    "123148              122878              33                  /opt/harness/venv/bin/python -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only",
+    "124202              122878              18                  /opt/harness/venv/bin/python -m hermes_cli.main --profile default gateway run --quiet --idle-exit --sessions-only"
+   ],
+   "model_requests_after_done": 0,
+   "egress_tail": [
+    "{\"t\": 1797956100.186, \"kind\": \"allowed\", \"method\": \"POST\", \"host\": \"host.docker.internal\", \"port\": 4010, \"address\": \"host.docker.internal\", \"reason\": \"the evaluator's model server\"}",
+    "{\"t\": 1797956100.188, \"kind\": \"closed\", \"host\": \"host.docker.internal\", \"port\": 4010, \"bytes_up\": 33359, \"bytes_down\": 1099}",
+    "{\"t\": 1797956100.313, \"kind\": \"allowed\", \"method\": \"POST\", \"host\": \"host.docker.internal\", \"port\": 4010, \"address\": \"host.docker.internal\", \"reason\": \"the evaluator's model server\"}",
+    "{\"t\": 1797956100.316, \"kind\": \"closed\", \"host\": \"host.docker.internal\", \"port\": 4010, \"bytes_up\": 33747, \"bytes_down\": 1844}"
+   ]
+  },
+  "checks": {
+   "same_process_count_after_a": false,
+   "same_process_count_after_b": false,
+   "no_late_model_calls": true
+  },
+  "result": "FAIL",
+  "notes": "t8a/t8b also check for survivors after deadline and cancellation"
+ }
+]

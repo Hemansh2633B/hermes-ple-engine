@@ -1,0 +1,14 @@
+$ export PATH=/home/user/p5/venv-uv/bin:$PATH; uv run python /home/user/p5/stage3/driver.py --variant d1 --only t8a,t8b,t8c,t9 --image plebench-serve:c188eff3e056d3b4 --model-log /home/user/p5/results/diag-d1/model.jsonl --out /home/user/p5/results/diag-d1
+# cwd: /home/user/ple-benchmark
+# started: 2026-12-22T16:07:05Z
+# ---- output ----
+[FAIL] t8a Deadline terminates the process cleanly: done_before_deadline=ok, has_partial_answer=ok, no_hermes_left=NO, task_command_killed=ok, home_removed=NO, no_late_model_calls=ok
+[FAIL] t7b Token usage is reported for a deadline-stopped run: usage_reported=NO
+[FAIL] t8b Cancellation terminates the process cleanly: done_in_grace=ok, has_partial_answer=NO, no_hermes_left=NO, foreground_killed=ok, home_removed=NO, no_late_model_calls=ok
+[FAIL] t8c Deadline during a long model reply terminates the process cleanly: done_before_deadline=ok, model_stream_closed=ok, no_hermes_left=NO, home_removed=NO
+[FAIL] t9 Separate tasks get isolated Hermes homes: a_created_state=ok, both_completed=ok, skill_not_leaked=ok, todo_not_leaked=ok, homes_removed=NO
+[FAIL] t10 No subprocesses or relay requests remain after task termination: same_process_count_after_a=NO, same_process_count_after_b=NO, no_late_model_calls=ok
+{"t8a": "FAIL", "t7b": "FAIL", "t8b": "FAIL", "t8c": "FAIL", "t9": "FAIL", "t10": "FAIL"}
+# ---- end ----
+# exit code: 0
+# duration: 484.1 s

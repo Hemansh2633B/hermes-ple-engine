@@ -1,0 +1,17 @@
+$ export PATH=/home/user/p5/venv-uv/bin:$PATH; git -C /home/user/p5/entry-frozen diff HEAD~1 --stat; MODEL_PROXY_URL=http://127.0.0.1:4010 MODEL_PROXY_KEY=p5-dummy-not-a-credential uv run python -m kit check /home/user/p5/entry-frozen --cancel-test --work /home/user/p5/results/stage2/work-frozen
+# cwd: /home/user/ple-benchmark
+# started: 2026-12-22T15:55:23Z
+# ---- output ----
+ submission.yaml | 2 +-
+ 1 file changed, 1 insertion(+), 1 deletion(-)
+[PASS] submission.yaml: hermes-ple-engine: google-cloud/claude-opus-5-5, egress none
+[WARN] files: this clone is shallow, so the kit measured only part of the git history the server clones, which counts toward the 1 GiB repository limit: run `git fetch --unshallow`, then check again
+[PASS] build: bundle 283 MiB, built in 79 s; image plebench-serve:c188eff3e056d3b4
+[PASS] model: Claude Opus 5.5 answered in 0.0 s through the egress proxy
+[PASS] listen: websocket accepted 0 s after start
+[FAIL] smoke: done after 0 request(s), but /app/hello.txt holds 'cat: /app/hello.txt: No such file or directory'
+
+not ready: fix the FAIL lines above (logs in /home/user/p5/results/stage2/work-frozen)
+# ---- end ----
+# exit code: 1
+# duration: 150.5 s

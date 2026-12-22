@@ -1,0 +1,83 @@
+$ /home/user/p5/venv-tests/bin/python -m unittest discover -s tests -v
+# cwd: /home/user/hermes-ple-engine
+# started: 2026-12-22T15:34:08Z
+# ---- output ----
+test_anthropic_config_uses_anthropic_provider (test_config.ConfigGenerationTests.test_anthropic_config_uses_anthropic_provider) ... ok
+test_auxiliary_compression_routes_to_openai_compatible_endpoint (test_config.ConfigGenerationTests.test_auxiliary_compression_routes_to_openai_compatible_endpoint) ... ok
+test_claude_compression_sets_context_length (test_config.ConfigGenerationTests.test_claude_compression_sets_context_length) ... ok
+test_fresh_isolated_home_per_task (test_config.ConfigGenerationTests.test_fresh_isolated_home_per_task) ... ok
+test_hermes_config_shape (test_config.ConfigGenerationTests.test_hermes_config_shape) ... ok
+test_mcp_servers_routed_through_local_relay (test_config.ConfigGenerationTests.test_mcp_servers_routed_through_local_relay) ... ok
+test_openai_compatible_config (test_config.ConfigGenerationTests.test_openai_compatible_config) ... ok
+test_reasoning_effort_defaults_to_high (test_config.ConfigGenerationTests.test_reasoning_effort_defaults_to_high) ... ok
+test_run_budget_positive (test_config.ConfigGenerationTests.test_run_budget_positive) ... ok
+test_submission_yaml_pins_expected_commit (test_config.InstallPinTests.test_submission_yaml_pins_expected_commit) ... ok
+test_cancellation_keeps_last_text_as_final_message (test_events.EventsTests.test_cancellation_keeps_last_text_as_final_message) ... ok
+test_malformed_lines_skipped_without_crash (test_events.EventsTests.test_malformed_lines_skipped_without_crash) ... ok
+test_non_dict_events_ignored (test_events.EventsTests.test_non_dict_events_ignored) ... ok
+test_result_event_captured (test_events.EventsTests.test_result_event_captured) ... ok
+test_result_with_no_tokens (test_events.EventsTests.test_result_with_no_tokens) ... ok
+test_text_events_accumulate_into_final_answer (test_events.EventsTests.test_text_events_accumulate_into_final_answer) ... ok
+test_token_usage_from_result_event (test_events.EventsTests.test_token_usage_from_result_event) ... ok
+test_tool_events_reset_tail_but_keep_final_message (test_events.EventsTests.test_tool_events_reset_tail_but_keep_final_message) ... ok
+test_usage_handles_non_dict_tokens (test_events.TokenReportingTests.test_usage_handles_non_dict_tokens) ... ok
+test_usage_includes_cache_read_in_input (test_events.TokenReportingTests.test_usage_includes_cache_read_in_input) ... ok
+test_call_tool (test_mcp.MCPDiscoveryInvocationTests.test_call_tool) ... ok
+test_initialize_handshake_and_session_id (test_mcp.MCPDiscoveryInvocationTests.test_initialize_handshake_and_session_id) ... ok
+test_list_tools_across_pages (test_mcp.MCPDiscoveryInvocationTests.test_list_tools_across_pages) ... ok
+test_mcp_error_surfaces (test_mcp.MCPDiscoveryInvocationTests.test_mcp_error_surfaces) ... ok
+test_lines_splits_and_skips_oversized (test_taskbridge.LinesReaderTests.test_lines_splits_and_skips_oversized) ... ok
+test_run_process_exits_normally (test_taskbridge.RunProcessTests.test_run_process_exits_normally) ... ok
+ok
+test_run_process_stopped_before_deadline (test_taskbridge.RunProcessTests.test_run_process_stopped_before_deadline) ... ok
+test_cancellation_fails_pending_requests (test_taskbridge.SessionTests.test_cancellation_fails_pending_requests) ... ok
+test_exec_roundtrip (test_taskbridge.SessionTests.test_exec_roundtrip) ... ok
+test_http_enforces_mcp_allowlist (test_taskbridge.SessionTests.test_http_enforces_mcp_allowlist) ... ok
+test_mcp_allows (test_taskbridge.SessionTests.test_mcp_allows) ... ok
+test_positive_int (test_taskbridge.SessionTests.test_positive_int) ... ok
+test_read_file_returns_bytes (test_taskbridge.SessionTests.test_read_file_returns_bytes) ... ok
+test_read_file_truncated_raises (test_taskbridge.SessionTests.test_read_file_truncated_raises) ... ok
+test_time_share (test_taskbridge.SessionTests.test_time_share) ... ok
+test_write_file_roundtrip (test_taskbridge.SessionTests.test_write_file_roundtrip) ... ok
+test_cleanup_returns_none_no_host_resources (test_terminal.TerminalProviderTests.test_cleanup_returns_none_no_host_resources) ... ok
+test_create_environment_uses_task_workdir (test_terminal.TerminalProviderTests.test_create_environment_uses_task_workdir) ... ok
+test_imports_from_current_module_paths (test_terminal.TerminalProviderTests.test_imports_from_current_module_paths) ... ok
+test_is_available_requires_task_relay_url (test_terminal.TerminalProviderTests.test_is_available_requires_task_relay_url) ... ok
+test_provider_classification_flags (test_terminal.TerminalProviderTests.test_provider_classification_flags) ... ok
+test_provider_name_and_env_description (test_terminal.TerminalProviderTests.test_provider_name_and_env_description) ... ok
+test_threaded_process_handle_contract (test_terminal.TerminalProviderTests.test_threaded_process_handle_contract) ... /usr/lib/python3.11/unittest/case.py:579: ResourceWarning: unclosed file <_io.TextIOWrapper name=3 mode='r' encoding='utf-8-sig'>
+  if method() is not None:
+ResourceWarning: Enable tracemalloc to get the object allocation traceback
+ok
+test_threaded_process_handle_kill_invokes_cancel_fn (test_terminal.TerminalProviderTests.test_threaded_process_handle_kill_invokes_cancel_fn) ... ok
+
+----------------------------------------------------------------------
+Ran 44 tests in 0.051s
+
+OK
+sys:1: RuntimeWarning: coroutine 'FakeProc.wait' was never awaited
+Coroutine created at (most recent call last)
+  File "/usr/lib/python3.11/unittest/case.py", line 623, in run
+    self._callTestMethod(testMethod)
+  File "/usr/lib/python3.11/unittest/async_case.py", line 90, in _callTestMethod
+    if self._callMaybeAsync(method) is not None:
+  File "/usr/lib/python3.11/unittest/async_case.py", line 112, in _callMaybeAsync
+    return self._asyncioRunner.run(
+  File "/usr/lib/python3.11/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 640, in run_until_complete
+    self.run_forever()
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 607, in run_forever
+    self._run_once()
+  File "/usr/lib/python3.11/asyncio/base_events.py", line 1914, in _run_once
+    handle._run()
+  File "/usr/lib/python3.11/asyncio/events.py", line 80, in _run
+    self._context.run(self._callback, *self._args)
+  File "/home/user/hermes-ple-engine/tests/test_taskbridge.py", line 232, in test_run_process_stopped_before_deadline
+    finished = await taskbridge.run_process(["sleep", "100"], session,
+  File "/home/user/hermes-ple-engine/taskbridge.py", line 1498, in run_process
+    await asyncio.wait_for(asyncio.shield(proc.wait()), run_for)
+RuntimeWarning: Enable tracemalloc to get the object allocation traceback
+# ---- end ----
+# exit code: 0
+# duration: 0.2 s

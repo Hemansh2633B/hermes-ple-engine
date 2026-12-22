@@ -1,0 +1,10 @@
+$ python3 -m venv /home/user/p5/venv-tests && /home/user/p5/venv-tests/bin/pip install -q websockets==15.0.1 pyyaml python-dotenv && /home/user/p5/venv-tests/bin/pip freeze
+# cwd: /home/user/p5
+# started: 2026-12-22T15:34:03Z
+# ---- output ----
+python-dotenv==1.2.4
+PyYAML==6.0.5
+websockets==15.0.1
+# ---- end ----
+# exit code: 0
+# duration: 4.9 s

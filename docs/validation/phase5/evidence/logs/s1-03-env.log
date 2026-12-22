@@ -1,0 +1,18 @@
+$ date -u; uname -srm; . /etc/os-release; echo "$PRETTY_NAME"; python3 --version; git --version; gh --version | head -1; node --version; gcc --version | head -1; nproc; free -h | head -2
+# cwd: /home/user/hermes-ple-engine
+# started: 2026-12-22T15:33:57Z
+# ---- output ----
+Tue Dec 22 15:33:57 UTC 2026
+Linux 6.1.158+ x86_64
+Debian GNU/Linux 12 (bookworm)
+Python 3.11.2
+git version 2.39.5
+gh version 2.23.0 (2023-02-27 Debian 2.23.0+dfsg1-1)
+v22.22.3
+gcc (Debian 12.2.0-14+deb12u1) 12.2.0
+2
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       304Mi       3.0Gi       1.0Mi       787Mi       3.6Gi
+# ---- end ----
+# exit code: 0
+# duration: 0.1 s

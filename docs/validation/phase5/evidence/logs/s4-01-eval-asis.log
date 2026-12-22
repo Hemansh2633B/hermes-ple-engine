@@ -1,0 +1,8 @@
+$ export PATH=/home/user/p5/venv-uv/bin:$PATH; uv run python eval/run.py ../hermes-ple-engine
+# cwd: /home/user/ple-benchmark
+# started: 2026-12-22T15:35:02Z
+# ---- output ----
+model: not set: MODEL_PROXY_URL, MODEL_PROXY_KEY: export them or put NAME=value lines in --env-file (google-cloud models run locally through a model server of your own: see kit/model_proxy)
+# ---- end ----
+# exit code: 1
+# duration: 0.2 s

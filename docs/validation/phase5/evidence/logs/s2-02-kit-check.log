@@ -1,0 +1,37 @@
+$ export PATH=/home/user/p5/venv-uv/bin:$PATH; MODEL_PROXY_URL=http://127.0.0.1:4010 MODEL_PROXY_KEY=p5-dummy-not-a-credential uv run python -m kit check ../hermes-ple-engine --cancel-test --work /home/user/p5/results/stage2/work
+# cwd: /home/user/ple-benchmark
+# started: 2026-12-22T15:53:38Z
+# ---- output ----
+[PASS] submission.yaml: hermes-ple-engine: google-cloud/claude-opus-5-5, egress none
+[WARN] files: this clone is shallow, so the kit measured only part of the git history the server clones, which counts toward the 1 GiB repository limit: run `git fetch --unshallow`, then check again
+[FAIL] build: install failed (exit 2); the end of /home/user/p5/results/stage2/work/build.log says why
+Updating files:  86% (27949/32498)
+Updating files:  87% (28274/32498)
+Updating files:  88% (28599/32498)
+Updating files:  89% (28924/32498)
+Updating files:  90% (29249/32498)
+Updating files:  90% (29449/32498)
+Updating files:  91% (29574/32498)
+Updating files:  92% (29899/32498)
+Updating files:  93% (30224/32498)
+Updating files:  94% (30549/32498)
+Updating files:  95% (30874/32498)
+Updating files:  96% (31199/32498)
+Updating files:  97% (31524/32498)
+Updating files:  98% (31849/32498)
+Updating files:  99% (32174/32498)
+Updating files: 100% (32498/32498)
+Updating files: 100% (32498/32498), done.
+Using CPython 3.14.6
+Creating virtual environment at: /opt/harness/venv
+error: Failed to generate package metadata for `kittentts==0.8.1 @ direct+https://github.com/KittenML/KittenTTS/releases/download/0.8.1/kittentts-0.8.1-py3-none-any.whl`
+  Caused by: Request failed after 3 retries in 8.8s
+  Caused by: Failed to fetch: `https://github.com/KittenML/KittenTTS/releases/download/0.8.1/kittentts-0.8.1-py3-none-any.whl`
+  Caused by: error sending request for url (https://github.com/KittenML/KittenTTS/releases/download/0.8.1/kittentts-0.8.1-py3-none-any.whl)
+  Caused by: client error (Connect)
+  Caused by: invalid peer certificate: UnknownIssuer
+
+not ready: fix the FAIL lines above (logs in /home/user/p5/results/stage2/work)
+# ---- end ----
+# exit code: 1
+# duration: 33.1 s

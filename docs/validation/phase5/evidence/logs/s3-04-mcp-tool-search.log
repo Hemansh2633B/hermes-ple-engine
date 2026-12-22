@@ -1,0 +1,9 @@
+$ export PATH=/home/user/p5/venv-uv/bin:$PATH; uv run python /home/user/p5/stage3/driver.py --variant d1 --only t5 --image plebench-serve:c188eff3e056d3b4 --model-log /home/user/p5/results/diag-mcp-search/model.jsonl --out /home/user/p5/results/diag-mcp-search
+# cwd: /home/user/ple-benchmark
+# started: 2026-12-22T16:16:13Z
+# ---- output ----
+[PASS] t5 Task MCP servers are discovered and their tools can be invoked: completed=ok, discovered=ok, called_with_args=ok, error_surfaced=ok, went_through_relay=ok
+{"t5": "PASS"}
+# ---- end ----
+# exit code: 0
+# duration: 15.2 s
