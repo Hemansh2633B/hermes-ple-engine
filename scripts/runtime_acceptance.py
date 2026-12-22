@@ -496,7 +496,9 @@ async def t8_cancel(s: Suite):
     st = s.start_stack()
     task = s.task_container()
     try:
-        rl, o, t0, t1 = await s.run_task(st, task, "[[P5:cancel]] Long task.", cancel_after=5)
+        # Leave enough startup margin for Hermes to receive the first scripted turn
+        # and enter the deliberately delayed second model response before PLE sends cancel.
+        rl, o, t0, t1 = await s.run_task(st, task, "[[P5:cancel]] Long task.", cancel_after=30)
         serve_after, tmp_after = await wait_idle(st, 3)
         task_after = procs(task)
         s.save("t8-cancel", st, o, {"serve_procs": serve_after, "task_procs": task_after,

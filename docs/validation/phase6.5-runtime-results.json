@@ -1,14 +1,45 @@
 {
   "format": "hermes-ple-phase6.5-runtime-acceptance-v1",
-  "status": "BLOCKED_HOSTED_RUN_FAILED",
+  "status": "HOSTED_RUNTIME_T8B_RETEST_REQUIRED",
   "accepted": false,
   "hosted_workflow_runs": [
+    {
+      "run_id": 51121827650,
+      "head_sha": "8dd08d22443e6d5a2b1bc93bd15436dd17a9305f",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51121827650",
+      "conclusion": "failure",
+      "completed_pre_runtime_steps": [
+        "kit-validate",
+        "kit-build with submission install",
+        "kit-check"
+      ],
+      "runtime_runner": "completed; nonzero because accepted=false",
+      "required_result_ids_missing": [],
+      "only_non_pass_result": {
+        "id": "t8b",
+        "status": "FAIL",
+        "observed": {
+          "elapsed_s": 8.5,
+          "final_message": "(stopped: time is up)",
+          "done_after_cancel": true,
+          "cancelled_model_stream_closed": false,
+          "has_partial_answer": false,
+          "no_late_model_calls": true
+        },
+        "interpretation": "Five-second cancel trigger likely expired before delayed second model response began; retest at 30 seconds."
+      },
+      "artifact_id": null
+    },
     {
       "run_id": 51119630715,
       "head_sha": "4e6f5966ec2cfcbe8f974d1948a270731a78c2e0",
       "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51119630715",
       "conclusion": "failure",
-      "completed_pre_runtime_steps": ["kit-validate", "kit-build with submission install", "kit-check"],
+      "completed_pre_runtime_steps": [
+        "kit-validate",
+        "kit-build with submission install",
+        "kit-check"
+      ],
       "failure_phase": "t1-t10-runtime",
       "failure_reason": "The runtime runner completed and returned nonzero; individual result summary was not surfaced by this run. Diagnostic summary added for rerun.",
       "artifact_id": null
@@ -38,7 +69,13 @@
       "head_sha": "6d670e1451e1ccea32b129b8f3645df80b0fc11d",
       "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51118142007",
       "conclusion": "failure",
-      "observed_completed_steps": ["pinned PLE checkout", "pinned Hermes checkout", "Python 3.14 setup", "uv setup", "Docker availability and task base pull"],
+      "observed_completed_steps": [
+        "pinned PLE checkout",
+        "pinned Hermes checkout",
+        "Python 3.14 setup",
+        "uv setup",
+        "Docker availability and task base pull"
+      ],
       "failed_step": "Run exact install, official checks, and t1-t10 deterministic runtime suite",
       "failure_phase": null,
       "failure_reason": "Not established: GitHub Actions log and artifact downloads returned EOF in this environment; a diagnostic rerun is required.",
@@ -64,7 +101,7 @@
       "commit": "40357c967e22240509792623c54ffd4a61e044d3"
     }
   },
-  "reason": "Local runtime remains unavailable (no Docker Engine or uv; Python 3.11.2). The first hosted workflow prepared Python 3.14, uv, Docker, and pinned checkouts, but its main acceptance step failed; the failure phase is unknown because logs/artifact downloads returned EOF. No runtime acceptance evidence is established.",
+  "reason": "Hosted install/build and official checks completed, and the scripted runtime suite ran. The runner summary reported required IDs present, with t8b the sole failing result: five-second cancellation fired before evidence of the delayed model-stream cancellation. The t8b trigger is lengthened to 30 seconds; a successful rerun and evidence review are still required.",
   "production_install": {
     "attempted": false,
     "install_command_modified": false,
@@ -75,26 +112,68 @@
     "log": null
   },
   "readiness": {
-    "kit_validate": "Previous Phase 6 structural validation passed; Phase 6.5 command not executed locally.",
-    "kit_check": "NOT ESTABLISHED: hosted run 51118142007 failed in the combined install/check/runtime step; logs unavailable for diagnosis.",
+    "kit_validate": "PASS in hosted run 51121827650 (runner advanced to build).",
+    "kit_check": "PASS in hosted run 51121827650 (runner advanced to t1-t10).",
     "real_model_proxy": "NOT RUN; no credentials requested or fabricated."
   },
   "first_model_request": null,
   "runtime_tests": [
-    {"id": "t1", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t2", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t3", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t4", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t5", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t6", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t7", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t8a", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t8a-usage", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t8b", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t8c", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t9", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t10", "status": "BLOCKED_NOT_RUN"},
-    {"id": "t10-teardown", "status": "BLOCKED_NOT_RUN"}
+    {
+      "id": "t1",
+      "status": "PASS"
+    },
+    {
+      "id": "t2",
+      "status": "PASS"
+    },
+    {
+      "id": "t3",
+      "status": "PASS"
+    },
+    {
+      "id": "t4",
+      "status": "PASS"
+    },
+    {
+      "id": "t5",
+      "status": "PASS"
+    },
+    {
+      "id": "t6",
+      "status": "PASS"
+    },
+    {
+      "id": "t7",
+      "status": "PASS"
+    },
+    {
+      "id": "t8a",
+      "status": "PASS"
+    },
+    {
+      "id": "t8a-usage",
+      "status": "PASS"
+    },
+    {
+      "id": "t8b",
+      "status": "FAIL_RETEST_REQUIRED"
+    },
+    {
+      "id": "t8c",
+      "status": "PASS"
+    },
+    {
+      "id": "t9",
+      "status": "PASS"
+    },
+    {
+      "id": "t10",
+      "status": "PASS"
+    },
+    {
+      "id": "t10-teardown",
+      "status": "PASS"
+    }
   ],
   "model_evidence": {
     "endpoint": "Phase 5 deterministic Anthropic-compatible fake model configured by the hosted workflow",
@@ -111,15 +190,15 @@
   "workflow": ".github/workflows/runtime-acceptance.yml",
   "diagnostic_rerun_needed": true,
   "reproduction_command": "scripts/run-runtime-acceptance.sh",
-  "acceptance_criteria_met": [],
+  "acceptance_criteria_met": [
+    "Exact pinned install/build command completed in hosted run 51121827650",
+    "Hosted kit validate completed",
+    "Hosted kit check completed",
+    "All required runtime result IDs were present; all except t8b reported PASS"
+  ],
   "acceptance_criteria_blocked": [
-    "Exact production install with uv sync --locked under Python 3.14",
-    "Hermes first request to deterministic endpoint",
-    "PLE task container shell and filesystem operations",
-    "MCP discovery/invocation",
-    "t1-t10 runtime suite",
-    "kit check",
-    "deadline/cancellation and detached gateway cleanup",
-    "process identity verification before and after PLE container teardown"
+    "Passing t8b retest with delayed model-stream closure and partial text",
+    "Review of hosted installation/model/process artifacts; download endpoint unavailable in this environment",
+    "Final acceptance decision"
   ]
 }
