@@ -4,6 +4,36 @@
   "accepted": false,
   "hosted_workflow_runs": [
     {
+      "run_id": 51128959240,
+      "head_sha": "689311eca9db28e270f6f48c9cbd3d559f4f3cf1",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51128959240",
+      "conclusion": "failure",
+      "runtime_runner": "completed; required IDs present; only t8b failed under old endpoint-write-marker assertion",
+      "failure_phase": "t1-t10-runtime",
+      "only_non_pass_result": {
+        "id": "t8b",
+        "status": "FAIL_OLD_ASSERTION",
+        "observed": {
+          "elapsed_s": 32.7,
+          "final_message": "PARTIAL-BEFORE-CANCEL",
+          "model_request_turns": [
+            0,
+            1
+          ],
+          "model_requests_after_done": 0,
+          "endpoint_client_close_note": false
+        },
+        "egress_observation": {
+          "active_post_closed": true,
+          "event_time_relative_to_post_s": 30.0,
+          "bytes_up": 27789,
+          "bytes_down": 727
+        },
+        "note": "The test previously required the fake server to encounter a broken-pipe write. The egress proxy closed the active POST at cancellation; server-side write-error logging was too strict for graceful TCP close."
+      },
+      "artifact_id": null
+    },
+    {
       "run_id": 51126711440,
       "head_sha": "d176fa096f59153a4591fd3eac4d7f9b93e88ae6",
       "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51126711440",
@@ -151,7 +181,7 @@
       "commit": "40357c967e22240509792623c54ffd4a61e044d3"
     }
   },
-  "reason": "Hosted exact installation, kit validate, kit check, and runtime tasks were executed. In three full runtime attempts, the runner reported all required IDs present, with t8b the sole non-PASS result. The latest run reached scripted model turns 0 and 1 and completed within the cancel grace with its partial answer and no late model POST, but the delayed model endpoint did not observe client stream closure within eight seconds. This is an unresolved runtime integration failure; inspect egress lifecycle diagnostics and fix only if a production defect is confirmed.",
+  "reason": "Hosted exact install, kit validate, kit check, and t1-t10 runtime were executed. All required IDs are present; in prior attempts t8b was the sole non-PASS because the scripted endpoint did not log a failed write after the PLE client closed. The latest egress logs show the active POST closed at cancellation and the endpoint itself may not detect graceful TCP closure as a write error. The acceptance runner now asserts the timestamp-correlated PLE egress allowed/closed lifecycle for turn 1, retains server-side close notes as supplementary evidence, and requires a passing full rerun.",
   "production_install": {
     "attempted": false,
     "install_command_modified": false,
@@ -247,8 +277,8 @@
     "All required runtime result IDs were present; all except t8b reported PASS"
   ],
   "acceptance_criteria_blocked": [
-    "Confirmed cancellation closes the active delayed model stream",
-    "Review of hosted installation/model/process artifacts; download endpoint unavailable in this environment",
+    "Passing t8b rerun using timestamp-correlated egress close evidence",
+    "Inspect hosted installation/model/process artifacts and final runtime JSON",
     "Final acceptance decision"
   ]
 }

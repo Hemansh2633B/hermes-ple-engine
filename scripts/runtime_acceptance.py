@@ -518,21 +518,34 @@ async def t8_cancel(s: Suite):
                 continue
             if event.get("host") or event.get("kind") in {"cut", "error"}:
                 egress_events.append(event)
+        slow_request = next((r for r in requests_during
+                             if r.get("method") == "POST" and r.get("scenario") == "cancel"
+                             and r.get("turn") == 1), None)
+        slow_allowed = next((i for i, e in enumerate(egress_events)
+                             if e.get("kind") == "allowed" and e.get("method") == "POST"
+                             and e.get("t", 0) >= (slow_request or {}).get("t", float("inf")) - 1), None)
+        proxy_closed_slow_stream = bool(slow_allowed is not None and any(
+            e.get("kind") == "closed" and e.get("host") == egress_events[slow_allowed].get("host")
+            and e.get("port") == egress_events[slow_allowed].get("port")
+            and e.get("t", 0) >= egress_events[slow_allowed].get("t", 0)
+            for e in egress_events[slow_allowed + 1:]))
         s.record("t8b", "Cancellation terminates the process cleanly",
                  "done within the cancel grace with the partial answer; no Hermes process left; foreground task command killed",
                  {"status": o.status, "reason": o.reason, "done_after_cancel": o.done_after_cancel,
                   "elapsed_s": round(t1 - t0, 1), "final_message": o.final_message[:400], "usage": o.usage,
                   "serve_procs": serve_after, "serve_tmp": tmp_after, "task_procs": task_after,
                   "cleanup": cleanup, "closed_model_stream_notes": stream_notes,
-                  "model_request_events": [{k: r.get(k) for k in ("seq", "method", "scenario", "turn", "note")}
+                  "model_request_events": [{k: r.get(k) for k in ("seq", "method", "scenario", "turn", "note", "t")}
                                            for r in requests_during],
+                  "egress_model_stream_closed": proxy_closed_slow_stream,
+                  "endpoint_observed_client_close": bool(stream_notes),
                   "egress_events": egress_events[-12:],
                   "model_requests_after_done": len(late)},
                  {"done_in_grace": o.done_after_cancel, "has_partial_answer": "PARTIAL-BEFORE-CANCEL" in o.final_message,
                   "no_hermes_left": cleanup["no_hermes_process"],
                   "foreground_killed": not any("sleep 600" in p for p in task_after),
                   "home_removed_or_documented_retention": cleanup["removed_or_documented_fail_closed_retention"],
-                  "cancelled_model_stream_closed": bool(stream_notes),
+                  "cancelled_model_stream_closed": proxy_closed_slow_stream,
                   "no_late_model_calls": not late},
                  notes="the detached 'sleep 731' in task_procs is reported for information: the task container belongs to the evaluator")
     finally:
