@@ -4,6 +4,16 @@
   "accepted": false,
   "hosted_workflow_runs": [
     {
+      "run_id": 51119394939,
+      "head_sha": "c8d48f2b4bcbe34a6172803af955fb948517af19",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51119394939",
+      "conclusion": "failure",
+      "failed_step": "Run exact install, official checks, and t1-t10 deterministic runtime suite",
+      "failure_phase": "kit-validate",
+      "failure_reason": "The harness invoked python -m kit without adding the PLE checkout source to PYTHONPATH; uv had created the PLE dependency environment but the module was not importable. Fix applied by explicitly exporting the pinned PLE source path.",
+      "artifact_id": null
+    },
+    {
       "run_id": 51119123095,
       "head_sha": "97020293329761b52a71a6f2986d3a59a04cc4c3",
       "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51119123095",

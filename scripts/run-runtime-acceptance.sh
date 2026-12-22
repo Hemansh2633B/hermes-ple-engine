@@ -95,6 +95,9 @@ else:
 PY
 
 export PLE_BENCHMARK HERMES_PIN PLE_SUBMISSION="$ROOT"
+# `uv run --project` selects the PLE dependency environment but doesn't install
+# its source tree as a package; add it explicitly so `python -m kit` resolves.
+export PYTHONPATH="$PLE_BENCHMARK${PYTHONPATH:+:$PYTHONPATH}"
 export MODEL_PROXY_URL MODEL_PROXY_KEY
 
 # Run the official kit against the exact source tree. The build follows the
