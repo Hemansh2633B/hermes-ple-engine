@@ -21,11 +21,17 @@ reached through the local relay.
 
 from __future__ import annotations
 
+import asyncio
+import contextlib
 import json
+import math
 import os
 import pathlib
 import shutil
+import signal
+import sys
 import tempfile
+import time
 from typing import Any
 
 import taskbridge
@@ -112,21 +118,32 @@ def reasoning_effort() -> str:
   )
 
 
-def run_budget(left: float) -> int:
-  """Computes the time budget in seconds passed to Hermes.
+def run_budget(left: float | None) -> int | None:
+  """Computes Hermes's positive wall-clock budget for a finite task.
 
-  Hermes emits a wrap-up notice at 80% of `--run-budget`. Dividing the desired
-  wrap-up time by 0.8 triggers that notice `BUDGET_MARGIN_SEC` (or 40% of
-  remaining time on short tasks) before the deadline, ahead of `run_process`
-  stopping Hermes at `STOP_BEFORE_SEC`.
+  Hermes injects its wrap-up notice after 80% of `agent.run_budget_seconds`.
+  The existing timing policy reserves `BUDGET_MARGIN_SEC` (or 40% of a short
+  task) for that notice, ahead of `taskbridge.run_process` stopping the process
+  `STOP_BEFORE_SEC` before the task deadline. A task without a deadline leaves
+  Hermes's budget disabled.
 
   Args:
-    left: Remaining task time in seconds.
+    left: Remaining task time in seconds, or `None` when there is no limit.
 
   Returns:
-    The time budget in seconds (at least 1).
+    A positive integer budget, or `None` when there is no deadline.
   """
-  wrap_up = taskbridge.time_share(left, BUDGET_MARGIN_SEC, fraction=0.4)
+  if left is None or isinstance(left, bool) or not isinstance(left, (int, float)):
+    return None
+  try:
+    remaining = float(left)
+  except (OverflowError, TypeError, ValueError):
+    return None
+  if not math.isfinite(remaining):
+    return None
+  wrap_up = taskbridge.time_share(remaining, BUDGET_MARGIN_SEC, fraction=0.4)
+  if wrap_up is None:
+    return None
   return max(1, int(wrap_up / 0.8))
 
 
@@ -192,10 +209,31 @@ def summary_route() -> dict[str, Any]:
   return route
 
 
+def _hermes_argv(query: pathlib.Path, provider: str, model_name: str) -> list[str]:
+  """Builds the v1.0.8 one-shot command; run budget is config-only on this path."""
+  return [
+      HERMES,
+      "--yolo",
+      "chat",
+      "--query-file",
+      str(query),
+      "--format",
+      "stream-json",
+      "--model",
+      model_name,
+      "--provider",
+      provider,
+      "--ignore-rules",
+      "--source",
+      "tool",
+  ]
+
+
 def hermes_config(
     session: taskbridge.Session,
     relay: taskbridge.Relay,
     model: dict[str, Any],
+    run_budget_seconds: int | None = None,
 ) -> dict[str, Any]:
   """Builds the Hermes `config.yaml` dictionary for a task session.
 
@@ -203,18 +241,22 @@ def hermes_config(
     session: The active task session.
     relay: The local HTTP relay for the task container.
     model: Model configuration entries from `model_provider`.
+    run_budget_seconds: Optional positive per-run budget; `None` disables it.
 
   Returns:
     The configuration dictionary to serialize as `config.yaml`.
   """
+  agent = {
+      "max_turns": MAX_TURNS,
+      "disabled_toolsets": DISABLED_TOOLSETS,
+      "reasoning_effort": reasoning_effort(),
+  }
+  if type(run_budget_seconds) is int and run_budget_seconds > 0:
+    agent["run_budget_seconds"] = run_budget_seconds
   return {
       **model,
       "toolsets": ["hermes-cli"],
-      "agent": {
-          "max_turns": MAX_TURNS,
-          "disabled_toolsets": DISABLED_TOOLSETS,
-          "reasoning_effort": reasoning_effort(),
-      },
+      "agent": agent,
       "memory": {"memory_enabled": False, "user_profile_enabled": False},
       "compression": {"enabled": True, "threshold": 0.85},
       "terminal": {"backend": "task", "cwd": session.workdir, "timeout": 180},
@@ -284,26 +326,24 @@ async def solve(session: taskbridge.Session) -> str:
   Returns:
     The final message produced by Hermes.
   """
-  with tempfile.TemporaryDirectory(
-      prefix="hermes-", ignore_cleanup_errors=True
-  ) as scratch:
-    home = pathlib.Path(scratch)
+  home = pathlib.Path(tempfile.mkdtemp(prefix="hermes-"))
+  try:
     shutil.copytree(HERE / "task_env", home / "plugins" / "task_env")
-    # hermes saves long command output to a local file and points the model at
-    # it, but the model's file tools read the task container. A file at that
-    # directory's path turns this off.
+    # Hermes otherwise spills large terminal output under its own home, while
+    # its file tools read the task container. This sentinel disables that spill.
     (home / "cache").mkdir()
     (home / "cache" / "terminal-output").touch()
     query = home / "task.md"
     query.write_text(session.instruction)
     provider, model, model_env = model_provider()
+    # Set the v1.0.8 gateway's config budget. The gateway-based one-shot rejects
+    # --run-budget even though the legacy parser still advertises that flag.
+    budget = run_budget(session.time_left())
     async with taskbridge.Relay(session) as relay:
-      # written as JSON, which is valid YAML, so serve.py does not need PyYAML
       (home / "config.yaml").write_text(
-          json.dumps(hermes_config(session, relay, model), indent=2)
+          json.dumps(hermes_config(session, relay, model, budget), indent=2)
       )
-      # hermes would pick up OPENAI_* on its own; it gets the key only under the
-      # names its config reads (ANTHROPIC_API_KEY, OPENAI_KEY_ENV in model_env)
+      # Hermes gets credentials only under the names its provider config reads.
       env = {
           k: v
           for k, v in relay.env().items()
@@ -320,28 +360,9 @@ async def solve(session: taskbridge.Session) -> str:
           NO_COLOR="1",
           TERM="dumb",
       )
-      argv = [
-          HERMES,
-          "--yolo",
-          "chat",
-          "--query-file",
-          str(query),
-          "--format",
-          "stream-json",
-          "--model",
-          os.environ["MODEL_NAME"],
-          "--provider",
-          provider,
-          "--ignore-rules",
-          "--source",
-          "tool",
-      ]
-      left = session.time_left()
-      if left is not None:
-        argv += ["--run-budget", str(run_budget(left))]
       events = Events(session)
       done = await taskbridge.run_process(
-          argv,
+          _hermes_argv(query, provider, os.environ["MODEL_NAME"]),
           session,
           env=env,
           cwd=str(home),
@@ -349,22 +370,202 @@ async def solve(session: taskbridge.Session) -> str:
           stop_before_sec=STOP_BEFORE_SEC,
           log_prefix="hermes: ",
       )
-  tokens = events.result.get("tokens")
-  if isinstance(tokens, dict) and tokens:
-    n = {k: v for k, v in tokens.items() if isinstance(v, int)}
-    # input_tokens counts cached prompt tokens too
-    read = n.get("cache_read", 0)
-    await session.usage(
-        os.environ["MODEL_NAME"],
-        cache_read_tokens=read,
-        output_tokens=n.get("output", 0),
-        input_tokens=n.get("input", 0) + read + n.get("cache_write", 0),
-    )
+  finally:
+    # Hermes v1.0.8's gateway auto-starts in its own session, outside the
+    # client's process group. Stop only the gateway whose PID record proves it
+    # owns this unique per-task home before removing that home.
+    cleanup = asyncio.create_task(_stop_task_gateway(home))
+    safe_to_remove, interrupted = await _await_cleanup(cleanup)
+    if safe_to_remove:
+      with contextlib.suppress(OSError):
+        shutil.rmtree(home)
+    else:
+      print("hermes: task gateway cleanup could not verify process ownership or exit; "
+            "retaining its home", file=sys.stderr, flush=True)
+    if interrupted:
+      raise asyncio.CancelledError
+  usage = _usage_from_result(events.result.get("tokens"))
+  if usage:
+    await session.usage(os.environ["MODEL_NAME"], **usage)
   return (
       events.answer
       or session.final_message
       or f"hermes exited with code {done.code} without a final answer."
   )
+
+
+def _usage_count(tokens: dict[str, Any], key: str) -> int | None:
+  """A protocol-safe token count; never coerce booleans, strings, floats or negatives."""
+  value = tokens.get(key)
+  return value if type(value) is int and 0 <= value <= 2**53 - 1 else None
+
+
+def _usage_from_result(tokens: Any) -> dict[str, int]:
+  """Builds PLE usage kwargs from verified v1.0.8 result fields.
+
+  Hermes's `input` is already the total prompt count, including cache read and
+  write tokens. The PLE protocol accepts total input, output, and cache reads;
+  cache writes are already included in total input and have no separate field.
+  Missing or malformed fields are omitted, and an all-zero/missing result does
+  not create a usage note for a model call that cannot be substantiated.
+  """
+  if not isinstance(tokens, dict):
+    return {}
+  mapped = {
+      "input_tokens": _usage_count(tokens, "input"),
+      "output_tokens": _usage_count(tokens, "output"),
+      "cache_read_tokens": _usage_count(tokens, "cache_read"),
+  }
+  if not any(value is not None and value > 0 for value in mapped.values()):
+    return {}
+  return {key: value for key, value in mapped.items() if value is not None}
+
+
+def _proc_start_ticks(pid: int) -> int | None:
+  """Linux process start-time fingerprint (the same field Hermes stores in gateway.pid)."""
+  try:
+    stat = pathlib.Path(f"/proc/{pid}/stat").read_text()
+    rest = stat[stat.rfind(")") + 2 :].split()  # field 3 begins at index 0
+    return int(rest[19])  # field 22: starttime
+  except (OSError, ValueError, IndexError):
+    return None
+
+
+def _proc_is_zombie(pid: int) -> bool:
+  """A zombie cannot execute or retain files, even before its parent reaps it."""
+  try:
+    stat = pathlib.Path(f"/proc/{pid}/stat").read_text()
+    return stat[stat.rfind(")") + 2 :].split()[0] == "Z"
+  except (OSError, IndexError):
+    return False
+
+
+def _gateway_record(home: pathlib.Path) -> tuple[int, int] | None:
+  """Read a well-formed PID/start-time pair whose recorded home is this task home."""
+  try:
+    record = json.loads((home / "gateway.pid").read_text(encoding="utf-8"))
+    pid, recorded_start = record.get("pid"), record.get("start_time")
+    record_home = pathlib.Path(record.get("hermes_home", "")).resolve()
+    if (type(pid) is int and pid > 1 and type(recorded_start) is int
+        and record_home == home.resolve()):
+      return pid, recorded_start
+  except (OSError, ValueError, TypeError):
+    pass
+  return None
+
+
+def _proc_is_task_gateway(home: pathlib.Path, identity: tuple[int, int]) -> bool:
+  """Validate PID incarnation, detached process group, and Hermes gateway command."""
+  pid, start = identity
+  try:
+    if _proc_start_ticks(pid) != start or os.getpgid(pid) != pid:
+      return False
+    argv = pathlib.Path(f"/proc/{pid}/cmdline").read_bytes().split(b"\0")
+    args = [part.decode("utf-8", "replace") for part in argv if part]
+    return ("gateway" in args and "run" in args
+            and any("hermes" in part.lower() for part in args))
+  except (OSError, ProcessLookupError, PermissionError):
+    return False
+
+
+def _task_gateway_identity(home: pathlib.Path) -> tuple[int, int] | None:
+  """Return (pid, start ticks) only for a gateway provably owned by this task home."""
+  identity = _gateway_record(home)
+  return identity if identity and _proc_is_task_gateway(home, identity) else None
+
+
+def _same_task_gateway(home: pathlib.Path, identity: tuple[int, int]) -> bool:
+  """Revalidate PID incarnation and command identity before every process-group signal."""
+  return _proc_is_task_gateway(home, identity)
+
+
+def _recorded_gateway_gone(pid: int, start: int) -> bool:
+  """True only when the recorded PID is absent, zombie, or now has another incarnation."""
+  if _proc_is_zombie(pid):
+    return True
+  live_start = _proc_start_ticks(pid)
+  if live_start is not None:
+    return live_start != start
+  # Failure to inspect /proc is not proof of exit. Probe liveness and fail
+  # closed on permission or other inspection errors.
+  try:
+    os.kill(pid, 0)
+  except ProcessLookupError:
+    return True
+  except OSError:
+    return False
+  return False
+
+
+async def _wait_task_gateway_exit(home: pathlib.Path, identity: tuple[int, int], seconds: float) -> bool:
+  """Wait only for the recorded process incarnation to disappear, not a cmdline mismatch."""
+  pid, start = identity
+  deadline = time.monotonic() + seconds
+  while time.monotonic() < deadline:
+    if _recorded_gateway_gone(pid, start):
+      return True
+    if not _same_task_gateway(home, identity):
+      return False  # still-live but unrecognized: ownership is ambiguous
+    await asyncio.sleep(0.05)
+  return _recorded_gateway_gone(pid, start)
+
+
+async def _stop_task_gateway(home: pathlib.Path) -> bool:
+  """Stop and reap the detached Hermes gateway for this task, never a shared owner.
+
+  The gateway has a unique HERMES_HOME per PLE task and writes its PID,
+  start-time fingerprint, command, and canonical home to gateway.pid. Require
+  that identity plus its own process group before signaling. A malformed or
+  unverifiable record fails closed so the home is retained rather than deleted
+  while a process may still depend on it.
+  """
+  pid_file = home / "gateway.pid"
+  if not pid_file.exists():
+    # A cancellation during gateway startup can race the first PID-file write.
+    for _ in range(10):
+      await asyncio.sleep(0.05)
+      if pid_file.exists():
+        break
+    else:
+      # No PID record after the bounded startup grace is ambiguous: a slow
+      # detached gateway may still be starting. Fail closed and keep its home.
+      return False
+  record = _gateway_record(home)
+  if record is None:
+    return False
+  pid, start = record
+  live_start = _proc_start_ticks(pid)
+  if live_start is None:
+    return _recorded_gateway_gone(pid, start)
+  if live_start != start:
+    return True  # PID-reused: never signal the process now using that PID
+  identity = _task_gateway_identity(home)
+  if identity is None:
+    return False
+  try:
+    os.killpg(pid, signal.SIGTERM)
+  except ProcessLookupError:
+    return True
+  if await _wait_task_gateway_exit(home, identity, 1.5):
+    return True
+  if _same_task_gateway(home, identity):
+    with contextlib.suppress(ProcessLookupError):
+      os.killpg(pid, signal.SIGKILL)
+  return await _wait_task_gateway_exit(home, identity, 2.0)
+
+
+async def _await_cleanup(task: asyncio.Task) -> tuple[bool, bool]:
+  """Finish a bounded cleanup task even if the serving task is cancelled again."""
+  interrupted = False
+  while not task.done():
+    try:
+      await asyncio.shield(task)
+    except asyncio.CancelledError:
+      interrupted = True
+  try:
+    return bool(task.result()), interrupted
+  except BaseException:
+    return False, interrupted
 
 
 if __name__ == "__main__":
