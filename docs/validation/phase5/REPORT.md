@@ -12,7 +12,7 @@ That diagnostic confirmed a **token-accounting defect**: the adapter adds cached
 
 Stage 4 produced no task results or score. The dataset could not be downloaded, and no real model endpoint was accessible. Therefore Stage 5 cannot responsibly provide scored-task failure classes or rank model/task bottlenecks. The observed engineering blockers are listed instead.
 
-**No production adapter code was changed in this validation.** This report and its reproducibility/evidence files are the only additions in this branch.
+**No production adapter code was changed in this validation.** This report, its reproducibility/evidence files, and the CI workflow are non-production additions in this branch. The hosted CI workflow now runs the full mocked unit suite on Python 3.11 and 3.14, compiles the Python sources, and runs `kit validate` against the pinned PLE benchmark revision. The latest hosted run (GitHub Actions run `51109279362`) passed all three jobs.
 
 ## Stage results
 

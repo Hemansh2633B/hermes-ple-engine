@@ -11,6 +11,8 @@ Start with [`REPORT.md`](REPORT.md). It records scope, outcomes, confirmed defec
 
 The utilities retain sandbox assumptions such as `/home/user/p5/build`, `/home/user/ple-benchmark`, Docker, and a proxy CA. They are preserved for auditability, not advertised as turnkey general-purpose scripts. The D1 driver variant is explicitly diagnostic and does not represent the submitted adapter.
 
+The repository CI workflow at `.github/workflows/ci.yml` runs Python compilation and all unit tests on Python 3.11 and 3.14, plus `kit validate` against the pinned PLE benchmark revision. It does not run `kit check` or the full model-backed evaluation: those require Docker/model infrastructure, and the adapter currently has the documented D1 blocker. Hosted run `51109279362` passed all three jobs.
+
 ## Evidence map
 
 | Evidence | File(s) |
