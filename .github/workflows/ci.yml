@@ -47,12 +47,13 @@ jobs:
           repository: google-research/ple
           ref: 40357c967e22240509792623c54ffd4a61e044d3
           path: ple-benchmark
-      - name: Set up uv
-        uses: astral-sh/setup-uv@v5
+      - name: Set up Python
+        uses: actions/setup-python@v5
         with:
-          enable-cache: true
-          cache-dependency-glob: ple-benchmark/uv.lock
-      - name: Install pinned PLE kit dependencies
-        run: uv sync --locked --directory ple-benchmark
+          python-version: '3.11'
+      - name: Install PLE kit runtime dependencies
+        run: python -m pip install PyYAML==6.0.5 websockets==15.0.1 python-dotenv==1.2.4 'huggingface-hub>=1.31,<2'
       - name: Validate submission metadata
-        run: uv run --directory ple-benchmark python -m kit validate "$GITHUB_WORKSPACE"
+        env:
+          PYTHONPATH: ${{ github.workspace }}/ple-benchmark
+        run: python -m kit validate "$GITHUB_WORKSPACE"
