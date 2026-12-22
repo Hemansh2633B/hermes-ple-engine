@@ -1,0 +1,360 @@
+{
+  "format": "hermes-ple-phase6.5-runtime-acceptance-v1",
+  "status": "ACCEPTED_SCRIPTED_RUNTIME_EVALUATION_PREFLIGHT_BLOCKED",
+  "accepted": true,
+  "hosted_workflow_runs": [
+    {
+      "run_id": 51131576567,
+      "head_sha": "b1295250ec1c609f00ab06be7126d1b54a6f44f8",
+      "event": "pull_request",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51131576567",
+      "conclusion": "success",
+      "all_job_steps_passed": true,
+      "runtime_summary_accepted": true,
+      "artifact_id": 17580090649,
+      "artifact_size_bytes": 745209,
+      "artifact_sha256": "8f2cc4b4f3eb419580057c4d49946935611a26f900cb5f4f8c325f0742d33545"
+    },
+    {
+      "run_id": 51131560281,
+      "head_sha": "b1295250ec1c609f00ab06be7126d1b54a6f44f8",
+      "event": "workflow_dispatch",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51131560281",
+      "conclusion": "success",
+      "all_job_steps_passed": true,
+      "runtime_summary_accepted": true,
+      "artifact_id": 17579636122,
+      "artifact_size_bytes": 736899,
+      "artifact_sha256": "2d62aa5fb074800bf00734ff0ace7d1a98a59edccd053951bc0454cdb676d744"
+    },
+    {
+      "run_id": 51128959240,
+      "head_sha": "689311eca9db28e270f6f48c9cbd3d559f4f3cf1",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51128959240",
+      "conclusion": "failure",
+      "runtime_runner": "completed; required IDs present; only t8b failed under old endpoint-write-marker assertion",
+      "failure_phase": "t1-t10-runtime",
+      "only_non_pass_result": {
+        "id": "t8b",
+        "status": "FAIL_OLD_ASSERTION",
+        "observed": {
+          "elapsed_s": 32.7,
+          "final_message": "PARTIAL-BEFORE-CANCEL",
+          "model_request_turns": [
+            0,
+            1
+          ],
+          "model_requests_after_done": 0,
+          "endpoint_client_close_note": false
+        },
+        "egress_observation": {
+          "active_post_closed": true,
+          "event_time_relative_to_post_s": 30.0,
+          "bytes_up": 27789,
+          "bytes_down": 727
+        },
+        "note": "The test previously required the fake server to encounter a broken-pipe write. The egress proxy closed the active POST at cancellation; server-side write-error logging was too strict for graceful TCP close."
+      },
+      "artifact_id": null
+    },
+    {
+      "run_id": 51126711440,
+      "head_sha": "d176fa096f59153a4591fd3eac4d7f9b93e88ae6",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51126711440",
+      "conclusion": "failure",
+      "runtime_runner": "completed; required IDs present; only t8b failed",
+      "failure_phase": "t1-t10-runtime",
+      "only_non_pass_result": {
+        "id": "t8b",
+        "status": "FAIL",
+        "observed": {
+          "elapsed_s": 32.5,
+          "final_message": "PARTIAL-BEFORE-CANCEL",
+          "done_after_cancel": true,
+          "cancelled_model_stream_closed": false,
+          "has_partial_answer": true,
+          "model_requests_after_done": 0,
+          "model_request_turns": [
+            0,
+            1
+          ]
+        },
+        "test_observation_window_seconds": 8,
+        "interpretation": "The delayed second model request was reached, but the fake endpoint did not observe client stream closure; no production adapter change is made."
+      },
+      "artifact_id": null
+    },
+    {
+      "run_id": 51124382793,
+      "head_sha": "8c1eaad147403ac4ae6181f3fef6cb2331787cbc",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51124382793",
+      "conclusion": "failure",
+      "runtime_runner": "completed; required IDs present; only t8b failed",
+      "failure_phase": "t1-t10-runtime",
+      "only_non_pass_result": {
+        "id": "t8b",
+        "status": "FAIL",
+        "observed": {
+          "elapsed_s": 32.5,
+          "final_message": "PARTIAL-BEFORE-CANCEL",
+          "done_after_cancel": true,
+          "cancelled_model_stream_closed": false,
+          "has_partial_answer": true,
+          "model_requests_after_done": 0
+        },
+        "test_observation_window_seconds": 3,
+        "next_change": "Extend post-cancel observation beyond the deterministic endpoint 5-second keepalive interval; capture request scenario/turn events."
+      },
+      "artifact_id": null
+    },
+    {
+      "run_id": 51121827650,
+      "head_sha": "8dd08d22443e6d5a2b1bc93bd15436dd17a9305f",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51121827650",
+      "conclusion": "failure",
+      "completed_pre_runtime_steps": [
+        "kit-validate",
+        "kit-build with submission install",
+        "kit-check"
+      ],
+      "runtime_runner": "completed; nonzero because accepted=false",
+      "required_result_ids_missing": [],
+      "only_non_pass_result": {
+        "id": "t8b",
+        "status": "FAIL",
+        "observed": {
+          "elapsed_s": 8.5,
+          "final_message": "(stopped: time is up)",
+          "done_after_cancel": true,
+          "cancelled_model_stream_closed": false,
+          "has_partial_answer": false,
+          "no_late_model_calls": true
+        },
+        "interpretation": "Five-second cancel trigger likely expired before delayed second model response began; retest at 30 seconds."
+      },
+      "artifact_id": null
+    },
+    {
+      "run_id": 51119630715,
+      "head_sha": "4e6f5966ec2cfcbe8f974d1948a270731a78c2e0",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51119630715",
+      "conclusion": "failure",
+      "completed_pre_runtime_steps": [
+        "kit-validate",
+        "kit-build with submission install",
+        "kit-check"
+      ],
+      "failure_phase": "t1-t10-runtime",
+      "failure_reason": "The runtime runner completed and returned nonzero; individual result summary was not surfaced by this run. Diagnostic summary added for rerun.",
+      "artifact_id": null
+    },
+    {
+      "run_id": 51119394939,
+      "head_sha": "c8d48f2b4bcbe34a6172803af955fb948517af19",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51119394939",
+      "conclusion": "failure",
+      "failed_step": "Run exact install, official checks, and t1-t10 deterministic runtime suite",
+      "failure_phase": "kit-validate",
+      "failure_reason": "The harness invoked python -m kit without adding the PLE checkout source to PYTHONPATH; uv had created the PLE dependency environment but the module was not importable. Fix applied by explicitly exporting the pinned PLE source path.",
+      "artifact_id": null
+    },
+    {
+      "run_id": 51119123095,
+      "head_sha": "97020293329761b52a71a6f2986d3a59a04cc4c3",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51119123095",
+      "conclusion": "failure",
+      "failed_step": "Run exact install, official checks, and t1-t10 deterministic runtime suite",
+      "failure_phase": "kit-validate",
+      "failure_reason": "The phase was observed from the runner annotation; the underlying command output is not available yet.",
+      "artifact_id": null
+    },
+    {
+      "run_id": 51118142007,
+      "head_sha": "6d670e1451e1ccea32b129b8f3645df80b0fc11d",
+      "url": "https://github.com/Hemansh2633B/hermes-ple-engine/actions/runs/51118142007",
+      "conclusion": "failure",
+      "observed_completed_steps": [
+        "pinned PLE checkout",
+        "pinned Hermes checkout",
+        "Python 3.14 setup",
+        "uv setup",
+        "Docker availability and task base pull"
+      ],
+      "failed_step": "Run exact install, official checks, and t1-t10 deterministic runtime suite",
+      "failure_phase": null,
+      "failure_reason": "Not established: GitHub Actions log and artifact downloads returned EOF in this environment; a diagnostic rerun is required.",
+      "artifact_id": 17572536997
+    }
+  ],
+  "environment": {
+    "repository_head": "32e18923afeebc5173dc9c58a0529372ba6f8a39",
+    "repository_branch": "arena/5b1db7a5-hermes-ple-engine",
+    "platform": "Linux x86_64; kernel 6.1.158+",
+    "python": "3.11.2",
+    "uv": null,
+    "docker_engine": null,
+    "git": "2.39.5",
+    "disk_free_at_inspection": "19 GiB",
+    "local_hermes_checkout": {
+      "path": "/tmp/hermes-pin",
+      "commit": "a6a705983d77be85fa50121eb5f7768f4f6c321d",
+      "verified": true
+    },
+    "local_ple_checkout": {
+      "path": "/tmp/ple-benchmark",
+      "commit": "40357c967e22240509792623c54ffd4a61e044d3"
+    },
+    "accepted_submission_head": "b1295250ec1c609f00ab06be7126d1b54a6f44f8",
+    "hosted_runtime": "Ubuntu 24.04; Python 3.14; Docker Engine; uv"
+  },
+  "reason": "Two hosted runs at the same submission commit completed every workflow step successfully. Their structured runtime summaries report accepted=true, the exact first scripted model request, and PASS for every required result ID. Official kit validate, exact locked build/install, kit check, t1-t10, and teardown passed. Raw action artifacts were uploaded but downloads from GitHub blob storage returned EOF in this sandbox; job/step statuses and emitted structured summaries were inspected. Real-model 29-task evaluation remains blocked by local runtime, model/judge, and dataset preflight requirements.",
+  "production_install": {
+    "attempted": true,
+    "install_command_modified": false,
+    "locked_resolution": "PASS: official kit build ran submission.yaml install with uv sync --locked --no-dev --extra anthropic --extra mcp --python 3.14",
+    "hermes_sha": "a6a705983d77be85fa50121eb5f7768f4f6c321d",
+    "hermes_executable_in_built_image": "PASS (t1)",
+    "source_hash_comparison": "PASS (t1 against exact pin; intended thinking patch accounted for)",
+    "thinking_patch_in_image": "PASS (production install/build completed and t1 passed)",
+    "plugin_loading": "PASS (runtime suite and kit check passed)",
+    "artifact": "GitHub Action artifacts 17579636122 and 17580090649; raw ZIP download unavailable in sandbox"
+  },
+  "readiness": {
+    "kit_validate": "PASS in both hosted runs 51131560281 and 51131576567",
+    "kit_check": "PASS in both hosted runs, using deterministic scripted endpoint",
+    "real_model_proxy": "NOT TESTED; intentionally no live credentials or real provider request",
+    "evaluation_preflight": "NOT READY: local Docker/uv/Harbor, model/judge proxy configuration, and Hugging Face dataset access/token are absent."
+  },
+  "first_model_request": {
+    "source": "workflow-emitted structured runtime summary",
+    "seq": 7,
+    "path": "/v1/messages",
+    "scenario": "smoke",
+    "turn": 0,
+    "model": "claude-opus-5-5",
+    "reply": {
+      "tools": [
+        [
+          "write_file",
+          {
+            "path": "/app/hello.txt",
+            "content": "HELLO\n"
+          }
+        ]
+      ],
+      "text": "",
+      "thinking": "Write the file with the file tool.",
+      "delay": 0.0
+    }
+  },
+  "runtime_tests": [
+    {
+      "id": "t1",
+      "status": "PASS"
+    },
+    {
+      "id": "t2",
+      "status": "PASS"
+    },
+    {
+      "id": "t3",
+      "status": "PASS"
+    },
+    {
+      "id": "t4",
+      "status": "PASS"
+    },
+    {
+      "id": "t5",
+      "status": "PASS"
+    },
+    {
+      "id": "t6",
+      "status": "PASS"
+    },
+    {
+      "id": "t7",
+      "status": "PASS"
+    },
+    {
+      "id": "t8a",
+      "status": "PASS"
+    },
+    {
+      "id": "t8a-usage",
+      "status": "PASS"
+    },
+    {
+      "id": "t8b",
+      "status": "PASS"
+    },
+    {
+      "id": "t8c",
+      "status": "PASS"
+    },
+    {
+      "id": "t9",
+      "status": "PASS"
+    },
+    {
+      "id": "t10",
+      "status": "PASS"
+    },
+    {
+      "id": "t10-teardown",
+      "status": "PASS"
+    }
+  ],
+  "model_evidence": {
+    "endpoint": "Phase 5 deterministic Anthropic-compatible fake model; scripted protocol evidence only",
+    "model_request_log": "Uploaded in artifacts 17579636122 and 17580090649 (raw contents could not be fetched in sandbox)",
+    "first_request_verified": true,
+    "authorization_redaction": "The fake endpoint records authorization/API-key values as symbolic redactions; disposable test key only."
+  },
+  "process_evidence": {
+    "serve_or_task_containers_started": true,
+    "process_samples": "PASS: uploaded timestamped per-test snapshots in the hosted artifacts",
+    "gateway_exit": "PASS for all runtime scenarios",
+    "home_cleanup": "PASS or explicit fail-closed retention documented per checks",
+    "container_teardown_observation": "PASS (t10-teardown)",
+    "artifact_access": "Uploaded but ZIP retrieval returned EOF from blob storage in this sandbox."
+  },
+  "workflow": ".github/workflows/runtime-acceptance.yml",
+  "diagnostic_rerun_needed": false,
+  "reproduction_command": "scripts/run-runtime-acceptance.sh",
+  "acceptance_criteria_met": [
+    "Exact Hermes pinned install with uv sync --locked under Python 3.14",
+    "Hermes executable/source pin verified in built image",
+    "First deterministic model request observed and logged",
+    "Task-container shell and filesystem",
+    "MCP discovery and invocation",
+    "Final response and stream protocol",
+    "Token accounting and budgets",
+    "Deadline and cancellation behavior",
+    "Task isolation",
+    "Process cleanup and container teardown",
+    "Official kit validate and kit check"
+  ],
+  "acceptance_criteria_blocked": [],
+  "accepted_scope": "Phase 6.5 scripted deterministic runtime/protocol integration only; not real-model quality or the 29-task benchmark.",
+  "evaluation_preflight": {
+    "status": "NOT_READY_NOT_LAUNCHED",
+    "requirements_inspected": [
+      "Docker and uv",
+      "Harbor 0.20.0 with websockets",
+      "MODEL_PROXY_URL and MODEL_PROXY_KEY for google-cloud model",
+      "Judge config or eligible proxy fallback",
+      "Hugging Face dataset access and HF_TOKEN or dataset cache",
+      "Disk/CPU/RAM capacity for 29 tasks and world images"
+    ],
+    "observed_blockers": [
+      "No local Docker Engine or uv",
+      "No Harbor runtime installed",
+      "No model proxy/judge environment variables configured",
+      "No Hugging Face access token or cached task dataset",
+      "Sandbox outbound policy excludes the Hugging Face dataset host"
+    ],
+    "full_29_task_evaluation_launched": false,
+    "real_model_request_made": false
+  }
+}
