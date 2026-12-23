@@ -105,6 +105,27 @@ DISABLED_TOOLSETS = [
 ]
 
 
+PLE_TASK_GUIDANCE = """PLE execution protocol:
+- First extract the requested outcome, explicit hard constraints, acceptance criteria, and required deliverables. The original task instructions below remain authoritative; do not substitute a generic deliverable or relax a hard constraint.
+- Inspect the relevant workspace and available task tools before acting. Prefer the narrowest relevant tool path. When tool_search/tool_describe/tool_call are exposed, batch related searches and schema requests; batch independent operations only when the tool supports it.
+- For engineering calculations, keep units explicit and independently check important conversions, arithmetic, dimensions, and boundary conditions. Do not invent measurements, records, or tool results. Make assumptions explicit only where the task permits them.
+- Create or update every requested deliverable in the specified format and location. Reopen or inspect important outputs and verify that they exist, are readable, and satisfy the stated constraints and required values.
+- Before finishing, check the deliverables against the original requirements. Report exact output paths, key verification results, and any unmet requirement or unresolved assumption honestly. Never claim an action succeeded without evidence.
+
+Use the task-provided workspace and services as the source of truth. Avoid unrelated exploration or unnecessary tool calls."""
+
+
+def build_task_prompt(instruction: str) -> str:
+  """Prepend PLE-specific execution and verification guidance without rewriting the task."""
+  if not isinstance(instruction, str):
+    raise TypeError("task instruction must be a string")
+  return (
+      f"{PLE_TASK_GUIDANCE}\n\n"
+      "--- Original task instructions (authoritative) ---\n"
+      f"{instruction}"
+  )
+
+
 def reasoning_effort() -> str:
   """Returns the reasoning level hermes asks the task's model for.
 
@@ -334,7 +355,7 @@ async def solve(session: taskbridge.Session) -> str:
     (home / "cache").mkdir()
     (home / "cache" / "terminal-output").touch()
     query = home / "task.md"
-    query.write_text(session.instruction)
+    query.write_text(build_task_prompt(session.instruction), encoding="utf-8")
     provider, model, model_env = model_provider()
     # Set the v1.0.8 gateway's config budget. The gateway-based one-shot rejects
     # --run-budget even though the legacy parser still advertises that flag.
