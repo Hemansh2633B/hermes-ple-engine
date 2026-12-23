@@ -53,6 +53,21 @@ class FakeSession:
     self.logs.append(text)
 
 
+class TaskPromptTests(unittest.TestCase):
+  def test_execution_guidance_preserves_original_instruction_exactly(self):
+    instruction = "Keep dimensions exact.\nCreate the required workbook."
+    prompt = serve.build_task_prompt(instruction)
+    self.assertIn("hard constraints", prompt)
+    self.assertIn("independently check", prompt)
+    self.assertTrue(prompt.endswith(
+        "--- Original task instructions (authoritative) ---\n" + instruction
+    ))
+
+  def test_rejects_non_string_task_instructions(self):
+    with self.assertRaises(TypeError):
+      serve.build_task_prompt(None)
+
+
 class SolveIntegrationTests(unittest.IsolatedAsyncioTestCase):
   """The `run_process` boundary is mocked; solve/config/relay/usage paths are real."""
 
@@ -71,6 +86,8 @@ class SolveIntegrationTests(unittest.IsolatedAsyncioTestCase):
 
     async def fake_run_process(argv, actual_session, **kwargs):
       captured["argv"] = argv
+      query_path = pathlib.Path(argv[argv.index("--query-file") + 1])
+      captured["query"] = query_path.read_text(encoding="utf-8")
       captured["env"] = kwargs["env"]
       captured["config"] = json.loads(
           (pathlib.Path(kwargs["env"]["HERMES_HOME"]) / "config.yaml").read_text()
@@ -89,6 +106,14 @@ class SolveIntegrationTests(unittest.IsolatedAsyncioTestCase):
          mock.patch.object(serve, "_stop_task_gateway", new=mock.AsyncMock(return_value=True)):
       answer = await serve.solve(session)
     return answer, session, captured
+
+  async def test_solve_wraps_but_preserves_the_original_task(self):
+    answer, _, captured = await self._solve(None, {"input": 10, "output": 2})
+    self.assertEqual(answer, "done")
+    self.assertTrue(captured["query"].startswith(serve.PLE_TASK_GUIDANCE))
+    self.assertTrue(captured["query"].endswith(
+        "--- Original task instructions (authoritative) ---\nWrite a small test file."
+    ))
 
   async def test_solve_configures_pinned_gateway_budget_without_cli_flag(self):
     left = 1200.0
